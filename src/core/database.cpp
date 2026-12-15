@@ -404,6 +404,7 @@ Database Database::load(const fs::path& dataDir) {
         K.qualityCpu = numMap(c.value("quality_cpu", json::object()));
         K.upscaling = numMap(c.value("upscaling", json::object()));
         K.upscalingCpuCost = opt(c, "upscaling_cpu_cost", K.upscalingCpuCost);
+        K.rtCpuFactor = opt(c, "rt_cpu_factor", K.rtCpuFactor);
         K.frameGenEfficiency = opt(c, "frame_gen_efficiency", K.frameGenEfficiency);
         K.frameGenLatencyMs = numMap(c.value("frame_gen_latency_ms", json::object()));
         const json vp = c.value("vram_penalty", json::object());

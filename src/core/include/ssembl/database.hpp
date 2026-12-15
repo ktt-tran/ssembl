@@ -41,7 +41,7 @@ struct Calibration {
     double referenceMemMts = 6000, referenceMemCas = 30;
     std::map<std::string, double> quality, qualityCpu, upscaling, efficiency50, caseRisePerW,
         storageLoadMultiplier, socketLongevity, confidenceSpread, frameGenLatencyMs;
-    double upscalingCpuCost = 0.98, frameGenEfficiency = 0.9;
+    double upscalingCpuCost = 0.98, frameGenEfficiency = 0.9, rtCpuFactor = 0.9;
     double vramShort = 0.7, vramSevere = 0.45, vramSevereRatio = 0.7, vramRt8gb4k = 0.35;
     double pcieX8Gen3 = 0.93, pcieX8Gen4 = 0.98, pcieX16Gen3 = 0.98;
     double memSpeedExp = 0.12, memLatencyExp = 0.08, x3dMemSensitivity = 0.5, singleChannelFactor = 0.82;

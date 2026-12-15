@@ -108,7 +108,8 @@ double Simulator::softmin(double a, double b) const {
 double Simulator::gpuRawSuiteFps(const Gpu& gpu, Resolution res, bool rt) const {
     const double obs = rt ? gpu.fpsRt.at(res) : gpu.fpsRaster.at(res);
     const Game* suite = db_.game("suite");
-    const double cpuRef = suite ? suite->cpuFpsRef : 235.0;
+    // the suite tables were measured at Ultra with the reference CPU; RT adds CPU load
+    const double cpuRef = (suite ? suite->cpuFpsRef : 235.0) * (rt ? db_.calib.rtCpuFactor : 1.0);
     const double p = db_.calib.softminP;
     const double ratio = std::min(obs / cpuRef, 0.97);
     return obs * std::pow(1.0 - std::pow(ratio, p), -1.0 / p);
@@ -129,14 +130,14 @@ double Simulator::cpuLimitedFps(const Cpu& cpu, const MemoryConfig& mem, const G
     }
     const double cache = 1.0 + (cpu.x3d ? K.cacheBonusX3d : K.cacheBonusNonX3d) * (g.cacheSensitivity - 0.5) * 2.0;
     const double q = K.get(K.qualityCpu, std::string(toString(sc.quality)), 1.0);
-    const double rt = (sc.rayTracing && g.rtFactor) ? 0.90 : 1.0;
+    const double rt = (sc.rayTracing && g.rtFactor) ? K.rtCpuFactor : 1.0;
     const double up = sc.upscaling != Upscaling::Off ? K.upscalingCpuCost : 1.0;
     const double fps = g.cpuFpsRef * idx * memF * cache * q * rt * up;
     if (trace) {
         trace->push_back(std::format("CPU-limited: {} fps ({} with reference CPU) x gaming index {} x memory {} "
                                      "x cache {} x quality {}{}{} = {} fps",
                                      f1(fps), f1(g.cpuFpsRef), f2(idx), f2(memF), f2(cache), f2(q),
-                                     rt < 1 ? " x RT CPU load 0.90" : "", up < 1 ? " x upscaler 0.98" : "",
+                                     rt < 1 ? std::format(" x RT CPU load {}", f2(rt)) : std::string(), up < 1 ? " x upscaler 0.98" : "",
                                      f1(fps)));
         if (mem.singleChannel) trace->push_back("Single memory module: single-channel penalty applied");
     }

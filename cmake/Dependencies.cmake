@@ -9,8 +9,7 @@ FetchContent_Declare(json URL https://github.com/nlohmann/json/releases/download
 FetchContent_MakeAvailable(json)
 
 if(SSEMBL_BUILD_CLI)
-    FetchContent_Declare(cli11 URL https://github.com/CLIUtils/CLI11/archive/refs/tags/v2.7.2.tar.gz
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+    FetchContent_Declare(cli11 GIT_REPOSITORY https://github.com/CLIUtils/CLI11.git GIT_TAG v2.7.2 GIT_SHALLOW TRUE)
     set(CLI11_PRECOMPILED OFF CACHE BOOL "" FORCE)
     set(CLI11_BUILD_TESTS OFF CACHE BOOL "" FORCE)
     set(CLI11_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
@@ -19,8 +18,7 @@ if(SSEMBL_BUILD_CLI)
 endif()
 
 if(SSEMBL_BUILD_TESTS)
-    FetchContent_Declare(Catch2 URL https://github.com/catchorg/Catch2/archive/refs/tags/v3.16.1.tar.gz
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+    FetchContent_Declare(Catch2 GIT_REPOSITORY https://github.com/catchorg/Catch2.git GIT_TAG v3.16.1 GIT_SHALLOW TRUE)
     FetchContent_MakeAvailable(Catch2)
     list(APPEND CMAKE_MODULE_PATH ${catch2_SOURCE_DIR}/extras)
 endif()
@@ -31,15 +29,12 @@ if(SSEMBL_BUILD_GUI)
     set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
     set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
     set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
-    FetchContent_Declare(glfw URL https://github.com/glfw/glfw/archive/refs/tags/3.4.tar.gz
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+    FetchContent_Declare(glfw GIT_REPOSITORY https://github.com/glfw/glfw.git GIT_TAG 3.4 GIT_SHALLOW TRUE)
     FetchContent_MakeAvailable(glfw)
 
-    FetchContent_Declare(imgui URL https://github.com/ocornut/imgui/archive/refs/tags/v1.93.1-docking.tar.gz
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+    FetchContent_Declare(imgui GIT_REPOSITORY https://github.com/ocornut/imgui.git GIT_TAG v1.93.1-docking GIT_SHALLOW TRUE)
     FetchContent_MakeAvailable(imgui)
-    FetchContent_Declare(implot URL https://github.com/epezent/implot/archive/refs/tags/v1.1.tar.gz
-        DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+    FetchContent_Declare(implot GIT_REPOSITORY https://github.com/epezent/implot.git GIT_TAG v1.1 GIT_SHALLOW TRUE)
     FetchContent_MakeAvailable(implot)
     find_package(OpenGL REQUIRED)
 

@@ -17,13 +17,10 @@
 #include <imgui_impl_opengl3.h>
 #include <implot.h>
 
-#define GLFW_INCLUDE_NONE
-#include <GLFW/glfw3.h>
 #if defined(__APPLE__)
-#include <OpenGL/gl3.h>
-#else
-#include <GL/gl.h>
+#define GL_SILENCE_DEPRECATION
 #endif
+#include <GLFW/glfw3.h>  // also brings in the platform's OpenGL header (glReadPixels for screenshots)
 
 #include "app.hpp"
 

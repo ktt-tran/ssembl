@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    name: Validate data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install jsonschema
+        run: python3 -m pip install --user jsonschema
+      - name: Check catalog against schemas and cross references
+        run: python3 tools/validate_data.py
+
+  linux:
+    name: Linux (GCC, warnings as errors, GUI smoke test)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build xvfb libgl-dev libgl1-mesa-dri \
+            libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxkbcommon-dev
+      - name: Configure
+        run: cmake --preset ci
+      - name: Build
+        run: cmake --build --preset ci
+      - name: Test
+        run: ctest --preset ci
+      - name: CLI smoke test
+        run: |
+          ./build/ci/src/cli/ssembl-cli validate-data
+          ./build/ci/src/cli/ssembl-cli check data/presets/02-1440p-sweet-spot.ssembl
+          ./build/ci/src/cli/ssembl-cli calibrate --all
+      - name: GUI smoke test (headless screenshot)
+        run: |
+          xvfb-run -a -s "-screen 0 1700x1000x24" ./build/ci/src/gui/ssembl-gui --screenshot gui.ppm --frames 10
+          test -s gui.ppm
+
+  sanitizers:
+    name: Linux (ASan + UBSan)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Configure
+        run: cmake --preset asan
+      - name: Build
+        run: cmake --build --preset asan
+      - name: Test
+        run: ctest --preset asan
+
+  macos:
+    name: macOS (AppleClang)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Ninja
+        run: brew install ninja
+      - name: Configure
+        run: cmake --preset release
+      - name: Build
+        run: cmake --build --preset release
+      - name: Test
+        run: ctest --preset release
+
+  windows:
+    name: Windows (MSVC)
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure
+        run: cmake --preset msvc
+      - name: Build
+        run: cmake --build --preset msvc
+      - name: Test
+        run: ctest --preset msvc

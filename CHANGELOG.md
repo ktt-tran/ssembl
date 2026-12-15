@@ -4,6 +4,16 @@ All notable changes to ssembl. Versions follow [Semantic Versioning](https://sem
 
 ## [Unreleased]
 
+### Added
+- Budget optimizer (FR-ADV-7): best build for a budget and target under constraints (required and
+  excluded parts, brands, minimum memory and storage, maximum noise and peak power, small form
+  factor, integrated graphics), with runners-up and the limits that bind. `ssembl-cli optimize` and
+  Tools > Budget optimizer.
+
+### Changed
+- The build wizard uses the optimizer, so its picks improve (local search over every slot) and it
+  keeps the CPU's bundled cooler when that is enough.
+
 ## [1.0.0] - 2026-12-15
 
 First release.

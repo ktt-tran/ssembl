@@ -129,8 +129,26 @@ score for rendering builds.
   and rank by target-score gain per extra $100. The list shows the best per slot plus the single
   biggest gain.
 * **Savings**: cheaper parts that lose less than 1 point (never a slower storage class or less capacity).
-* **Wizard / budget optimizer**: searches CPU x GPU x a few case and cooler options, fills the other
-  slots with the cheapest parts that satisfy every rule, and keeps the best valid build under budget.
+* **Budget optimizer** (`optimize()`, also behind the wizard): maximizes
+
+  `objective = target score - 1.5 x max(0, dBA - 36) [quiet only] - 0.25 x max(0, CPU load degC - 85) - 0.5 x total / budget`
+
+  where the target score is the gaming scenario score, the workstation score, or their mean for mixed
+  use (rendering adds 25 % of the gaming score so creators still get a usable GPU). Search:
+  1. *Seeds*: every allowed CPU x GPU x three cheap, well-ventilated cases (or the required case), each
+     with the cheapest compatible EXPO/XMP board, a memory kit of the target size, the cheapest drive
+     of the target size, the cheapest non-throttling cooler that fits (the box cooler when it holds
+     the CPU) and the cheapest ATX 3.x PSU that covers the minimum and the GPU's connectors.
+  2. *Local search*: from the best seeds, try every single-part swap. After a swap the board, memory,
+     cooler and PSU are repaired if they no longer fit; the swap is kept when the build still passes
+     every rule with no errors, meets every constraint and raises the objective. Repeat until no swap
+     helps. The best three seeds may change CPU and GPU; the runners-up keep their CPU/GPU pair so the
+     alternatives stay distinct.
+
+  Constraints are hard: budget, required and excluded parts, CPU/GPU brand, minimum memory and drive
+  size, maximum noise and peak power, Mini-ITX only. The result lists which limits bind (budget used,
+  noise or power within a margin of the limit). A 2,000 USD search simulates about 1,500-2,500 builds
+  and takes under a second.
 
 ## 8. Accuracy
 

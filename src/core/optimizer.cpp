@@ -476,10 +476,10 @@ OptimizeResult Optimizer::run() {
     if (!out.runnersUp.empty()) {
         const auto& alt = out.runnersUp.front();
         const double dScore = out.best.targetScore - alt.targetScore;
-        out.explanation.push_back(std::format("Next best: {} + {} for {} ({:+.1f} points).",
-                                              db_.cpu(alt.build.cpu)->model,
-                                              alt.build.gpu.empty() ? "iGPU" : db_.gpu(alt.build.gpu)->model,
-                                              money(alt.totalUsd), -dScore));
+        out.explanation.push_back(std::format(
+            "Next best: {} + {} for {} ({}).", db_.cpu(alt.build.cpu)->model,
+            alt.build.gpu.empty() ? "iGPU" : db_.gpu(alt.build.gpu)->model, money(alt.totalUsd),
+            dScore < 0.05 ? "about the same score" : std::format("{:.1f} points lower", dScore)));
     }
 
     // ---- which limits bind

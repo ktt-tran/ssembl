@@ -75,6 +75,12 @@ each row and the parts that differ, and says in one line what the difference buy
 * **Tools > Build wizard**: enter a budget, main use, monitor resolution and whether small size or
   low noise matters. ssembl searches the catalog for the best complete, compatible build under that
   budget and explains its choice.
+* **Tools > Budget optimizer**: the same search with full control. It optimizes for the scenario
+  bar's workload and settings, and takes constraints: keep the current CPU, GPU or case, CPU and GPU
+  brand, minimum memory and OS drive, maximum noise and peak power, small form factor, quiet, and
+  integrated graphics. It shows the best build, three alternatives with a different CPU or GPU, and
+  what limits the result. **Add** puts one in the workspace; **Add all and compare** opens them side
+  by side.
 
 ## Command line
 
@@ -85,6 +91,7 @@ ssembl-cli sim my.ssembl --res 4k --rt --upscaling quality --trace
 ssembl-cli compare a.ssembl b.ssembl     # 2 to 4 builds
 ssembl-cli suggest my.ssembl             # advisor
 ssembl-cli wizard --budget 1500 --use gaming --res 1440p -o new.ssembl
+ssembl-cli optimize --budget 2000 --res 1440p --require gpu=rtx-5070-ti --max-noise 40 -o best.ssembl
 ssembl-cli catalog cpu --sort value --max-price 300
 ssembl-cli export a.ssembl b.ssembl -f html -o report.html
 ```

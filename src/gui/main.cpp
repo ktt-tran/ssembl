@@ -1,6 +1,7 @@
 // ssembl-gui: desktop app entry point (Dear ImGui docking + ImPlot on GLFW / OpenGL 3.3).
 //
-// Usage: ssembl-gui [--data DIR] [--screenshot out.ppm] [--frames N] [--focus WINDOW] [--size WxH]
+// Usage: ssembl-gui [--data DIR] [--screenshot out.ppm] [--frames N] [--focus WINDOW] [--open optimizer]
+//                   [--size WxH]
 // --screenshot renders N frames with the presets loaded, saves the window as a binary PPM and exits.
 // It exists for documentation and CI smoke tests (run under Xvfb on Linux).
 
@@ -63,7 +64,7 @@ bool writePpm(const std::string& path, int w, int h) {
 }  // namespace
 
 int main(int argc, char** argv) {
-    std::string dataArg, shotPath, focus;
+    std::string dataArg, shotPath, focus, openTool;
     int shotFrames = 8, width = 1600, height = 960;
     for (int i = 1; i < argc; ++i) {
         const std::string a = argv[i];
@@ -72,11 +73,12 @@ int main(int argc, char** argv) {
         else if (a == "--screenshot") shotPath = next();
         else if (a == "--frames") shotFrames = std::max(2, std::atoi(next().c_str()));
         else if (a == "--focus") focus = next();
+        else if (a == "--open") openTool = next();
         else if (a == "--size") {
             const std::string s = next();
             std::sscanf(s.c_str(), "%dx%d", &width, &height);
         } else if (a == "--help" || a == "-h") {
-            std::cout << "ssembl-gui [--data DIR] [--screenshot out.ppm] [--frames N] [--focus WINDOW] [--size WxH]\n";
+            std::cout << "ssembl-gui [--data DIR] [--screenshot out.ppm] [--frames N] [--focus WINDOW] [--open optimizer] [--size WxH]\n";
             return 0;
         }
     }
@@ -138,6 +140,7 @@ int main(int argc, char** argv) {
     ssembl::gui::App app(std::move(db));
     app.loadPresetsIntoWorkspace(shooting ? 4 : 2);
     if (shooting) app.setCompare({0, 1, 2, 3});
+    if (openTool == "optimizer") app.openOptimizer(true);
 
     int frame = 0;
     bool running = true;

@@ -7,6 +7,7 @@
 
 #include "ssembl/advisor.hpp"
 #include "ssembl/catalog.hpp"
+#include "ssembl/optimizer.hpp"
 #include "ssembl/report.hpp"
 
 namespace ssembl::gui {
@@ -33,6 +34,8 @@ public:
     void loadPresetsIntoWorkspace(size_t maxCount);
     void selectBuild(size_t i);
     void setCompare(const std::vector<size_t>& ids);
+    /// Open Tools > Budget optimizer, optionally running it with the current settings (screenshots).
+    void openOptimizer(bool run);
 
 private:
     // panels
@@ -44,6 +47,8 @@ private:
     void advisorPanel();
     void comparePanel();
     void wizardPopup();
+    void optimizerPopup();
+    void runOptimizer();
     void filePopup();
     void aboutPopup();
     void setupDockLayout(unsigned dockId);
@@ -88,6 +93,12 @@ private:
     WizardInput wizardIn_;
     WizardResult wizardOut_;
     bool wizardRan_ = false;
+    bool openOptimizer_ = false;
+    OptimizeInput optIn_;
+    OptimizeResult optOut_;
+    bool optRan_ = false;
+    bool optKeepCpu_ = false, optKeepGpu_ = false, optKeepCase_ = false;
+    int optCpuBrand_ = 0, optGpuBrand_ = 0, optMem_ = 0, optDrive_ = 0;
     enum class FileAction { None, Open, Save, ExportMd, ExportHtml, ExportCsv };
     FileAction fileAction_ = FileAction::None;
     bool openFile_ = false;

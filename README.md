@@ -14,8 +14,9 @@ up to four builds side by side, and suggests the upgrade that buys the most perf
 * **Simulation**: explainable formulas, not a black box. Frame rate is the soft-min of a CPU limit
   and a GPU limit built from review data, with VRAM, PCIe, memory, ray tracing, upscaling and frame
   generation effects. See [docs/models.md](docs/models.md).
-* **Advisor and wizard**: balance checks, ranked upgrades and savings, and a budget wizard that
-  finds the best complete build for a budget, use and monitor.
+* **Advisor, wizard and optimizer**: balance checks, ranked upgrades and savings; a budget optimizer
+  finds the best complete build for a budget and target under your constraints (keep a part, brand,
+  noise and power limits, small form factor) and shows the runners-up.
 * **Compare and export**: up to 4 builds with a one-line verdict ("B costs $340 more and is 22 %
   faster at 1440p, mainly from the GPU"), Markdown, HTML (with charts), CSV and JSON reports.
 * **Catalog**: 177 current parts with US street prices dated 15 Dec 2026, each tagged with its data
@@ -59,6 +60,7 @@ ssembl-cli sim    data/presets/02-1440p-sweet-spot.ssembl --res 4k --rt --upscal
 ssembl-cli compare data/presets/01-budget-1080p.ssembl data/presets/02-1440p-sweet-spot.ssembl
 ssembl-cli suggest data/presets/01-budget-1080p.ssembl
 ssembl-cli wizard --budget 1500 --use gaming --res 1440p -o my-build.ssembl
+ssembl-cli optimize --budget 2500 --res 4k --cpu-brand amd --max-noise 40 --alternatives 3
 ssembl-cli catalog gpu --max-price 700 --sort value
 ssembl-cli export data/presets/*.ssembl -f html -o builds.html
 ssembl-cli rules                                       # list CMP-01..22

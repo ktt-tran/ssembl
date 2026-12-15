@@ -178,6 +178,7 @@ bool App::frame() {
     advisorPanel();
     comparePanel();
     wizardPopup();
+    optimizerPopup();
     filePopup();
     aboutPopup();
     return !quit_;
@@ -251,6 +252,7 @@ void App::menuBar() {
     }
     if (ImGui::BeginMenu("Tools")) {
         if (ImGui::MenuItem("Build wizard...")) openWizard_ = true;
+        if (ImGui::MenuItem("Budget optimizer...")) openOptimizer(false);
         ImGui::EndMenu();
     }
     if (ImGui::BeginMenu("View")) {
@@ -1044,6 +1046,148 @@ void App::wizardPopup() {
             ImGui::CloseCurrentPopup();
         }
         ImGui::SameLine();
+    }
+    if (ImGui::Button("Close")) ImGui::CloseCurrentPopup();
+    ImGui::EndPopup();
+}
+
+void App::openOptimizer(bool run) {
+    openOptimizer_ = true;
+    if (!optRan_ && active().build.budgetUsd > 0) optIn_.budgetUsd = active().build.budgetUsd;
+    if (run) runOptimizer();
+}
+
+void App::runOptimizer() {
+    const Build& cur = active().build;
+    optIn_.scenario = sc_;
+    optIn_.require.clear();
+    if (optKeepCpu_) optIn_.require[Category::Cpu] = cur.cpu;
+    if (optKeepGpu_) optIn_.require[Category::Gpu] = cur.gpu;
+    if (optKeepCase_) optIn_.require[Category::Case] = cur.pcCase;
+    static const char* cpuBrands[] = {"", "AMD", "Intel"};
+    static const char* gpuBrands[] = {"", "NVIDIA", "AMD", "Intel"};
+    static const int mems[] = {0, 16, 32, 64, 96};
+    static const int drives[] = {0, 1000, 2000, 4000};
+    optIn_.cpuBrand = cpuBrands[optCpuBrand_];
+    optIn_.gpuBrand = gpuBrands[optGpuBrand_];
+    optIn_.minMemoryGb = mems[optMem_];
+    optIn_.minStorageGb = drives[optDrive_];
+    optIn_.runnersUp = 3;
+    optOut_ = optimize(db_, optIn_);
+    optRan_ = true;
+}
+
+void App::optimizerPopup() {
+    if (openOptimizer_) {
+        ImGui::OpenPopup("Budget optimizer");
+        openOptimizer_ = false;
+    }
+    ImGui::SetNextWindowSize(ImVec2(760, 0), ImGuiCond_Appearing);
+    if (!ImGui::BeginPopupModal("Budget optimizer", nullptr)) return;
+    wrapped(std::format("Finds the build with the best {} score at the current scenario ({} {}{}) within the budget "
+                        "and constraints. Change resolution, quality or workload in the Scenario bar.",
+                        toString(sc_.workload), toString(sc_.res), toString(sc_.quality),
+                        sc_.rayTracing ? ", ray tracing" : ""));
+    float budget = static_cast<float>(optIn_.budgetUsd);
+    if (ImGui::SliderFloat("Budget ($)", &budget, 600, 8000, "%.0f")) optIn_.budgetUsd = budget;
+
+    const Build& cur = active().build;
+    auto keep = [&](const char* label, bool* v, const std::string& id, Category c) {
+        ImGui::BeginDisabled(id.empty());
+        const PartBase* p = id.empty() ? nullptr : db_.part(c, id);
+        ImGui::Checkbox(std::format("Keep {}{}{}", label, p ? ": " : "", p ? p->model : "").c_str(), v);
+        ImGui::EndDisabled();
+        if (id.empty()) *v = false;
+    };
+    keep("CPU", &optKeepCpu_, cur.cpu, Category::Cpu);
+    ImGui::SameLine();
+    keep("GPU", &optKeepGpu_, cur.gpu, Category::Gpu);
+    ImGui::SameLine();
+    keep("case", &optKeepCase_, cur.pcCase, Category::Case);
+
+    ImGui::SetNextItemWidth(140);
+    ImGui::Combo("CPU brand", &optCpuBrand_, "Any\0AMD\0Intel\0");
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(140);
+    ImGui::Combo("GPU brand", &optGpuBrand_, "Any\0NVIDIA\0AMD\0Intel\0");
+    ImGui::SetNextItemWidth(140);
+    ImGui::Combo("Memory at least", &optMem_, "Auto\00016 GB\00032 GB\00064 GB\00096 GB\0");
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(140);
+    ImGui::Combo("OS drive at least", &optDrive_, "Auto\0001 TB\0002 TB\0004 TB\0");
+    float noise = static_cast<float>(optIn_.maxNoiseDba), power = static_cast<float>(optIn_.maxPeakPowerW);
+    ImGui::SetNextItemWidth(200);
+    if (ImGui::SliderFloat("Max noise", &noise, 0, 50, noise > 0 ? "%.0f dBA" : "any")) optIn_.maxNoiseDba = noise;
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(200);
+    if (ImGui::SliderFloat("Max peak power", &power, 0, 1000, power > 0 ? "%.0f W" : "any"))
+        optIn_.maxPeakPowerW = power;
+    ImGui::Checkbox("Small form factor", &optIn_.smallFormFactor);
+    ImGui::SameLine();
+    ImGui::Checkbox("Prefer quiet", &optIn_.preferQuiet);
+    ImGui::SameLine();
+    bool igpu = !optIn_.requireGpu;
+    if (ImGui::Checkbox("Allow integrated graphics", &igpu)) optIn_.requireGpu = !igpu;
+
+    if (ImGui::Button("Optimize")) runOptimizer();
+    if (optRan_) {
+        ImGui::Separator();
+        if (!optOut_.found) textColored(kRed, "No build meets these constraints.");
+        for (const auto& line : optOut_.explanation) wrapped(line);
+        if (optOut_.found) {
+            textColored(kMuted, "What limits it:");
+            for (const auto& l : optOut_.limits) wrapped("  - " + l);
+            std::vector<const OptimizeCandidate*> rows{&optOut_.best};
+            for (const auto& a : optOut_.runnersUp) rows.push_back(&a);
+            if (ImGui::BeginTable("opt", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH)) {
+                ImGui::TableSetupColumn("CPU");
+                ImGui::TableSetupColumn("GPU");
+                ImGui::TableSetupColumn("Total", ImGuiTableColumnFlags_WidthFixed, 70);
+                ImGui::TableSetupColumn("Score", ImGuiTableColumnFlags_WidthFixed, 50);
+                ImGui::TableSetupColumn("fps", ImGuiTableColumnFlags_WidthFixed, 40);
+                ImGui::TableSetupColumn("dBA", ImGuiTableColumnFlags_WidthFixed, 40);
+                ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, 50);
+                ImGui::TableHeadersRow();
+                for (size_t i = 0; i < rows.size(); ++i) {
+                    const OptimizeCandidate& c = *rows[i];
+                    const Cpu* cpu = db_.cpu(c.build.cpu);
+                    const Gpu* gpu = db_.gpu(c.build.gpu);
+                    ImGui::PushID(static_cast<int>(i));
+                    ImGui::TableNextRow();
+                    ImGui::TableNextColumn();
+                    if (i == 0) textColored(kGreen, cpu ? cpu->model : "?");
+                    else text(cpu ? cpu->model : "?");
+                    ImGui::TableNextColumn();
+                    text(gpu ? gpu->model : "Integrated graphics");
+                    ImGui::TableNextColumn();
+                    text(std::format("${:.0f}", c.totalUsd));
+                    ImGui::TableNextColumn();
+                    textColored(scoreColor(c.targetScore), std::format("{:.0f}", c.targetScore));
+                    ImGui::TableNextColumn();
+                    text(std::format("{:.0f}", c.suiteFps));
+                    ImGui::TableNextColumn();
+                    text(std::format("{:.0f}", c.noiseDba));
+                    ImGui::TableNextColumn();
+                    if (ImGui::SmallButton("Add")) {
+                        addBuild(c.build);
+                        status("Added " + c.build.name);
+                    }
+                    ImGui::PopID();
+                }
+                ImGui::EndTable();
+            }
+            if (ImGui::Button("Add all and compare")) {
+                std::vector<size_t> ids;
+                for (const auto* c : rows) {
+                    if (ids.size() == 4) break;
+                    addBuild(c->build);
+                    ids.push_back(slots_.size() - 1);
+                }
+                setCompare(ids);
+                ImGui::CloseCurrentPopup();
+            }
+            ImGui::SameLine();
+        }
     }
     if (ImGui::Button("Close")) ImGui::CloseCurrentPopup();
     ImGui::EndPopup();

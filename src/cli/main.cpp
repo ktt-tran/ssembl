@@ -9,6 +9,7 @@
 #include <nlohmann/json.hpp>
 
 #include "ssembl/catalog.hpp"
+#include "ssembl/optimizer.hpp"
 #include "ssembl/report.hpp"
 
 using namespace ssembl;
@@ -211,6 +212,30 @@ int main(int argc, char** argv) {
     wizard->add_flag("--quiet", quiet, "Prefer quiet coolers");
     wizard->add_option("-o,--out", out, "Save the build to this .ssembl file");
 
+    std::vector<std::string> requireParts, excludeParts;
+    std::string cpuBrand, gpuBrand;
+    int minMem = 0, minStorage = 0, alternatives = 3;
+    double maxNoise = 0, maxPower = 0;
+    bool allowIgpu = false;
+    auto* opt = app.add_subcommand("optimize", "Budget optimizer: best build for a budget, target and constraints")
+                    ->fallthrough();
+    addScenarioOptions(opt, c);
+    opt->add_option("--budget", budget, "Budget in USD")->capture_default_str();
+    opt->add_option("--require", requireParts, "Part that must be used, as category=id (repeatable)");
+    opt->add_option("--exclude", excludeParts, "Part ids that must not be used");
+    opt->add_option("--cpu-brand", cpuBrand, "AMD or Intel")->check(CLI::IsMember({"AMD", "Intel"}, CLI::ignore_case));
+    opt->add_option("--gpu-brand", gpuBrand, "NVIDIA, AMD or Intel")
+        ->check(CLI::IsMember({"NVIDIA", "AMD", "Intel"}, CLI::ignore_case));
+    opt->add_option("--min-memory", minMem, "Minimum memory in GB (default: by budget)");
+    opt->add_option("--min-storage", minStorage, "Minimum OS drive size in GB (default: by budget)");
+    opt->add_option("--max-noise", maxNoise, "Maximum noise under load in dBA");
+    opt->add_option("--max-power", maxPower, "Maximum peak system power in W");
+    opt->add_flag("--sff", sff, "Small form factor (Mini-ITX)");
+    opt->add_flag("--quiet", quiet, "Prefer quieter builds");
+    opt->add_flag("--allow-igpu", allowIgpu, "Allow builds without a discrete GPU");
+    opt->add_option("--alternatives", alternatives, "Runners-up to list")->capture_default_str();
+    opt->add_option("-o,--out", out, "Save the best build and the alternatives to this .ssembl file");
+
     auto* validate = app.add_subcommand("validate-data", "Validate the data folder")->fallthrough();
     auto* calibrate = app.add_subcommand("calibrate", "Report model error against the benchmark tables")->fallthrough();
     calibrate->add_flag("--all", all, "Print every GPU and resolution");
@@ -367,6 +392,77 @@ int main(int argc, char** argv) {
             printSim(db, makeReport(db, w.build, s2, false), s2, false);
             if (!out.empty()) {
                 saveBuildFile(out, {w.build});
+                std::cerr << "wrote " << out << "\n";
+            }
+            return 0;
+        }
+        if (*opt) {
+            OptimizeInput in;
+            in.budgetUsd = budget;
+            in.scenario = sc;
+            for (const auto& r : requireParts) {
+                const auto eq = r.find('=');
+                const auto cat = eq == std::string::npos ? std::nullopt : categoryFromString(r.substr(0, eq));
+                if (!cat) throw std::runtime_error("--require wants category=id, e.g. gpu=rtx-5070-ti (got " + r + ")");
+                in.require[*cat] = r.substr(eq + 1);
+                if (!db.part(*cat, in.require[*cat]))
+                    throw std::runtime_error("unknown " + std::string(toString(*cat)) + " id: " + in.require[*cat]);
+            }
+            in.exclude = excludeParts;
+            auto canonBrand = [](std::string b) {
+                std::transform(b.begin(), b.end(), b.begin(), [](unsigned char ch) { return std::tolower(ch); });
+                return b == "amd" ? "AMD" : b == "intel" ? "Intel" : b == "nvidia" ? "NVIDIA" : std::string{};
+            };
+            in.cpuBrand = canonBrand(cpuBrand);
+            in.gpuBrand = canonBrand(gpuBrand);
+            in.minMemoryGb = minMem;
+            in.minStorageGb = minStorage;
+            in.maxNoiseDba = maxNoise;
+            in.maxPeakPowerW = maxPower;
+            in.smallFormFactor = sff;
+            in.preferQuiet = quiet;
+            in.requireGpu = !allowIgpu;
+            in.runnersUp = alternatives;
+            const OptimizeResult r = optimize(db, in);
+            std::vector<Build> builds{r.best.build};
+            for (const auto& a : r.runnersUp) builds.push_back(a.build);
+            if (c.json) {
+                auto cand = [](const OptimizeCandidate& x) {
+                    return nlohmann::json{{"build", nlohmann::json::parse(buildsToJson({x.build}))["builds"][0]},
+                                          {"score", x.targetScore},
+                                          {"total_usd", x.totalUsd},
+                                          {"suite_fps", x.suiteFps},
+                                          {"noise_dba", x.noiseDba},
+                                          {"peak_w", x.peakW}};
+                };
+                nlohmann::json j{{"found", r.found}, {"explanation", r.explanation}, {"limits", r.limits},
+                                 {"evaluated", r.evaluated}};
+                if (r.found) {
+                    j["best"] = cand(r.best);
+                    j["alternatives"] = nlohmann::json::array();
+                    for (const auto& a : r.runnersUp) j["alternatives"].push_back(cand(a));
+                }
+                std::cout << j.dump(2) << "\n";
+            } else {
+                for (const auto& e : r.explanation) std::cout << e << "\n";
+                if (!r.found) return 1;
+                std::cout << "\nLimits:\n";
+                for (const auto& l : r.limits) std::cout << "  - " << l << "\n";
+                printSim(db, makeReport(db, r.best.build, sc, false), sc, false);
+                if (!r.runnersUp.empty()) {
+                    std::cout << "\nAlternatives:\n";
+                    for (const auto& a : r.runnersUp) {
+                        const Cpu* cpu = db.cpu(a.build.cpu);
+                        const Gpu* gpu = db.gpu(a.build.gpu);
+                        std::cout << std::format("  {:<22} {:<28} ${:>7.0f}  score {:>5.1f}  {:>5.0f} fps\n",
+                                                 cpu ? cpu->model : "?", gpu ? gpu->model : "integrated graphics",
+                                                 a.totalUsd, a.targetScore, a.suiteFps);
+                    }
+                }
+            }
+            if (!r.found) return 1;
+            if (!out.empty()) {
+                saveBuildFile(out, builds);
                 std::cerr << "wrote " << out << "\n";
             }
             return 0;

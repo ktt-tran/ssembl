@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "notes": "Thresholds for the compatibility rule engine (CMP-01..22). Change these to recalibrate without recompiling.",
+  "cooler_height_margin_mm": 3,
+  "cooler_height_warn_margin_mm": 5,
+  "front_radiator_thickness_mm": 30,
+  "psu_headroom_factor": 1.25,
+  "psu_round_to_w": 50,
+  "psu_load_warn": 0.80,
+  "psu_load_error": 1.00,
+  "platform_base_w": 75,
+  "per_drive_w": 8,
+  "per_fan_w": 3,
+  "aio_pump_w": 5,
+  "two_dpc_max_mts": 5600,
+  "throttle_warn_margin_c": 0,
+  "gpu_8pin_adapter_min_pcie8": 3,
+  "high_power_cpu_w": 200,
+  "default_ram_clearance_mm": 45,
+  "low_profile_ram_mm": 35,
+  "gpu_slot_margin": 0
+}

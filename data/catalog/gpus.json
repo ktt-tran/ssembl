@@ -1,0 +1,1120 @@
+{
+  "schema_version": 1,
+  "prices_as_of": "2026-12-15",
+  "currency": "USD",
+  "source": "ssembl_pc_parts_datasheet_dec2026.xlsx",
+  "items": [
+    {
+      "id": "rtx-5090",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 5090",
+      "arch": "Blackwell",
+      "legacy": false,
+      "vram_gb": 32.0,
+      "vram_type": "GDDR7",
+      "bus_bits": 512.0,
+      "tgp_w": 575.0,
+      "power_connectors": {
+        "12v2x6": 1,
+        "pcie8": 0
+      },
+      "psu_rec_w": 1000.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 16,
+      "length_mm": 304.0,
+      "slots": 2.0,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 6,
+      "msrp_usd": 1999.0,
+      "release": "2025-01-30",
+      "price": {
+        "usd": 6549.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 203.8,
+        "1440p": 167.3,
+        "4k": 110.8
+      },
+      "fps_rt": {
+        "1080p": 125.7,
+        "1440p": 100.8,
+        "4k": 64.1
+      },
+      "dq": {
+        "tag": "spec",
+        "note": ""
+      }
+    },
+    {
+      "id": "rtx-5080",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 5080",
+      "arch": "Blackwell",
+      "legacy": false,
+      "vram_gb": 16.0,
+      "vram_type": "GDDR7",
+      "bus_bits": 256.0,
+      "tgp_w": 360.0,
+      "power_connectors": {
+        "12v2x6": 1,
+        "pcie8": 0
+      },
+      "psu_rec_w": 850.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 16,
+      "length_mm": 304.0,
+      "slots": 2.0,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 4,
+      "msrp_usd": 999.0,
+      "release": "2025-01-30",
+      "price": {
+        "usd": 2235.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 166.9,
+        "1440p": 128.3,
+        "4k": 77.4
+      },
+      "fps_rt": {
+        "1080p": 98.3,
+        "1440p": 74.0,
+        "4k": 42.1
+      },
+      "dq": {
+        "tag": "spec",
+        "note": ""
+      }
+    },
+    {
+      "id": "rtx-5070-ti",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 5070 Ti",
+      "arch": "Blackwell",
+      "legacy": false,
+      "vram_gb": 16.0,
+      "vram_type": "GDDR7",
+      "bus_bits": 256.0,
+      "tgp_w": 300.0,
+      "power_connectors": {
+        "12v2x6": 1,
+        "pcie8": 0
+      },
+      "psu_rec_w": 750.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 16,
+      "length_mm": 321,
+      "slots": 3,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 4,
+      "msrp_usd": 749.0,
+      "release": "2025-02-20",
+      "price": {
+        "usd": 1400.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 155.4,
+        "1440p": 116.8,
+        "4k": 68.6
+      },
+      "fps_rt": {
+        "1080p": 90.4,
+        "1440p": 66.2,
+        "4k": 36.7
+      },
+      "dq": {
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 54 partner cards (261-360 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
+      }
+    },
+    {
+      "id": "rtx-5070",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 5070",
+      "arch": "Blackwell",
+      "legacy": false,
+      "vram_gb": 12.0,
+      "vram_type": "GDDR7",
+      "bus_bits": 192.0,
+      "tgp_w": 250.0,
+      "power_connectors": {
+        "12v2x6": 1,
+        "pcie8": 0
+      },
+      "psu_rec_w": 650.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 16,
+      "length_mm": 242.0,
+      "slots": 2.0,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 4,
+      "msrp_usd": 549.0,
+      "release": "2025-03-05",
+      "price": {
+        "usd": 869.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 132.6,
+        "1440p": 96.4,
+        "4k": 54.3
+      },
+      "fps_rt": {
+        "1080p": 74.1,
+        "1440p": 51.5,
+        "4k": 22.7
+      },
+      "dq": {
+        "tag": "spec",
+        "note": ""
+      }
+    },
+    {
+      "id": "rtx-5060-ti-16gb",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 5060 Ti 16GB",
+      "arch": "Blackwell",
+      "legacy": false,
+      "vram_gb": 16.0,
+      "vram_type": "GDDR7",
+      "bus_bits": 128.0,
+      "tgp_w": 180.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 600.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 8,
+      "length_mm": 263,
+      "slots": 2,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 4,
+      "msrp_usd": 429.0,
+      "release": "2025-04-16",
+      "price": {
+        "usd": 799.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 105.2,
+        "1440p": 73.4,
+        "4k": 40.2
+      },
+      "fps_rt": {
+        "1080p": 56.2,
+        "1440p": 38.9,
+        "4k": 20.6
+      },
+      "dq": {
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 76 RTX 5060 Ti cards (204-329 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
+      }
+    },
+    {
+      "id": "rtx-5060-ti-8gb",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 5060 Ti 8GB",
+      "arch": "Blackwell",
+      "legacy": false,
+      "vram_gb": 8.0,
+      "vram_type": "GDDR7",
+      "bus_bits": 128.0,
+      "tgp_w": 180.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 600.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 8,
+      "length_mm": 263,
+      "slots": 2,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 4,
+      "msrp_usd": 379.0,
+      "release": "2025-04-16",
+      "price": {
+        "usd": 499.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 100.4,
+        "1440p": 68.6,
+        "4k": 28.1
+      },
+      "fps_rt": {
+        "1080p": 46.0,
+        "1440p": 26.6,
+        "4k": 7.2
+      },
+      "dq": {
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 76 RTX 5060 Ti cards (204-329 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
+      }
+    },
+    {
+      "id": "rtx-5060",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 5060",
+      "arch": "Blackwell",
+      "legacy": false,
+      "vram_gb": 8.0,
+      "vram_type": "GDDR7",
+      "bus_bits": 128.0,
+      "tgp_w": 145.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 550.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 8,
+      "length_mm": 244,
+      "slots": 2,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 4,
+      "msrp_usd": 299.0,
+      "release": "2025-05-19",
+      "price": {
+        "usd": 449.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 88.5,
+        "1440p": 59.8,
+        "4k": 21.8
+      },
+      "fps_rt": {
+        "1080p": 40.9,
+        "1440p": 24.6,
+        "4k": 6.8
+      },
+      "dq": {
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 43 partner cards (145-303 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
+      }
+    },
+    {
+      "id": "rtx-5050",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 5050",
+      "arch": "Blackwell",
+      "legacy": false,
+      "vram_gb": 8.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 128.0,
+      "tgp_w": 130.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 550.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 8,
+      "length_mm": 210,
+      "slots": 2,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 4,
+      "msrp_usd": 249.0,
+      "release": "2025-07-01",
+      "price": {
+        "usd": 399.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 69.3,
+        "1440p": 45.2,
+        "4k": 17.0
+      },
+      "fps_rt": {
+        "1080p": 31.2,
+        "1440p": 18.7,
+        "4k": 6.2
+      },
+      "dq": {
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 19 partner cards (148-268 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
+      }
+    },
+    {
+      "id": "rx-9070-xt",
+      "brand": "AMD",
+      "model": "Radeon RX 9070 XT",
+      "arch": "RDNA 4",
+      "legacy": false,
+      "vram_gb": 16.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 256.0,
+      "tgp_w": 304.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 2
+      },
+      "psu_rec_w": 750.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 16,
+      "length_mm": 335,
+      "slots": 3,
+      "upscaler": "FSR 4",
+      "frame_gen_max": 2,
+      "msrp_usd": 599.0,
+      "release": "2025-03-06",
+      "price": {
+        "usd": 959.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 156.6,
+        "1440p": 116.5,
+        "4k": 65.8
+      },
+      "fps_rt": {
+        "1080p": 77.8,
+        "1440p": 55.5,
+        "4k": 30.1
+      },
+      "dq": {
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 35 partner cards (288-360 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
+      }
+    },
+    {
+      "id": "rx-9070",
+      "brand": "AMD",
+      "model": "Radeon RX 9070",
+      "arch": "RDNA 4",
+      "legacy": false,
+      "vram_gb": 16.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 256.0,
+      "tgp_w": 220.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 2
+      },
+      "psu_rec_w": 650.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 16,
+      "length_mm": 313,
+      "slots": 2.5,
+      "upscaler": "FSR 4",
+      "frame_gen_max": 2,
+      "msrp_usd": 549.0,
+      "release": "2025-03-06",
+      "price": {
+        "usd": 749.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 140.9,
+        "1440p": 104.0,
+        "4k": 57.7
+      },
+      "fps_rt": {
+        "1080p": 67.6,
+        "1440p": 47.6,
+        "4k": 25.8
+      },
+      "dq": {
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 13 partner cards (288-350 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
+      }
+    },
+    {
+      "id": "rx-9070-gre",
+      "brand": "AMD",
+      "model": "Radeon RX 9070 GRE",
+      "estimated_fields": [
+        "psu_rec_w",
+        "fps_raster",
+        "fps_rt"
+      ],
+      "arch": "RDNA 4",
+      "legacy": false,
+      "vram_gb": 12.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 192.0,
+      "tgp_w": 220.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 2
+      },
+      "psu_rec_w": 650.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 16,
+      "length_mm": 306,
+      "slots": 2.5,
+      "upscaler": "FSR 4",
+      "frame_gen_max": 2,
+      "msrp_usd": 549.0,
+      "release": "2026-06-01",
+      "price": {
+        "usd": 729.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 133.0,
+        "1440p": 92.0,
+        "4k": 51.0
+      },
+      "fps_rt": {
+        "1080p": 63.8,
+        "1440p": 42.1,
+        "4k": 22.8
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": "No reference card: typical partner card length, average of 11 partner cards (288-340 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
+      }
+    },
+    {
+      "id": "rx-9060-xt-16gb",
+      "brand": "AMD",
+      "model": "Radeon RX 9060 XT 16GB",
+      "arch": "RDNA 4",
+      "legacy": false,
+      "vram_gb": 16.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 128.0,
+      "tgp_w": 160.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 500.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 16,
+      "length_mm": 269,
+      "slots": 2,
+      "upscaler": "FSR 4",
+      "frame_gen_max": 2,
+      "msrp_usd": 349.0,
+      "release": "2025-06-05",
+      "price": {
+        "usd": 729.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 98.3,
+        "1440p": 67.3,
+        "4k": 35.2
+      },
+      "fps_rt": {
+        "1080p": 45.3,
+        "1440p": 31.0,
+        "4k": 14.9
+      },
+      "dq": {
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 24 RX 9060 XT cards (200-320 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
+      }
+    },
+    {
+      "id": "rx-9060-xt-8gb",
+      "brand": "AMD",
+      "model": "Radeon RX 9060 XT 8GB",
+      "arch": "RDNA 4",
+      "legacy": false,
+      "vram_gb": 8.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 128.0,
+      "tgp_w": 150.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 450.0,
+      "pcie_gen": 5,
+      "pcie_lanes": 16,
+      "length_mm": 269,
+      "slots": 2,
+      "upscaler": "FSR 4",
+      "frame_gen_max": 2,
+      "msrp_usd": 299.0,
+      "release": "2025-06-05",
+      "price": {
+        "usd": 539.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 93.2,
+        "1440p": 62.5,
+        "4k": 29.7
+      },
+      "fps_rt": {
+        "1080p": 33.0,
+        "1440p": 20.2,
+        "4k": 7.3
+      },
+      "dq": {
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 24 RX 9060 XT cards (200-320 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
+      }
+    },
+    {
+      "id": "arc-b580",
+      "brand": "Intel",
+      "model": "Arc B580",
+      "arch": "Xe2 Battlemage",
+      "legacy": false,
+      "vram_gb": 12.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 192.0,
+      "tgp_w": 190.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 600.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 8,
+      "length_mm": 272.0,
+      "slots": 2.0,
+      "upscaler": "XeSS 2",
+      "frame_gen_max": 2,
+      "msrp_usd": 249.0,
+      "release": "2024-12-13",
+      "price": {
+        "usd": 329.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 71.5,
+        "1440p": 50.7,
+        "4k": 27.6
+      },
+      "fps_rt": {
+        "1080p": 34.9,
+        "1440p": 23.1,
+        "4k": 3.8
+      },
+      "dq": {
+        "tag": "spec",
+        "note": ""
+      }
+    },
+    {
+      "id": "arc-b570",
+      "brand": "Intel",
+      "model": "Arc B570",
+      "arch": "Xe2 Battlemage",
+      "legacy": false,
+      "vram_gb": 10.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 160.0,
+      "tgp_w": 150.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 550.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 8,
+      "length_mm": 242,
+      "slots": 2,
+      "upscaler": "XeSS 2",
+      "frame_gen_max": 2,
+      "msrp_usd": 219.0,
+      "release": "2025-01-16",
+      "price": {
+        "usd": 289.0,
+        "as_of": "2026-11-17",
+        "source": "lowest US listing, datasheet GPU_Prices"
+      },
+      "fps_raster": {
+        "1080p": 63.5,
+        "1440p": 44.3,
+        "4k": 19.6
+      },
+      "fps_rt": {
+        "1080p": 19.8,
+        "1440p": 13.1,
+        "4k": 3.3
+      },
+      "dq": {
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, median of 3 partner cards (241-249 mm); check your exact model; checked 2026-12-15: https://marcosponce.com/gpu-length/"
+      }
+    },
+    {
+      "id": "rtx-4090",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 4090",
+      "estimated_fields": [
+        "price"
+      ],
+      "arch": "Ada Lovelace",
+      "legacy": true,
+      "vram_gb": 24.0,
+      "vram_type": "GDDR6X",
+      "bus_bits": 384.0,
+      "tgp_w": 450.0,
+      "power_connectors": {
+        "12v2x6": 1,
+        "pcie8": 0
+      },
+      "psu_rec_w": 850.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 16,
+      "length_mm": 304.0,
+      "slots": 3.0,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 2,
+      "msrp_usd": 1599.0,
+      "release": "2022-10-12",
+      "price": {
+        "usd": 2899.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (EOL card)"
+      },
+      "fps_raster": {
+        "1080p": 183.6,
+        "1440p": 143.4,
+        "4k": 89.1
+      },
+      "fps_rt": {
+        "1080p": 112.3,
+        "1440p": 87.7,
+        "4k": 52.2
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "rtx-4070-super",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 4070 Super",
+      "estimated_fields": [
+        "price"
+      ],
+      "arch": "Ada Lovelace",
+      "legacy": true,
+      "vram_gb": 12.0,
+      "vram_type": "GDDR6X",
+      "bus_bits": 192.0,
+      "tgp_w": 220.0,
+      "power_connectors": {
+        "12v2x6": 1,
+        "pcie8": 0
+      },
+      "psu_rec_w": 650.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 16,
+      "length_mm": 244.0,
+      "slots": 2.0,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 2,
+      "msrp_usd": 599.0,
+      "release": "2024-01-17",
+      "price": {
+        "usd": 749.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (EOL card)"
+      },
+      "fps_raster": {
+        "1080p": 126.7,
+        "1440p": 91.2,
+        "4k": 49.2
+      },
+      "fps_rt": {
+        "1080p": 72.5,
+        "1440p": 43.6,
+        "4k": 22.1
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "rtx-4070",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 4070",
+      "estimated_fields": [
+        "price"
+      ],
+      "arch": "Ada Lovelace",
+      "legacy": true,
+      "vram_gb": 12.0,
+      "vram_type": "GDDR6X",
+      "bus_bits": 192.0,
+      "tgp_w": 200.0,
+      "power_connectors": {
+        "12v2x6": 1,
+        "pcie8": 0
+      },
+      "psu_rec_w": 650.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 16,
+      "length_mm": 244.0,
+      "slots": 2.0,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 2,
+      "msrp_usd": 549.0,
+      "release": "2023-04-13",
+      "price": {
+        "usd": 649.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (EOL card)"
+      },
+      "fps_raster": {
+        "1080p": 111.5,
+        "1440p": 77.8,
+        "4k": 41.3
+      },
+      "fps_rt": {
+        "1080p": 63.8,
+        "1440p": 38.6,
+        "4k": 19.3
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "rtx-4060-ti-8gb",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 4060 Ti 8GB",
+      "estimated_fields": [
+        "price"
+      ],
+      "arch": "Ada Lovelace",
+      "legacy": true,
+      "vram_gb": 8.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 128.0,
+      "tgp_w": 160.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 550.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 8,
+      "length_mm": 244.0,
+      "slots": 2.0,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 2,
+      "msrp_usd": 399.0,
+      "release": "2023-05-24",
+      "price": {
+        "usd": 449.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (EOL card)"
+      },
+      "fps_raster": {
+        "1080p": 88.0,
+        "1440p": 58.9,
+        "4k": 23.9
+      },
+      "fps_rt": {
+        "1080p": 40.8,
+        "1440p": 25.7,
+        "4k": 8.1
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "rtx-4060",
+      "brand": "NVIDIA",
+      "model": "GeForce RTX 4060",
+      "estimated_fields": [
+        "price"
+      ],
+      "arch": "Ada Lovelace",
+      "legacy": true,
+      "vram_gb": 8.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 128.0,
+      "tgp_w": 115.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 550.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 8,
+      "length_mm": 227,
+      "slots": 2,
+      "upscaler": "DLSS 4.5",
+      "frame_gen_max": 2,
+      "msrp_usd": 299.0,
+      "release": "2023-06-29",
+      "price": {
+        "usd": 349.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (EOL card)"
+      },
+      "fps_raster": {
+        "1080p": 71.5,
+        "1440p": 47.6,
+        "4k": 17.4
+      },
+      "fps_rt": {
+        "1080p": 33.6,
+        "1440p": 21.3,
+        "4k": 6.8
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": "No reference card: typical partner card length, median of 21 partner cards (155-308 mm); check your exact model; checked 2026-12-15: https://marcosponce.com/gpu-length/"
+      }
+    },
+    {
+      "id": "rx-7900-xtx",
+      "brand": "AMD",
+      "model": "Radeon RX 7900 XTX",
+      "estimated_fields": [
+        "price"
+      ],
+      "arch": "RDNA 3",
+      "legacy": true,
+      "vram_gb": 24.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 384.0,
+      "tgp_w": 355.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 2
+      },
+      "psu_rec_w": 800.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 16,
+      "length_mm": 287.0,
+      "slots": 2.5,
+      "upscaler": "FSR 3.1",
+      "frame_gen_max": 2,
+      "msrp_usd": 999.0,
+      "release": "2022-12-13",
+      "price": {
+        "usd": 1099.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (EOL card)"
+      },
+      "fps_raster": {
+        "1080p": 161.5,
+        "1440p": 122.3,
+        "4k": 70.6
+      },
+      "fps_rt": {
+        "1080p": 70.4,
+        "1440p": 50.5,
+        "4k": 27.3
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "rx-7900-xt",
+      "brand": "AMD",
+      "model": "Radeon RX 7900 XT",
+      "estimated_fields": [
+        "price"
+      ],
+      "arch": "RDNA 3",
+      "legacy": true,
+      "vram_gb": 20.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 320.0,
+      "tgp_w": 315.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 2
+      },
+      "psu_rec_w": 750.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 16,
+      "length_mm": 276.0,
+      "slots": 2.5,
+      "upscaler": "FSR 3.1",
+      "frame_gen_max": 2,
+      "msrp_usd": 899.0,
+      "release": "2022-12-13",
+      "price": {
+        "usd": 849.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (EOL card)"
+      },
+      "fps_raster": {
+        "1080p": 145.4,
+        "1440p": 108.0,
+        "4k": 59.8
+      },
+      "fps_rt": {
+        "1080p": 61.7,
+        "1440p": 43.5,
+        "4k": 23.1
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "rx-7800-xt",
+      "brand": "AMD",
+      "model": "Radeon RX 7800 XT",
+      "estimated_fields": [
+        "price"
+      ],
+      "arch": "RDNA 3",
+      "legacy": true,
+      "vram_gb": 16.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 256.0,
+      "tgp_w": 263.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 2
+      },
+      "psu_rec_w": 700.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 16,
+      "length_mm": 267.0,
+      "slots": 2.5,
+      "upscaler": "FSR 3.1",
+      "frame_gen_max": 2,
+      "msrp_usd": 499.0,
+      "release": "2023-09-06",
+      "price": {
+        "usd": 599.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (EOL card)"
+      },
+      "fps_raster": {
+        "1080p": 118.4,
+        "1440p": 84.7,
+        "4k": 45.1
+      },
+      "fps_rt": {
+        "1080p": 48.4,
+        "1440p": 33.5,
+        "4k": 15.1
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "rx-7700-xt",
+      "brand": "AMD",
+      "model": "Radeon RX 7700 XT",
+      "estimated_fields": [
+        "length_mm",
+        "slots",
+        "price"
+      ],
+      "arch": "RDNA 3",
+      "legacy": true,
+      "vram_gb": 12.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 192.0,
+      "tgp_w": 245.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 2
+      },
+      "psu_rec_w": 700.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 16,
+      "length_mm": 270.0,
+      "slots": 2.5,
+      "upscaler": "FSR 3.1",
+      "frame_gen_max": 2,
+      "msrp_usd": 449.0,
+      "release": "2023-09-06",
+      "price": {
+        "usd": 479.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (EOL card)"
+      },
+      "fps_raster": {
+        "1080p": 102.9,
+        "1440p": 72.7,
+        "4k": 38.0
+      },
+      "fps_rt": {
+        "1080p": 41.6,
+        "1440p": 25.3,
+        "4k": 9.8
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "rx-7600",
+      "brand": "AMD",
+      "model": "Radeon RX 7600",
+      "estimated_fields": [
+        "price"
+      ],
+      "arch": "RDNA 3",
+      "legacy": true,
+      "vram_gb": 8.0,
+      "vram_type": "GDDR6",
+      "bus_bits": 128.0,
+      "tgp_w": 165.0,
+      "power_connectors": {
+        "12v2x6": 0,
+        "pcie8": 1
+      },
+      "psu_rec_w": 550.0,
+      "pcie_gen": 4,
+      "pcie_lanes": 8,
+      "length_mm": 204.0,
+      "slots": 2.0,
+      "upscaler": "FSR 3.1",
+      "frame_gen_max": 2,
+      "msrp_usd": 269.0,
+      "release": "2023-05-25",
+      "price": {
+        "usd": 299.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (EOL card)"
+      },
+      "fps_raster": {
+        "1080p": 69.9,
+        "1440p": 45.4,
+        "4k": 18.4
+      },
+      "fps_rt": {
+        "1080p": 16.0,
+        "1440p": 9.3,
+        "4k": 4.1
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    }
+  ]
+}

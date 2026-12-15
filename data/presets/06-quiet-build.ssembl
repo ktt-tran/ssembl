@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "builds": [
+    {
+      "name": "Quiet Build",
+      "cpu": "amd-ryzen-7-9700x",
+      "gpu": "rx-9070",
+      "motherboard": "gigabyte-b850-aorus-elite-wifi7",
+      "cooler": "noctua-nh-u12a",
+      "memory": [
+        "patriot-viper-venom-ddr5-6000-cl36-32gb"
+      ],
+      "storage": [
+        "samsung-990-2tb"
+      ],
+      "psu": "be-quiet-straight-power-12-750w",
+      "case": "nzxt-h7-flow",
+      "notes": "Low-power parts and large slow fans."
+    }
+  ]
+}

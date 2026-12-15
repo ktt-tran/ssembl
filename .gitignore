@@ -1,0 +1,12 @@
+*.swp
+.cache/
+.idea/
+.vscode/
+CMakeUserPresets.json
+__pycache__/
+build-cov/
+build-gui/
+build/
+compile_commands.json
+imgui.ini
+out/

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-15",
+  "currency": "USD",
+  "note": "Dated street prices between launch (MSRP) and the catalog price, plus market drift used for 'wait vs buy' hints and the price-trend projection. Launch MSRP and the current catalog price are added automatically from the catalog; list only the points in between here.",
+  "markets": {
+    "gpu": {
+      "monthly_pct": 6.5,
+      "outlook": "rising",
+      "note": "GPU street prices rose about 6-7% month-on-month in November 2026 and 44% since July 2026 (Hardware Unboxed 10-market tracker). NVIDIA reportedly cut gaming GPU supply from Nov 2026 to Jan 2027.",
+      "source": "https://en.overclocking.com/in-november-graphics-card-prices-rose-by-7/",
+      "index": [
+        {"date": "2026-07-15", "value": 100, "dq": "verified"},
+        {"date": "2026-10-15", "value": 135, "dq": "estimate"},
+        {"date": "2026-11-15", "value": 144, "dq": "verified"}
+      ],
+      "index_label": "GPU street price index, July 2026 = 100"
+    },
+    "memory": {
+      "monthly_pct": 4.0,
+      "outlook": "rising",
+      "note": "TrendForce forecast DRAM contract prices +10-15% QoQ in Q4 2026 (about 4% a month) with PC DRAM allocation shrinking further in 2027. Falling DDR5 chip spot prices have not reached retail kits.",
+      "source": "https://www.guru3d.com/story/dram-and-nand-contract-prices-forecast-to-rise-as-much-as-in-q4-2026/"
+    },
+    "storage": {
+      "monthly_pct": 3.0,
+      "outlook": "rising",
+      "note": "NAND contract prices are forecast to rise in Q4 2026 and TrendForce expects high prices into at least H1 2028; December's wafer-price drop could turn this. 3% a month is an ssembl estimate.",
+      "source": "https://www.guru3d.com/story/dram-and-nand-contract-prices-forecast-to-rise-as-much-as-in-q4-2026/"
+    },
+    "cpu": {
+      "monthly_pct": 0,
+      "outlook": "stable",
+      "note": "CPU prices are not part of the memory shortage. Zen 6 (around Computex 2027) and Intel Nova Lake (Q1 2027) are expected next year; current chips usually get cheaper when a new generation launches.",
+      "source": "https://www.techpowerup.com/355030/amd-zen-6-for-desktop-reportedly-pushed-to-computex-2027"
+    },
+    "motherboard": {"monthly_pct": 0, "outlook": "stable", "note": "No 2026 trend reported for boards.", "source": ""},
+    "psu": {"monthly_pct": 0, "outlook": "stable", "note": "No 2026 trend reported for power supplies.", "source": ""},
+    "case": {"monthly_pct": 0, "outlook": "stable", "note": "No 2026 trend reported for cases.", "source": ""},
+    "cooler": {"monthly_pct": 0, "outlook": "stable", "note": "No 2026 trend reported for coolers.", "source": ""}
+  },
+  "parts": {
+    "rtx-5080": [
+      {"date": "2026-09-15", "usd": 1500, "source": "TechSpot RTX 5070 vs RX 9070 XT, Sep 2026 (approx.) https://www.techspot.com/review/3168-geforce-rtx-5070-vs-radeon-rx-9070-xt/"}
+    ],
+    "rtx-5070-ti": [
+      {"date": "2026-02-15", "usd": 1000, "source": "Notebookcheck, Feb 2026 https://www.notebookcheck.net/Gamers-be-damned-RTX-5070-Ti-reaches-1-000-as-even-AMD-s-Value-RX-9070-XT-surges-21-in-price.1227511.0.html"},
+      {"date": "2026-09-15", "usd": 1100, "source": "TechSpot RTX 5070 vs RX 9070 XT, Sep 2026 (lower bound) https://www.techspot.com/review/3168-geforce-rtx-5070-vs-radeon-rx-9070-xt/"}
+    ],
+    "rtx-5070": [
+      {"date": "2026-06-15", "usd": 659.99, "source": "Newegg median, Jun 2026, via PCGamesN https://www.pcgamesn.com/nvidia/rtx-50-graphics-cards-prices-august-2026"},
+      {"date": "2026-08-15", "usd": 899.99, "source": "Newegg median, Aug 2026, via PCGamesN https://www.pcgamesn.com/nvidia/rtx-50-graphics-cards-prices-august-2026"},
+      {"date": "2026-09-15", "usd": 810, "source": "TechSpot RTX 5070 vs RX 9070 XT, Sep 2026 (800-820) https://www.techspot.com/review/3168-geforce-rtx-5070-vs-radeon-rx-9070-xt/"}
+    ],
+    "rtx-5060-ti-16gb": [
+      {"date": "2026-06-15", "usd": 569.99, "source": "Newegg median, Jun 2026, via PCGamesN https://www.pcgamesn.com/nvidia/rtx-50-graphics-cards-prices-august-2026"},
+      {"date": "2026-08-15", "usd": 804.99, "source": "Newegg median, Aug 2026, via PCGamesN https://www.pcgamesn.com/nvidia/rtx-50-graphics-cards-prices-august-2026"}
+    ],
+    "rtx-5060-ti-8gb": [
+      {"date": "2026-06-15", "usd": 469.99, "source": "Newegg median, Jun 2026, via PCGamesN https://www.pcgamesn.com/nvidia/rtx-50-graphics-cards-prices-august-2026"},
+      {"date": "2026-08-15", "usd": 529.99, "source": "Newegg median, Aug 2026, via PCGamesN https://www.pcgamesn.com/nvidia/rtx-50-graphics-cards-prices-august-2026"}
+    ],
+    "rx-9070-xt": [
+      {"date": "2026-09-15", "usd": 740, "source": "TechSpot RTX 5070 vs RX 9070 XT, Sep 2026 (730-750) https://www.techspot.com/review/3168-geforce-rtx-5070-vs-radeon-rx-9070-xt/"}
+    ],
+    "rx-9070": [
+      {"date": "2026-06-15", "usd": 600, "source": "TechSpot RX 9070 GRE review, Jun 2026 (approx.) https://www.techspot.com/review/3133-amd-radeon-rx-9070-gre/"}
+    ],
+    "rx-9060-xt-16gb": [
+      {"date": "2026-06-15", "usd": 445, "source": "TechSpot RX 9070 GRE review, Jun 2026 (440-450) https://www.techspot.com/review/3133-amd-radeon-rx-9070-gre/"}
+    ],
+    "samsung-9100-pro-1tb": [
+      {"date": "2026-09-15", "usd": 249.44, "source": "Amazon, Sep 2026"}
+    ],
+    "samsung-9100-pro-2tb": [
+      {"date": "2025-03-18", "usd": 299.99, "kind": "msrp", "source": "Samsung launch MSRP, Mar 2025"}
+    ],
+    "crucial-t710-2tb": [
+      {"date": "2025-09-15", "usd": 279.99, "kind": "msrp", "source": "Crucial launch MSRP, Sep 2025"}
+    ],
+    "kingston-fury-renegade-g5-2tb": [
+      {"date": "2025-10-15", "usd": 239.95, "kind": "msrp", "source": "Kingston launch MSRP, Oct 2025"}
+    ],
+    "seagate-ironwolf-4tb": [
+      {"date": "2023-01-15", "usd": 70, "source": "US spot check, early 2023"}
+    ],
+    "seagate-ironwolf-8tb": [
+      {"date": "2023-01-15", "usd": 130, "source": "US spot check, early 2023"}
+    ]
+  }
+}

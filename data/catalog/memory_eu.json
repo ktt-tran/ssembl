@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "prices_as_of": "2026-12-15",
+  "currency": "EUR",
+  "source": "ssembl_pc_parts_datasheet_dec2026.xlsx",
+  "items": [
+    {
+      "id": "g-skill-flare-x5-16gb-eu",
+      "brand": "G.Skill",
+      "model": "G.Skill Flare X5 (F5-6000J3038F8GH2-FX5)",
+      "type": "DDR5",
+      "capacity_gb": 16,
+      "modules": 2,
+      "module_gb": 8,
+      "speed_mts": 6000,
+      "cas": 30,
+      "rgb": false,
+      "price_eur": 305.46,
+      "dq": {
+        "tag": "verified",
+        "note": "EU price; not used in v1 (USD only)"
+      }
+    },
+    {
+      "id": "patriot-viper-venom-32gb-eu",
+      "brand": "Patriot",
+      "model": "Patriot Viper Venom (PVV532G600C36K)",
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6000,
+      "cas": 36,
+      "rgb": false,
+      "price_eur": 494.46,
+      "dq": {
+        "tag": "verified",
+        "note": "EU price; not used in v1 (USD only)"
+      }
+    },
+    {
+      "id": "patriot-viper-venom-rgb-32gb-eu",
+      "brand": "Patriot",
+      "model": "Patriot Viper Venom RGB (PVVR532G600C30K)",
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6000,
+      "cas": 30,
+      "rgb": true,
+      "price_eur": 519.03,
+      "dq": {
+        "tag": "verified",
+        "note": "EU price; not used in v1 (USD only)"
+      }
+    },
+    {
+      "id": "g-skill-flare-x5-32gb-eu",
+      "brand": "G.Skill",
+      "model": "G.Skill Flare X5 (F5-6000J3038F16GX2-FX5)",
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6000,
+      "cas": 30,
+      "rgb": false,
+      "price_eur": 660.0,
+      "dq": {
+        "tag": "verified",
+        "note": "EU price; not used in v1 (USD only)"
+      }
+    },
+    {
+      "id": "corsair-vengeance-32gb-eu",
+      "brand": "Corsair",
+      "model": "Corsair Vengeance (CMK32GX5M2B6000Z30)",
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6000,
+      "cas": 30,
+      "rgb": false,
+      "price_eur": 656.75,
+      "dq": {
+        "tag": "verified",
+        "note": "EU price; not used in v1 (USD only)"
+      }
+    },
+    {
+      "id": "corsair-vengeance-rgb-32gb-eu",
+      "brand": "Corsair",
+      "model": "Corsair Vengeance RGB (CMH32GX5M2B6400C32)",
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6400,
+      "cas": 32,
+      "rgb": true,
+      "price_eur": 599.0,
+      "dq": {
+        "tag": "verified",
+        "note": "EU price; not used in v1 (USD only)"
+      }
+    },
+    {
+      "id": "adata-xpg-lancer-blade-32gb-eu",
+      "brand": "ADATA",
+      "model": "ADATA XPG Lancer Blade (AX5U6000C3016G-DTLABBK)",
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6000,
+      "cas": 30,
+      "rgb": false,
+      "price_eur": 674.98,
+      "dq": {
+        "tag": "verified",
+        "note": "EU price; not used in v1 (USD only)"
+      }
+    },
+    {
+      "id": "g-skill-flare-x5-64gb-eu",
+      "brand": "G.Skill",
+      "model": "G.Skill Flare X5 (F5-6000J3040G32GX2-FX5)",
+      "type": "DDR5",
+      "capacity_gb": 64,
+      "modules": 2,
+      "module_gb": 32,
+      "speed_mts": 6000,
+      "cas": 30,
+      "rgb": false,
+      "price_eur": 1157.39,
+      "dq": {
+        "tag": "verified",
+        "note": "EU price; not used in v1 (USD only)"
+      }
+    },
+    {
+      "id": "corsair-vengeance-rgb-64gb-eu",
+      "brand": "Corsair",
+      "model": "Corsair Vengeance RGB (CMH64GX5M2B6000Z30)",
+      "type": "DDR5",
+      "capacity_gb": 64,
+      "modules": 2,
+      "module_gb": 32,
+      "speed_mts": 6000,
+      "cas": 30,
+      "rgb": true,
+      "price_eur": 1247.62,
+      "dq": {
+        "tag": "verified",
+        "note": "EU price; not used in v1 (USD only)"
+      }
+    }
+  ]
+}

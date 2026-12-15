@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ssembl games",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "gpu_factor",
+          "cpu_fps_ref",
+          "vram_need_gb",
+          "cache_sensitivity",
+          "mem_sensitivity"
+        ],
+        "properties": {
+          "gpu_factor": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "cpu_fps_ref": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "vram_need_gb": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "rt_factor": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "cache_sensitivity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "mem_sensitivity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    }
+  }
+}

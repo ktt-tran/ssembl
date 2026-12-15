@@ -1,0 +1,901 @@
+{
+  "schema_version": 1,
+  "prices_as_of": "2026-12-15",
+  "currency": "USD",
+  "source": "ssembl_pc_parts_datasheet_dec2026.xlsx",
+  "items": [
+    {
+      "id": "lian-li-lancool-217",
+      "brand": "Lian Li",
+      "model": "Lian Li Lancool 217",
+      "estimated_fields": [
+        "rad_side_mm",
+        "airflow"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": true,
+      "max_gpu_mm": 380.0,
+      "max_cooler_mm": 180.0,
+      "rad_top_mm": 360,
+      "rad_front_mm": 0,
+      "rad_side_mm": 0,
+      "fans_included": 5,
+      "airflow": 5,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 220.0,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 122.5,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "Excellent stock cooling, dedicated GPU intake fans; PWM/ARGB hub",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "lian-li-lancool-207-digital",
+      "brand": "Lian Li",
+      "model": "Lian Li Lancool 207 Digital",
+      "estimated_fields": [
+        "max_cooler_mm",
+        "rad_top_mm",
+        "rad_front_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 375.0,
+      "max_cooler_mm": 170,
+      "rad_top_mm": 360,
+      "rad_front_mm": 360,
+      "rad_side_mm": 0,
+      "fans_included": 4,
+      "airflow": 4,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 200,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 94.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "Good thermals; bottom fans help GPU; 6\" front display",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "fractal-design-north",
+      "brand": "Fractal Design",
+      "model": "Fractal Design North",
+      "estimated_fields": [
+        "max_cooler_mm",
+        "rad_top_mm",
+        "rad_front_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 356.0,
+      "max_cooler_mm": 170,
+      "rad_top_mm": 280,
+      "rad_front_mm": 360,
+      "rad_side_mm": 0,
+      "fans_included": 2,
+      "airflow": 4,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 255,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 135.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "Excellent thermals, noisy under load; glass version quieter but warmer",
+      "dq": {
+        "tag": "estimate",
+        "note": "V (cooler U)"
+      }
+    },
+    {
+      "id": "fractal-design-meshify-2",
+      "brand": "Fractal Design",
+      "model": "Fractal Design Meshify 2",
+      "estimated_fields": [
+        "max_cooler_mm",
+        "rad_top_mm",
+        "rad_front_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm",
+        "price"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 467.0,
+      "max_cooler_mm": 185,
+      "rad_top_mm": 360,
+      "rad_front_mm": 360,
+      "rad_side_mm": 0,
+      "fans_included": 3,
+      "airflow": 5,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 250,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 159.99,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "notes": "Excellent mesh-front cooling",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "fractal-design-summit",
+      "brand": "Fractal Design",
+      "model": "Fractal Design Summit",
+      "estimated_fields": [
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": true,
+      "max_gpu_mm": 425.0,
+      "max_gpu_front_rad_mm": 393.0,
+      "max_cooler_mm": 173.0,
+      "rad_top_mm": 360,
+      "rad_front_mm": 360,
+      "rad_side_mm": 0,
+      "fans_included": 3,
+      "airflow": 4,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 200,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 169.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "fractal-design-terra",
+      "brand": "Fractal Design",
+      "model": "Fractal Design Terra",
+      "estimated_fields": [
+        "max_cooler_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm"
+      ],
+      "type": "SFF (10.4 L)",
+      "mb_support": [
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 322.0,
+      "max_cooler_mm": 65,
+      "rad_top_mm": 0,
+      "rad_front_mm": 0,
+      "rad_side_mm": 0,
+      "fans_included": 0,
+      "airflow": 2,
+      "psu_types": [
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 130,
+      "expansion_slots": 3,
+      "price": {
+        "usd": 179.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "Limited cooling and PSU space",
+      "dq": {
+        "tag": "estimate",
+        "note": "V (cooler U)"
+      }
+    },
+    {
+      "id": "nzxt-h5-flow",
+      "brand": "NZXT",
+      "model": "NZXT H5 Flow (2024)",
+      "estimated_fields": [
+        "rad_side_mm",
+        "airflow",
+        "price"
+      ],
+      "type": "ATX mid (compact)",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 410.0,
+      "max_cooler_mm": 170.0,
+      "rad_top_mm": 240,
+      "rad_front_mm": 360,
+      "rad_side_mm": 0,
+      "fans_included": 2,
+      "airflow": 3,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 200.0,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 94.99,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "notes": "",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "nzxt-h7-flow",
+      "brand": "NZXT",
+      "model": "NZXT H7 Flow",
+      "estimated_fields": [
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 410.0,
+      "max_cooler_mm": 185.0,
+      "rad_top_mm": 360,
+      "rad_front_mm": 420,
+      "rad_side_mm": 0,
+      "fans_included": 3,
+      "airflow": 4,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 200,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 129.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "nzxt-h9-flow",
+      "brand": "NZXT",
+      "model": "NZXT H9 Flow (2025)",
+      "estimated_fields": [
+        "max_cooler_mm",
+        "rad_front_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm"
+      ],
+      "type": "Dual-chamber \"fish tank\"",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 459.0,
+      "max_cooler_mm": 165,
+      "rad_top_mm": 420,
+      "rad_front_mm": 0,
+      "rad_side_mm": 420,
+      "fans_included": 4,
+      "airflow": 4,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 200,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 169.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "Top performer in TH CPU-only thermal test at full speed",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "corsair-frame-4000d-rs-argb",
+      "brand": "Corsair",
+      "model": "Corsair FRAME 4000D RS ARGB",
+      "estimated_fields": [
+        "rad_side_mm",
+        "airflow"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": true,
+      "max_gpu_mm": 405,
+      "max_cooler_mm": 170.0,
+      "rad_top_mm": 360,
+      "rad_front_mm": 360,
+      "rad_side_mm": 360,
+      "fans_included": 3,
+      "airflow": 4,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 220.0,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 124.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "corsair-4000d-airflow",
+      "brand": "Corsair",
+      "model": "Corsair 4000D Airflow",
+      "estimated_fields": [
+        "rad_side_mm",
+        "airflow",
+        "price"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 360,
+      "max_cooler_mm": 170,
+      "rad_top_mm": 280,
+      "rad_front_mm": 360,
+      "rad_side_mm": 0,
+      "fans_included": 2,
+      "airflow": 4,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 220,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 97.5,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "notes": "Spec clearance ~10 mm conservative",
+      "dq": {
+        "tag": "estimate",
+        "note": "Top 280 mm only with low-profile RAM (240 mm otherwise); checked 2026-12-15: https://www.manualslib.com/guide/3613803/corsair-4000d-4000d-airflow-manual.html"
+      }
+    },
+    {
+      "id": "corsair-2500d-airflow",
+      "brand": "Corsair",
+      "model": "Corsair 2500D Airflow",
+      "estimated_fields": [
+        "max_cooler_mm",
+        "rad_top_mm",
+        "rad_front_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm"
+      ],
+      "type": "mATX dual-chamber",
+      "mb_support": [
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": true,
+      "max_gpu_mm": 400.0,
+      "max_cooler_mm": 180,
+      "rad_top_mm": 360,
+      "rad_front_mm": 0,
+      "rad_side_mm": 360,
+      "fans_included": 0,
+      "airflow": 3,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 200,
+      "expansion_slots": 5,
+      "price": {
+        "usd": 159.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "Good airflow",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "phanteks-xt-pro-ultra",
+      "brand": "Phanteks",
+      "model": "Phanteks XT Pro Ultra",
+      "estimated_fields": [
+        "max_cooler_mm",
+        "rad_top_mm",
+        "rad_front_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm",
+        "price"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": true,
+      "max_gpu_mm": 415.0,
+      "max_cooler_mm": 184,
+      "rad_top_mm": 360,
+      "rad_front_mm": 360,
+      "rad_side_mm": 0,
+      "fans_included": 4,
+      "airflow": 4,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 200,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 80.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "Strong airflow; no removable front filter",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "montech-tg3",
+      "brand": "Montech",
+      "model": "Montech TG3",
+      "estimated_fields": [
+        "rad_front_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 430.0,
+      "max_cooler_mm": 180.0,
+      "rad_top_mm": 360,
+      "rad_front_mm": 0,
+      "rad_side_mm": 240,
+      "fans_included": 4,
+      "airflow": 3,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 200,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 59.9,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "Good normalized CPU cooling; GPU a bit warmer",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "montech-air-903-max",
+      "brand": "Montech",
+      "model": "Montech AIR 903 MAX",
+      "estimated_fields": [
+        "rad_side_mm",
+        "airflow"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 400.0,
+      "max_cooler_mm": 180.0,
+      "rad_top_mm": 360,
+      "rad_front_mm": 360,
+      "rad_side_mm": 0,
+      "fans_included": 4,
+      "airflow": 4,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 240.0,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 79.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "Tested by TH, not recommended",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "cooler-master-haf-ii-500",
+      "brand": "Cooler Master",
+      "model": "Cooler Master HAF II 500",
+      "estimated_fields": [
+        "rad_top_mm",
+        "rad_front_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm",
+        "price"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 430.0,
+      "max_cooler_mm": 220.0,
+      "rad_top_mm": 360,
+      "rad_front_mm": 360,
+      "rad_side_mm": 0,
+      "fans_included": 3,
+      "airflow": 5,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 200,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 197.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "High airflow, quiet even at 100%",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "cooler-master-cosmos-alpha",
+      "brand": "Cooler Master",
+      "model": "Cooler Master Cosmos Alpha",
+      "estimated_fields": [
+        "max_cooler_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm"
+      ],
+      "type": "Full tower",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 400.0,
+      "max_cooler_mm": 190,
+      "rad_top_mm": 420,
+      "rad_front_mm": 420,
+      "rad_side_mm": 360,
+      "fans_included": 3,
+      "airflow": 4,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 250,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 399.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "Excellent cooling potential",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "hyte-x50",
+      "brand": "Hyte",
+      "model": "Hyte X50",
+      "estimated_fields": [
+        "max_cooler_mm",
+        "rad_front_mm",
+        "rad_side_mm",
+        "airflow",
+        "psu_max_mm"
+      ],
+      "type": "ATX mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 430.0,
+      "max_cooler_mm": 175,
+      "rad_top_mm": 0,
+      "rad_front_mm": 0,
+      "rad_side_mm": 360,
+      "fans_included": 0,
+      "airflow": 2,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 200,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 155.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Cases tab"
+      },
+      "notes": "No red flags, not a top performer",
+      "dq": {
+        "tag": "estimate",
+        "note": "V"
+      }
+    },
+    {
+      "id": "hyte-y70",
+      "brand": "Hyte",
+      "model": "Hyte Y70",
+      "estimated_fields": [
+        "airflow",
+        "price"
+      ],
+      "type": "Dual-chamber mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 422,
+      "max_cooler_mm": 180,
+      "rad_top_mm": 360,
+      "rad_front_mm": 0,
+      "rad_side_mm": 360,
+      "fans_included": 0,
+      "airflow": 3,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 235,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 199.99,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "notes": "",
+      "dq": {
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://hyte.com/store/y70/cs-hyte-y70-ww"
+      }
+    },
+    {
+      "id": "lian-li-o11-vision",
+      "brand": "Lian Li",
+      "model": "Lian Li O11 Vision",
+      "estimated_fields": [
+        "mb_support",
+        "rad_top_mm",
+        "rad_side_mm",
+        "airflow",
+        "price"
+      ],
+      "type": "Dual-chamber mid",
+      "mb_support": [
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 430,
+      "max_cooler_mm": 174,
+      "rad_top_mm": 360,
+      "rad_front_mm": 0,
+      "rad_side_mm": 360,
+      "fans_included": 0,
+      "airflow": 3,
+      "psu_types": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 232,
+      "expansion_slots": 7,
+      "price": {
+        "usd": 119.99,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "notes": "",
+      "dq": {
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.thefpsreview.com/case/lian-li-o11-vision-white/"
+      }
+    },
+    {
+      "id": "cooler-master-nr200p",
+      "brand": "Cooler Master",
+      "model": "Cooler Master NR200P",
+      "estimated_fields": [
+        "airflow",
+        "price"
+      ],
+      "type": "SFF ITX (~18 L)",
+      "mb_support": [
+        "ITX"
+      ],
+      "back_connect": false,
+      "max_gpu_mm": 330,
+      "max_cooler_mm": 153,
+      "rad_top_mm": 0,
+      "rad_front_mm": 0,
+      "rad_side_mm": 280,
+      "fans_included": 2,
+      "airflow": 3,
+      "psu_types": [
+        "SFX",
+        "SFX-L"
+      ],
+      "psu_max_mm": 130,
+      "expansion_slots": 3,
+      "price": {
+        "usd": 109.99,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "notes": "",
+      "dq": {
+        "tag": "estimate",
+        "note": "Original NR200P: 153 mm cooler with glass panel, radiators on the side; checked 2026-12-15: https://www.coolermaster.com/en-global/products/masterbox-nr200p.html, https://www.techpowerup.com/review/cooler-master-nr200p/"
+      }
+    }
+  ]
+}

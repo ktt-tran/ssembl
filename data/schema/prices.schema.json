@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ktt-tran/ssembl/data/schema/prices.schema.json",
+  "title": "ssembl price history",
+  "type": "object",
+  "required": ["schema_version", "as_of", "markets", "parts"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "as_of": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "currency": {"const": "USD"},
+    "note": {"type": "string"},
+    "markets": {
+      "type": "object",
+      "propertyNames": {"enum": ["cpu", "gpu", "motherboard", "memory", "storage", "psu", "case", "cooler"]},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["monthly_pct", "outlook"],
+        "properties": {
+          "monthly_pct": {"type": "number", "minimum": -30, "maximum": 30},
+          "outlook": {"enum": ["rising", "falling", "stable"]},
+          "note": {"type": "string"},
+          "source": {"type": "string"},
+          "index_label": {"type": "string"},
+          "index": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["date", "value"],
+              "properties": {
+                "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+                "value": {"type": "number", "exclusiveMinimum": 0},
+                "dq": {"enum": ["verified", "spec", "estimate"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "parts": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["date", "usd", "source"],
+          "additionalProperties": false,
+          "properties": {
+            "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+            "usd": {"type": "number", "exclusiveMinimum": 0},
+            "kind": {"enum": ["msrp", "street"]},
+            "source": {"type": "string", "minLength": 3}
+          }
+        }
+      }
+    }
+  }
+}

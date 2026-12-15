@@ -1,0 +1,125 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    name: Validate data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install jsonschema
+        run: python3 -m pip install --user jsonschema
+      - name: Check catalog against schemas and cross references
+        run: python3 tools/validate_data.py
+
+  linux:
+    name: Linux (GCC, warnings as errors, GUI smoke test)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build xvfb libgl-dev libgl1-mesa-dri \
+            libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxkbcommon-dev
+      - name: Configure
+        run: cmake --preset ci
+      - name: Build
+        run: cmake --build --preset ci
+      - name: Test
+        run: ctest --preset ci
+      - name: CLI smoke test
+        run: |
+          ./build/ci/src/cli/ssembl-cli validate-data
+          ./build/ci/src/cli/ssembl-cli check data/presets/02-1440p-sweet-spot.ssembl
+          ./build/ci/src/cli/ssembl-cli calibrate --all
+      - name: GUI smoke test (headless screenshot)
+        run: |
+          xvfb-run -a -s "-screen 0 1700x1000x24" ./build/ci/src/gui/ssembl-gui --screenshot gui.ppm --frames 10
+          test -s gui.ppm
+
+  sanitizers:
+    name: Linux (ASan + UBSan)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Configure
+        run: cmake --preset asan
+      - name: Build
+        run: cmake --build --preset asan
+      - name: Test
+        run: ctest --preset asan
+
+  macos:
+    name: macOS (AppleClang)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Ninja
+        run: brew install ninja
+      - name: Configure
+        run: cmake --preset release
+      - name: Build
+        run: cmake --build --preset release
+      - name: Test
+        run: ctest --preset release
+
+  windows:
+    name: Windows (MSVC)
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure
+        run: cmake --preset msvc
+      - name: Build
+        run: cmake --build --preset msvc
+      - name: Test
+        run: ctest --preset msvc
+
+  package:
+    name: Package smoke test (Linux tar.gz)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Build, install and package without the GUI
+        run: |
+          cmake --preset headless
+          cmake --build --preset headless
+          cmake --install build/headless --prefix "$PWD/stage"
+          (cd build/headless && cpack)
+      - name: Installed CLI finds its data from PATH
+        run: |
+          cd /tmp
+          PATH="$GITHUB_WORKSPACE/stage/bin:$PATH" ssembl-cli validate-data
+
+  coverage:
+    name: Core line coverage (NFR-6, at least 80%)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y ninja-build
+          python3 -m pip install --user gcovr
+      - name: Build with coverage
+        run: |
+          cmake -S . -B build/cov -G Ninja -DCMAKE_BUILD_TYPE=Debug -DSSEMBL_BUILD_GUI=OFF \
+            -DCMAKE_CXX_FLAGS=--coverage -DCMAKE_EXE_LINKER_FLAGS=--coverage
+          cmake --build build/cov
+      - name: Test
+        run: ctest --test-dir build/cov --output-on-failure
+      - name: Report and enforce 80% on src/core
+        run: |
+          gcovr -r . --filter 'src/core/' --gcov-ignore-errors=no_working_dir_found \
+            --gcov-ignore-parse-errors=all --fail-under-line 80 build/cov

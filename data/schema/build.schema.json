@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ssembl build file (.ssembl)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "builds"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "builds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "cpu": {
+            "type": "string"
+          },
+          "gpu": {
+            "type": "string"
+          },
+          "motherboard": {
+            "type": "string"
+          },
+          "cooler": {
+            "type": "string"
+          },
+          "psu": {
+            "type": "string"
+          },
+          "case": {
+            "type": "string"
+          },
+          "memory": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "storage": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "extra_fans": {
+            "type": "integer"
+          },
+          "radiator_position": {
+            "enum": [
+              "auto",
+              "top",
+              "front",
+              "side"
+            ]
+          },
+          "budget_usd": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

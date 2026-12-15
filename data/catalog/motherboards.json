@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "prices_as_of": "2026-12-15",
+  "currency": "USD",
+  "source": "ssembl_pc_parts_datasheet_dec2026.xlsx",
+  "items": [
+    {
+      "id": "asus-rog-crosshair-x870e-glacial",
+      "brand": "ASUS",
+      "model": "ASUS ROG Crosshair X870E Glacial",
+      "estimated_fields": [
+        "eps_connectors"
+      ],
+      "socket": "AM5",
+      "chipset": "X870E",
+      "form_factor": "E-ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 7,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 1199.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asrock-x870e-taichi",
+      "brand": "ASRock",
+      "model": "ASRock X870E Taichi",
+      "estimated_fields": [
+        "m2_slots",
+        "eps_connectors"
+      ],
+      "socket": "AM5",
+      "chipset": "X870E",
+      "form_factor": "E-ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 5,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 476.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "gigabyte-x870e-aorus-aero-x3d-wood",
+      "brand": "Gigabyte",
+      "model": "Gigabyte X870E Aorus Aero X3D Wood",
+      "estimated_fields": [
+        "eps_connectors"
+      ],
+      "socket": "AM5",
+      "chipset": "X870E",
+      "form_factor": "ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 4,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 449.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asrock-x870e-challenger-wifi",
+      "brand": "ASRock",
+      "model": "ASRock X870E Challenger WiFi",
+      "estimated_fields": [
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "AM5",
+      "chipset": "X870E",
+      "form_factor": "ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 4,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 290.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "gigabyte-x870-aorus-stealth",
+      "brand": "Gigabyte",
+      "model": "Gigabyte X870 Aorus Stealth",
+      "estimated_fields": [
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "AM5",
+      "chipset": "X870",
+      "form_factor": "ATX",
+      "back_connect": true,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 4,
+      "m2_gen5": 2,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 299.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "msi-mag-b850-tomahawk-wifi-ii",
+      "brand": "MSI",
+      "model": "MSI MAG B850 Tomahawk WiFi II",
+      "estimated_fields": [
+        "pcie_x16_gen",
+        "eps_connectors"
+      ],
+      "socket": "AM5",
+      "chipset": "B850",
+      "form_factor": "ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 4,
+      "m2_gen5": 2,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 229.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asrock-b850i-lightning-wifi",
+      "brand": "ASRock",
+      "model": "ASRock B850I Lightning WiFi",
+      "estimated_fields": [
+        "m2_slots",
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "AM5",
+      "chipset": "B850",
+      "form_factor": "ITX",
+      "back_connect": false,
+      "dimm_slots": 2,
+      "mem_type": "DDR5",
+      "max_mem_gb": 128,
+      "max_mem_mts": 8000,
+      "m2_slots": 2,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 6E",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 200.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "gigabyte-b650-aorus-elite-ax-ice",
+      "brand": "Gigabyte",
+      "model": "Gigabyte B650 Aorus Elite AX Ice",
+      "estimated_fields": [
+        "eps_connectors"
+      ],
+      "socket": "AM5",
+      "chipset": "B650",
+      "form_factor": "ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 3,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 4,
+      "wifi": "Wi-Fi 6E",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 149.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "msi-z890-godlike",
+      "brand": "MSI",
+      "model": "MSI Z890 Godlike",
+      "estimated_fields": [
+        "eps_connectors"
+      ],
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "E-ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 9000,
+      "m2_slots": 8,
+      "m2_gen5": 4,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 1329.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asrock-z890-taichi-lite",
+      "brand": "ASRock",
+      "model": "ASRock Z890 Taichi Lite",
+      "estimated_fields": [
+        "eps_connectors"
+      ],
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 9000,
+      "m2_slots": 6,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Unknown",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 399.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "gigabyte-z890m-aorus-elite-wifi7-ice",
+      "brand": "Gigabyte",
+      "model": "Gigabyte Z890M Aorus Elite WiFi7 Ice",
+      "estimated_fields": [
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "mATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 9000,
+      "m2_slots": 3,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 210.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asus-prime-z890-p-wifi",
+      "brand": "ASUS",
+      "model": "ASUS Prime Z890-P WiFi",
+      "estimated_fields": [
+        "m2_slots",
+        "eps_connectors"
+      ],
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 4,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 199.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "msi-mag-b860-tomahawk-wifi",
+      "brand": "MSI",
+      "model": "MSI MAG B860 Tomahawk WiFi",
+      "estimated_fields": [
+        "eps_connectors"
+      ],
+      "socket": "LGA1851",
+      "chipset": "B860",
+      "form_factor": "ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 3,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 229.99,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "gigabyte-z790-aorus-xtreme",
+      "brand": "Gigabyte",
+      "model": "Gigabyte Z790 Aorus Xtreme",
+      "estimated_fields": [
+        "m2_slots",
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "LGA1700",
+      "chipset": "Z790",
+      "form_factor": "E-ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 192,
+      "max_mem_mts": 8000,
+      "m2_slots": 5,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Unknown",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 649.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asrock-z790-taichi-lite",
+      "brand": "ASRock",
+      "model": "ASRock Z790 Taichi Lite",
+      "estimated_fields": [
+        "m2_slots",
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "LGA1700",
+      "chipset": "Z790",
+      "form_factor": "E-ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 192,
+      "max_mem_mts": 7000,
+      "m2_slots": 5,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Unknown",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 350.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asrock-b760m-steel-legend-wifi",
+      "brand": "ASRock",
+      "model": "ASRock B760M Steel Legend WiFi",
+      "estimated_fields": [
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "mATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 192,
+      "max_mem_mts": 7000,
+      "m2_slots": 3,
+      "m2_gen5": 0,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 6E",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 160.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "msi-mag-b760m-mortar-wifi",
+      "brand": "MSI",
+      "model": "MSI MAG B760M Mortar WiFi",
+      "estimated_fields": [
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "LGA1700",
+      "chipset": "B760",
+      "form_factor": "mATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 192,
+      "max_mem_mts": 7000,
+      "m2_slots": 2,
+      "m2_gen5": 0,
+      "pcie_x16_gen": 5,
+      "wifi": "Unknown",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 190.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet Motherboards tab"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "msi-pro-a620m-e",
+      "brand": "MSI",
+      "model": "MSI PRO A620M-E",
+      "estimated_fields": [
+        "max_mem_gb",
+        "max_mem_mts",
+        "m2_gen5",
+        "pcie_x16_gen",
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "AM5",
+      "chipset": "A620",
+      "form_factor": "mATX",
+      "back_connect": false,
+      "dimm_slots": 2,
+      "mem_type": "DDR5",
+      "max_mem_gb": 128,
+      "max_mem_mts": 6400,
+      "m2_slots": 1,
+      "m2_gen5": 0,
+      "pcie_x16_gen": 4,
+      "wifi": "None",
+      "eps_connectors": 1,
+      "price": {
+        "usd": 100.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet range midpoint"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asrock-b840m-hdv-m-2",
+      "brand": "ASRock",
+      "model": "ASRock B840M-HDV/M.2",
+      "estimated_fields": [
+        "max_mem_gb",
+        "max_mem_mts",
+        "m2_gen5",
+        "pcie_x16_gen",
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "AM5",
+      "chipset": "B840",
+      "form_factor": "mATX",
+      "back_connect": false,
+      "dimm_slots": 2,
+      "mem_type": "DDR5",
+      "max_mem_gb": 128,
+      "max_mem_mts": 6400,
+      "m2_slots": 1,
+      "m2_gen5": 0,
+      "pcie_x16_gen": 3,
+      "wifi": "None",
+      "eps_connectors": 1,
+      "price": {
+        "usd": 105.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet range midpoint"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "msi-pro-h810m-b",
+      "brand": "MSI",
+      "model": "MSI PRO H810M-B",
+      "estimated_fields": [
+        "max_mem_gb",
+        "max_mem_mts",
+        "m2_gen5",
+        "pcie_x16_gen",
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "LGA1851",
+      "chipset": "H810",
+      "form_factor": "mATX",
+      "back_connect": false,
+      "dimm_slots": 2,
+      "mem_type": "DDR5",
+      "max_mem_gb": 128,
+      "max_mem_mts": 6400,
+      "m2_slots": 1,
+      "m2_gen5": 0,
+      "pcie_x16_gen": 5,
+      "wifi": "None",
+      "eps_connectors": 1,
+      "price": {
+        "usd": 105.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet range midpoint"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "gigabyte-b850-aorus-elite-wifi7",
+      "brand": "Gigabyte",
+      "model": "Gigabyte B850 Aorus Elite WiFi7",
+      "estimated_fields": [
+        "max_mem_gb",
+        "max_mem_mts",
+        "m2_gen5",
+        "pcie_x16_gen",
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "AM5",
+      "chipset": "B850",
+      "form_factor": "ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 3,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 4,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 215.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet range midpoint"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asus-rog-strix-x870-i-gaming-wifi",
+      "brand": "ASUS",
+      "model": "ASUS ROG Strix X870-I Gaming WiFi",
+      "estimated_fields": [
+        "max_mem_gb",
+        "max_mem_mts",
+        "m2_gen5",
+        "pcie_x16_gen",
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "AM5",
+      "chipset": "X870",
+      "form_factor": "ITX",
+      "back_connect": false,
+      "dimm_slots": 2,
+      "mem_type": "DDR5",
+      "max_mem_gb": 128,
+      "max_mem_mts": 8000,
+      "m2_slots": 2,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 400.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet range midpoint"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asus-rog-strix-z890-i-gaming-wifi",
+      "brand": "ASUS",
+      "model": "ASUS ROG Strix Z890-I Gaming WiFi",
+      "estimated_fields": [
+        "max_mem_gb",
+        "max_mem_mts",
+        "m2_gen5",
+        "pcie_x16_gen",
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "LGA1851",
+      "chipset": "Z890",
+      "form_factor": "ITX",
+      "back_connect": false,
+      "dimm_slots": 2,
+      "mem_type": "DDR5",
+      "max_mem_gb": 128,
+      "max_mem_mts": 8000,
+      "m2_slots": 2,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 400.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet range midpoint"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "msi-mag-x870-tomahawk-wifi",
+      "brand": "MSI",
+      "model": "MSI MAG X870 Tomahawk WiFi",
+      "estimated_fields": [
+        "max_mem_gb",
+        "max_mem_mts",
+        "m2_gen5",
+        "pcie_x16_gen",
+        "eps_connectors",
+        "price"
+      ],
+      "socket": "AM5",
+      "chipset": "X870",
+      "form_factor": "ATX",
+      "back_connect": false,
+      "dimm_slots": 4,
+      "mem_type": "DDR5",
+      "max_mem_gb": 256,
+      "max_mem_mts": 8000,
+      "m2_slots": 4,
+      "m2_gen5": 1,
+      "pcie_x16_gen": 5,
+      "wifi": "Wi-Fi 7",
+      "eps_connectors": 2,
+      "price": {
+        "usd": 280.0,
+        "as_of": "2026-11-15",
+        "source": "datasheet range midpoint"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    }
+  ]
+}

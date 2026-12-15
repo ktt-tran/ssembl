@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "prices_as_of": "2026-12-15",
+  "currency": "USD",
+  "source": "ssembl_pc_parts_datasheet_dec2026.xlsx",
+  "items": [
+    {
+      "id": "samsung-9100-pro-1tb",
+      "brand": "Samsung",
+      "model": "9100 Pro 1TB",
+      "interface": "pcie5",
+      "form_factor": "m2",
+      "capacity_gb": 1000,
+      "seq_read_mbps": 14700.0,
+      "seq_write_mbps": 13400.0,
+      "dram": true,
+      "tbw": 1200.0,
+      "heatsink": "recommended",
+      "price": {
+        "usd": 229.0,
+        "as_of": "2026-12-09",
+        "source": "Amazon"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "samsung-9100-pro-2tb",
+      "brand": "Samsung",
+      "model": "9100 Pro 2TB",
+      "interface": "pcie5",
+      "form_factor": "m2",
+      "capacity_gb": 2000,
+      "seq_read_mbps": 14700.0,
+      "seq_write_mbps": 13400.0,
+      "dram": true,
+      "tbw": 1200.0,
+      "heatsink": "recommended",
+      "price": {
+        "usd": 407.3,
+        "as_of": "2026-10-22",
+        "source": "Amazon"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "samsung-9100-pro-8tb",
+      "brand": "Samsung",
+      "model": "9100 Pro 8TB",
+      "interface": "pcie5",
+      "form_factor": "m2",
+      "capacity_gb": 8000,
+      "seq_read_mbps": 14700.0,
+      "seq_write_mbps": 13400.0,
+      "dram": true,
+      "tbw": 1200.0,
+      "heatsink": "recommended",
+      "price": {
+        "usd": 2255.99,
+        "as_of": "2026-11-15",
+        "source": "Amazon sale"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "samsung-990-pro-2tb",
+      "brand": "Samsung",
+      "model": "990 Pro 2TB",
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 2000,
+      "seq_read_mbps": 7450.0,
+      "seq_write_mbps": 6900.0,
+      "dram": true,
+      "tbw": 2400.0,
+      "heatsink": "optional",
+      "price": {
+        "usd": 379.74,
+        "as_of": "2026-11-15",
+        "source": "Tom's deal box"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "samsung-990-pro-4tb",
+      "brand": "Samsung",
+      "model": "990 Pro 4TB",
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 4000,
+      "seq_read_mbps": 7450.0,
+      "seq_write_mbps": 6900.0,
+      "dram": true,
+      "tbw": 2400.0,
+      "heatsink": "optional",
+      "price": {
+        "usd": 699.99,
+        "as_of": "2026-11-15",
+        "source": "Tom's deal box"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "samsung-990-evo-plus-1tb",
+      "brand": "Samsung",
+      "model": "990 EVO Plus 1TB",
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 1000,
+      "seq_read_mbps": 7250.0,
+      "seq_write_mbps": 6300.0,
+      "dram": false,
+      "tbw": 1200.0,
+      "heatsink": "no",
+      "price": {
+        "usd": 237.0,
+        "as_of": "2026-10-15",
+        "source": "listing"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "samsung-990-evo-plus-2tb",
+      "brand": "Samsung",
+      "model": "990 EVO Plus 2TB",
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 2000,
+      "seq_read_mbps": 7250.0,
+      "seq_write_mbps": 6300.0,
+      "dram": false,
+      "tbw": 1200.0,
+      "heatsink": "no",
+      "price": {
+        "usd": 366.5,
+        "as_of": "2026-10-22",
+        "source": "listing"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "samsung-990-2tb",
+      "brand": "Samsung",
+      "model": "990 2TB",
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 2000,
+      "seq_read_mbps": 7250.0,
+      "seq_write_mbps": 6450.0,
+      "dram": true,
+      "heatsink": "no",
+      "price": {
+        "usd": 329.99,
+        "as_of": "2026-10-22",
+        "source": "Amazon"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "wd-black-sn850x-2tb",
+      "brand": "WD",
+      "model": "WD_Black SN850X 2TB",
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 2000,
+      "seq_read_mbps": 7300.0,
+      "seq_write_mbps": 6600.0,
+      "dram": true,
+      "tbw": 2400.0,
+      "heatsink": "optional",
+      "price": {
+        "usd": 367.08,
+        "as_of": "2026-11-15",
+        "source": "Tom's deal box"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "wd-black-sn7100-2tb",
+      "brand": "WD",
+      "model": "WD_Black SN7100 2TB",
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 2000,
+      "seq_read_mbps": 7250.0,
+      "seq_write_mbps": 6900.0,
+      "dram": false,
+      "tbw": 2400.0,
+      "heatsink": "no",
+      "price": {
+        "usd": 149.99,
+        "as_of": "2026-11-15",
+        "source": "Tom's deal box"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "wd-black-sn8100-1tb",
+      "brand": "WD (Sandisk)",
+      "model": "WD_Black SN8100 1TB",
+      "estimated_fields": [
+        "capacity_gb",
+        "price"
+      ],
+      "interface": "pcie5",
+      "form_factor": "m2",
+      "capacity_gb": 1000,
+      "seq_read_mbps": 14900.0,
+      "seq_write_mbps": 14000.0,
+      "dram": true,
+      "tbw": 2400.0,
+      "heatsink": "recommended",
+      "price": {
+        "usd": 263.0,
+        "as_of": "2026-11-15",
+        "source": "Tom's deal box"
+      },
+      "dq": {
+        "tag": "unverified",
+        "note": "capacity not stated with price"
+      }
+    },
+    {
+      "id": "sandisk-optimus-gx-pro-8100-8tb",
+      "brand": "Sandisk",
+      "model": "Optimus GX Pro 8100 8TB",
+      "interface": "pcie5",
+      "form_factor": "m2",
+      "capacity_gb": 8000,
+      "seq_read_mbps": 14900.0,
+      "seq_write_mbps": 14000.0,
+      "dram": true,
+      "tbw": 4800.0,
+      "heatsink": "recommended",
+      "price": {
+        "usd": 2049.99,
+        "as_of": "2026-11-15",
+        "source": "Tom's deal box"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "crucial-t710-2tb",
+      "brand": "Crucial",
+      "model": "T710 2TB",
+      "interface": "pcie5",
+      "form_factor": "m2",
+      "capacity_gb": 2000,
+      "seq_read_mbps": 14900.0,
+      "seq_write_mbps": 13700.0,
+      "dram": true,
+      "tbw": 600.0,
+      "heatsink": "recommended",
+      "price": {
+        "usd": 262.95,
+        "as_of": "2026-10-15",
+        "source": "deal box"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "kingston-fury-renegade-g5-2tb",
+      "brand": "Kingston",
+      "model": "FURY Renegade G5 2TB",
+      "estimated_fields": [
+        "price"
+      ],
+      "interface": "pcie5",
+      "form_factor": "m2",
+      "capacity_gb": 2000,
+      "seq_read_mbps": 14200.0,
+      "seq_write_mbps": 11000.0,
+      "dram": true,
+      "tbw": 1000.0,
+      "heatsink": "recommended",
+      "price": {
+        "usd": 419.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate (1.75x pre-surge MSRP)"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "lexar-nm1090-pro-4tb",
+      "brand": "Lexar",
+      "model": "NM1090 Pro 4TB",
+      "interface": "pcie5",
+      "form_factor": "m2",
+      "capacity_gb": 4000,
+      "seq_read_mbps": 14000.0,
+      "seq_write_mbps": 13000.0,
+      "dram": true,
+      "tbw": 2800.0,
+      "heatsink": "recommended",
+      "price": {
+        "usd": 359.79,
+        "as_of": "2026-11-15",
+        "source": "Tom's deal box"
+      },
+      "dq": {
+        "tag": "verified",
+        "note": ""
+      }
+    },
+    {
+      "id": "lexar-nm790-2tb",
+      "brand": "Lexar",
+      "model": "NM790 2TB",
+      "estimated_fields": [
+        "capacity_gb",
+        "price"
+      ],
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 2000,
+      "seq_read_mbps": 7400.0,
+      "seq_write_mbps": 6500.0,
+      "dram": false,
+      "tbw": 3000.0,
+      "heatsink": "no",
+      "price": {
+        "usd": 254.72,
+        "as_of": "2026-11-15",
+        "source": "Tom's deal box"
+      },
+      "dq": {
+        "tag": "unverified",
+        "note": "capacity not stated with price"
+      }
+    },
+    {
+      "id": "crucial-p310-1tb",
+      "brand": "Crucial",
+      "model": "P310 1TB",
+      "estimated_fields": [
+        "price"
+      ],
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 1000,
+      "seq_read_mbps": 7100.0,
+      "seq_write_mbps": 6000.0,
+      "dram": true,
+      "tbw": 800.0,
+      "heatsink": "no",
+      "price": {
+        "usd": 144.0,
+        "as_of": "2026-10-15",
+        "source": "market average 1TB Gen4"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "kingston-nv3-1tb",
+      "brand": "Kingston",
+      "model": "NV3 1TB",
+      "estimated_fields": [
+        "price"
+      ],
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 1000,
+      "seq_read_mbps": 6000.0,
+      "seq_write_mbps": 5000.0,
+      "dram": true,
+      "tbw": 1280.0,
+      "heatsink": "no",
+      "price": {
+        "usd": 139.0,
+        "as_of": "2026-10-15",
+        "source": "market average 1TB Gen4"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "wd-blue-sn5100-1tb",
+      "brand": "WD",
+      "model": "WD Blue SN5100 1TB",
+      "estimated_fields": [
+        "price"
+      ],
+      "interface": "pcie4",
+      "form_factor": "m2",
+      "capacity_gb": 1000,
+      "seq_read_mbps": 7100.0,
+      "seq_write_mbps": 6700.0,
+      "dram": true,
+      "tbw": 1200.0,
+      "heatsink": "no",
+      "price": {
+        "usd": 135.0,
+        "as_of": "2026-10-15",
+        "source": "market average 1TB Gen4"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "corsair-mp700-pro-xt-2tb",
+      "brand": "Corsair",
+      "model": "MP700 Pro XT 2TB",
+      "estimated_fields": [
+        "price"
+      ],
+      "interface": "pcie5",
+      "form_factor": "m2",
+      "capacity_gb": 2000,
+      "seq_read_mbps": 14900.0,
+      "seq_write_mbps": 14700.0,
+      "dram": true,
+      "tbw": 2800.0,
+      "heatsink": "recommended",
+      "price": {
+        "usd": 449.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "samsung-870-evo-1tb",
+      "brand": "Samsung",
+      "model": "870 EVO 1TB",
+      "estimated_fields": [
+        "price"
+      ],
+      "interface": "sata",
+      "form_factor": "2.5in",
+      "capacity_gb": 1000,
+      "seq_read_mbps": 560.0,
+      "seq_write_mbps": 530.0,
+      "dram": true,
+      "tbw": 2400.0,
+      "heatsink": "no",
+      "price": {
+        "usd": 159.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "seagate-ironwolf-4tb",
+      "brand": "Seagate",
+      "model": "IronWolf 4TB",
+      "estimated_fields": [
+        "seq_read_mbps"
+      ],
+      "interface": "hdd",
+      "form_factor": "3.5in",
+      "capacity_gb": 4000,
+      "seq_read_mbps": 260,
+      "seq_write_mbps": 250,
+      "dram": true,
+      "heatsink": "no",
+      "price": {
+        "usd": 99.0,
+        "as_of": "2026-01-16",
+        "source": "US spot check"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "seagate-ironwolf-8tb",
+      "brand": "Seagate",
+      "model": "IronWolf 8TB",
+      "estimated_fields": [
+        "seq_read_mbps"
+      ],
+      "interface": "hdd",
+      "form_factor": "3.5in",
+      "capacity_gb": 8000,
+      "seq_read_mbps": 260,
+      "seq_write_mbps": 250,
+      "dram": true,
+      "heatsink": "no",
+      "price": {
+        "usd": 199.0,
+        "as_of": "2026-01-16",
+        "source": "US spot check"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "wd-red-plus-8tb",
+      "brand": "WD",
+      "model": "Red Plus 8TB",
+      "estimated_fields": [
+        "seq_read_mbps"
+      ],
+      "interface": "hdd",
+      "form_factor": "3.5in",
+      "capacity_gb": 8000,
+      "seq_read_mbps": 260,
+      "seq_write_mbps": 250,
+      "dram": true,
+      "heatsink": "no",
+      "price": {
+        "usd": 175.0,
+        "as_of": "2026-01-16",
+        "source": "US spot check"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "seagate-barracuda-24tb",
+      "brand": "Seagate",
+      "model": "BarraCuda 24TB",
+      "estimated_fields": [
+        "seq_read_mbps"
+      ],
+      "interface": "hdd",
+      "form_factor": "3.5in",
+      "capacity_gb": 24000,
+      "seq_read_mbps": 260,
+      "seq_write_mbps": 250,
+      "dram": true,
+      "heatsink": "no",
+      "price": {
+        "usd": 499.0,
+        "as_of": "2026-01-16",
+        "source": "US spot check"
+      },
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "prices_as_of": "2026-12-15",
+  "currency": "USD",
+  "source": "ssembl_pc_parts_datasheet_dec2026.xlsx",
+  "items": [
+    {
+      "id": "A620",
+      "socket": "AM5",
+      "status": "Current, entry",
+      "cpu_oc": false,
+      "mem_oc": true,
+      "gpu_pcie_gen": 4,
+      "m2_gen5": false,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "B840",
+      "socket": "AM5",
+      "status": "Current, entry",
+      "cpu_oc": false,
+      "mem_oc": true,
+      "gpu_pcie_gen": 3,
+      "m2_gen5": false,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "B650",
+      "socket": "AM5",
+      "status": "Phasing out (EOL announced Aug 2025)",
+      "cpu_oc": true,
+      "mem_oc": true,
+      "gpu_pcie_gen": 4,
+      "m2_gen5": true,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "B650E",
+      "socket": "AM5",
+      "status": "Legacy stock",
+      "cpu_oc": true,
+      "mem_oc": true,
+      "gpu_pcie_gen": 5,
+      "m2_gen5": true,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "B850",
+      "socket": "AM5",
+      "status": "Current mainstream",
+      "cpu_oc": true,
+      "mem_oc": true,
+      "gpu_pcie_gen": 4,
+      "m2_gen5": true,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "X670",
+      "socket": "AM5",
+      "status": "Legacy",
+      "cpu_oc": true,
+      "mem_oc": true,
+      "gpu_pcie_gen": 4,
+      "m2_gen5": true,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "X670E",
+      "socket": "AM5",
+      "status": "Legacy",
+      "cpu_oc": true,
+      "mem_oc": true,
+      "gpu_pcie_gen": 5,
+      "m2_gen5": true,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "X870",
+      "socket": "AM5",
+      "status": "Current",
+      "cpu_oc": true,
+      "mem_oc": true,
+      "gpu_pcie_gen": 5,
+      "m2_gen5": true,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "X870E",
+      "socket": "AM5",
+      "status": "Current high-end",
+      "cpu_oc": true,
+      "mem_oc": true,
+      "gpu_pcie_gen": 5,
+      "m2_gen5": true,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "H810",
+      "socket": "LGA1851",
+      "status": "Current, entry",
+      "cpu_oc": false,
+      "mem_oc": false,
+      "gpu_pcie_gen": 5,
+      "m2_gen5": false,
+      "max_dimm_slots": 2
+    },
+    {
+      "id": "B860",
+      "socket": "LGA1851",
+      "status": "Current mainstream",
+      "cpu_oc": false,
+      "mem_oc": true,
+      "gpu_pcie_gen": 5,
+      "m2_gen5": true,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "Z890",
+      "socket": "LGA1851",
+      "status": "Current enthusiast",
+      "cpu_oc": true,
+      "mem_oc": true,
+      "gpu_pcie_gen": 5,
+      "m2_gen5": true,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "B760",
+      "socket": "LGA1700",
+      "status": "Budget Raptor Lake",
+      "cpu_oc": false,
+      "mem_oc": true,
+      "gpu_pcie_gen": 4,
+      "m2_gen5": false,
+      "max_dimm_slots": 4
+    },
+    {
+      "id": "Z790",
+      "socket": "LGA1700",
+      "status": "Legacy enthusiast",
+      "cpu_oc": true,
+      "mem_oc": true,
+      "gpu_pcie_gen": 5,
+      "m2_gen5": true,
+      "max_dimm_slots": 4
+    }
+  ]
+}

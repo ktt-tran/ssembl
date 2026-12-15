@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "prices_as_of": "2026-12-15",
+  "currency": "USD",
+  "source": "ssembl_pc_parts_datasheet_dec2026.xlsx",
+  "items": [
+    {
+      "id": "be-quiet-pure-power-13-m-650w",
+      "brand": "be quiet!",
+      "model": "Pure Power 13 M 650W",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "length_mm"
+      ],
+      "wattage_w": 650,
+      "efficiency": "Gold",
+      "cybenetics": "",
+      "atx_version": 3.1,
+      "native_12v2x6": 1,
+      "pcie8_count": 2,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 160,
+      "warranty_years": 10,
+      "price": {
+        "usd": 100.0,
+        "as_of": "2026-06-01",
+        "source": "datasheet PSUs tab"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "be-quiet-straight-power-12-750w",
+      "brand": "be quiet!",
+      "model": "Straight Power 12 750W",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "length_mm"
+      ],
+      "wattage_w": 750,
+      "efficiency": "Gold",
+      "cybenetics": "",
+      "atx_version": 3.1,
+      "native_12v2x6": 1,
+      "pcie8_count": 3,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 160,
+      "warranty_years": 10,
+      "price": {
+        "usd": 99.9,
+        "as_of": "2026-06-01",
+        "source": "datasheet PSUs tab"
+      },
+      "tier": "A",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "corsair-sf750",
+      "brand": "Corsair",
+      "model": "SF750 (2024)",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "length_mm"
+      ],
+      "wattage_w": 750,
+      "efficiency": "Platinum",
+      "cybenetics": "Platinum",
+      "atx_version": 3.1,
+      "native_12v2x6": 1,
+      "pcie8_count": 3,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "SFX",
+      "length_mm": 100,
+      "warranty_years": 7,
+      "price": {
+        "usd": 154.99,
+        "as_of": "2026-06-01",
+        "source": "datasheet PSUs tab"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "cooler-master-mwe-gold-850-v3",
+      "brand": "Cooler Master",
+      "model": "MWE Gold 850 V3",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "length_mm"
+      ],
+      "wattage_w": 850,
+      "efficiency": "Gold",
+      "cybenetics": "Platinum",
+      "atx_version": 3.1,
+      "native_12v2x6": 0,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "modular",
+      "form_factor": "ATX",
+      "length_mm": 160,
+      "warranty_years": 10,
+      "price": {
+        "usd": 109.99,
+        "as_of": "2026-06-01",
+        "source": "datasheet PSUs tab"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "silverstone-hela-850r-platinum",
+      "brand": "Silverstone",
+      "model": "Hela 850R Platinum",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "price"
+      ],
+      "wattage_w": 850,
+      "efficiency": "Platinum",
+      "cybenetics": "",
+      "atx_version": 3.1,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 150,
+      "warranty_years": null,
+      "price": {
+        "usd": 149.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "corsair-rm850x",
+      "brand": "Corsair",
+      "model": "RM850x (2024)",
+      "estimated_fields": [
+        "atx_version",
+        "native_12v2x6",
+        "pcie8_count",
+        "eps_count",
+        "length_mm",
+        "price"
+      ],
+      "wattage_w": 850,
+      "efficiency": "Gold",
+      "cybenetics": "",
+      "atx_version": 3.0,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 160,
+      "warranty_years": null,
+      "price": {
+        "usd": 129.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "tier": "A",
+      "dq": {
+        "tag": "unverified",
+        "note": ""
+      }
+    },
+    {
+      "id": "corsair-rm1000x-shift",
+      "brand": "Corsair",
+      "model": "RM1000x Shift (2025)",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count"
+      ],
+      "wattage_w": 1000,
+      "efficiency": "Gold",
+      "cybenetics": "Gold",
+      "atx_version": 3.1,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 160,
+      "warranty_years": 10,
+      "price": {
+        "usd": 169.99,
+        "as_of": "2026-12-01",
+        "source": "datasheet PSUs tab"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "msi-mag-a1000gl",
+      "brand": "MSI",
+      "model": "MAG A1000GL",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "price"
+      ],
+      "wattage_w": 1000,
+      "efficiency": "Gold",
+      "cybenetics": "",
+      "atx_version": 3.1,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 150,
+      "warranty_years": 10,
+      "price": {
+        "usd": 149.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "asrock-steel-legend-sl-1000gw",
+      "brand": "ASRock",
+      "model": "Steel Legend SL-1000GW",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "price"
+      ],
+      "wattage_w": 1000,
+      "efficiency": "Gold",
+      "cybenetics": "",
+      "atx_version": 3.1,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 150,
+      "warranty_years": 10,
+      "price": {
+        "usd": 139.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "be-quiet-dark-power-13-1000w",
+      "brand": "be quiet!",
+      "model": "Dark Power 13 1000W",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "length_mm"
+      ],
+      "wattage_w": 1000,
+      "efficiency": "Titanium",
+      "cybenetics": "Titanium",
+      "atx_version": 3.0,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 160,
+      "warranty_years": 10,
+      "price": {
+        "usd": 219.9,
+        "as_of": "2026-06-01",
+        "source": "datasheet PSUs tab"
+      },
+      "tier": "S",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "lian-li-rs1200g",
+      "brand": "Lian Li",
+      "model": "RS1200G",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count"
+      ],
+      "wattage_w": 1200,
+      "efficiency": "Gold",
+      "cybenetics": "",
+      "atx_version": 3.1,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 150,
+      "warranty_years": 10,
+      "price": {
+        "usd": 165.99,
+        "as_of": "2026-06-01",
+        "source": "datasheet PSUs tab"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "enermax-platigemini-1200w",
+      "brand": "Enermax",
+      "model": "PlatiGemini 1200W",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "price"
+      ],
+      "wattage_w": 1200,
+      "efficiency": "Platinum",
+      "cybenetics": "",
+      "atx_version": 3.1,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 150,
+      "warranty_years": null,
+      "price": {
+        "usd": 249.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "silverstone-extreme-1200r-platinum",
+      "brand": "SilverStone",
+      "model": "Extreme 1200R Platinum",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "length_mm"
+      ],
+      "wattage_w": 1200,
+      "efficiency": "Platinum",
+      "cybenetics": "Platinum",
+      "atx_version": 3.1,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "SFX-L",
+      "length_mm": 125,
+      "warranty_years": 5,
+      "price": {
+        "usd": 329.6,
+        "as_of": "2026-06-01",
+        "source": "datasheet PSUs tab"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "seasonic-vertex-gx-1200",
+      "brand": "Seasonic",
+      "model": "Vertex GX-1200",
+      "estimated_fields": [
+        "native_12v2x6",
+        "pcie8_count",
+        "eps_count",
+        "length_mm",
+        "price"
+      ],
+      "wattage_w": 1200,
+      "efficiency": "Gold",
+      "cybenetics": "",
+      "atx_version": 3.0,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 160,
+      "warranty_years": null,
+      "price": {
+        "usd": 229.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "tier": "S",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "nzxt-c1500-platinum",
+      "brand": "NZXT",
+      "model": "C1500 Platinum",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count",
+        "length_mm"
+      ],
+      "wattage_w": 1500,
+      "efficiency": "Platinum",
+      "cybenetics": "Titanium",
+      "atx_version": 3.1,
+      "native_12v2x6": 2,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 180,
+      "warranty_years": 10,
+      "price": {
+        "usd": 329.99,
+        "as_of": "2026-06-01",
+        "source": "datasheet PSUs tab"
+      },
+      "tier": "",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "corsair-hx1500i",
+      "brand": "Corsair",
+      "model": "HX1500i",
+      "estimated_fields": [
+        "native_12v2x6",
+        "pcie8_count",
+        "eps_count",
+        "length_mm",
+        "price"
+      ],
+      "wattage_w": 1500,
+      "efficiency": "Platinum",
+      "cybenetics": "",
+      "atx_version": 3.0,
+      "native_12v2x6": 1,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 180,
+      "warranty_years": null,
+      "price": {
+        "usd": 349.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "tier": "S",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "seasonic-prime-tx-1600-noctua-edition",
+      "brand": "Seasonic",
+      "model": "Prime TX-1600 Noctua Edition",
+      "estimated_fields": [
+        "pcie8_count",
+        "eps_count"
+      ],
+      "wattage_w": 1600,
+      "efficiency": "Titanium",
+      "cybenetics": "Titanium",
+      "atx_version": 3.1,
+      "native_12v2x6": 2,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 210,
+      "warranty_years": 12,
+      "price": {
+        "usd": 570.0,
+        "as_of": "2026-06-01",
+        "source": "datasheet PSUs tab"
+      },
+      "tier": "S",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "corsair-ax1600i",
+      "brand": "Corsair",
+      "model": "AX1600i",
+      "estimated_fields": [
+        "native_12v2x6",
+        "pcie8_count",
+        "eps_count",
+        "length_mm",
+        "price"
+      ],
+      "wattage_w": 1600,
+      "efficiency": "Titanium",
+      "cybenetics": "",
+      "atx_version": 2.4,
+      "native_12v2x6": 0,
+      "pcie8_count": 4,
+      "eps_count": 2,
+      "modular": "full",
+      "form_factor": "ATX",
+      "length_mm": 180,
+      "warranty_years": null,
+      "price": {
+        "usd": 549.0,
+        "as_of": "2026-12-15",
+        "source": "ssembl estimate"
+      },
+      "tier": "S",
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    }
+  ]
+}

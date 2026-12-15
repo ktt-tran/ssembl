@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "prices_as_of": "2026-12-15",
+  "currency": "USD",
+  "source": "ssembl_pc_parts_datasheet_dec2026.xlsx",
+  "items": [
+    {
+      "id": "corsair-vengeance-rgb-ddr5-6000-16gb",
+      "brand": "Corsair",
+      "model": "Corsair Vengeance RGB DDR5-6000",
+      "estimated_fields": [
+        "voltage",
+        "height_mm"
+      ],
+      "type": "DDR5",
+      "capacity_gb": 16,
+      "modules": 2,
+      "module_gb": 8,
+      "speed_mts": 6000,
+      "cas": 36,
+      "voltage": 1.35,
+      "profiles": [
+        "XMP",
+        "EXPO"
+      ],
+      "rgb": true,
+      "height_mm": 44,
+      "cudimm": false,
+      "price": {
+        "usd": 309.99,
+        "as_of": "2026-11-15",
+        "source": "Newegg"
+      },
+      "regular_price_usd": 329.99,
+      "dq": {
+        "tag": "unverified",
+        "note": ""
+      }
+    },
+    {
+      "id": "v-color-manta-xsky-ddr5-6000-cl30-32gb",
+      "brand": "V-Color",
+      "model": "V-Color Manta XSky DDR5-6000 CL30",
+      "estimated_fields": [
+        "modules",
+        "voltage",
+        "height_mm"
+      ],
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6000,
+      "cas": 30,
+      "voltage": 1.35,
+      "profiles": [
+        "XMP",
+        "EXPO"
+      ],
+      "rgb": false,
+      "height_mm": 35,
+      "cudimm": false,
+      "price": {
+        "usd": 369.99,
+        "as_of": "2026-11-15",
+        "source": "Newegg"
+      },
+      "regular_price_usd": 529.99,
+      "dq": {
+        "tag": "unverified",
+        "note": ""
+      }
+    },
+    {
+      "id": "v-color-manta-xsky-ddr5-6400-cl32-32gb",
+      "brand": "V-Color",
+      "model": "V-Color Manta XSky DDR5-6400 CL32",
+      "estimated_fields": [
+        "voltage",
+        "height_mm"
+      ],
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6400,
+      "cas": 32,
+      "voltage": 1.35,
+      "profiles": [
+        "EXPO"
+      ],
+      "rgb": true,
+      "height_mm": 44,
+      "cudimm": false,
+      "price": {
+        "usd": 419.99,
+        "as_of": "2026-11-15",
+        "source": "Newegg"
+      },
+      "regular_price_usd": 579.99,
+      "dq": {
+        "tag": "unverified",
+        "note": ""
+      }
+    },
+    {
+      "id": "patriot-viper-venom-ddr5-6000-cl36-32gb",
+      "brand": "Patriot",
+      "model": "Patriot Viper Venom DDR5-6000 CL36",
+      "estimated_fields": [
+        "voltage",
+        "height_mm"
+      ],
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6000,
+      "cas": 36,
+      "voltage": 1.35,
+      "profiles": [
+        "EXPO"
+      ],
+      "rgb": false,
+      "height_mm": 35,
+      "cudimm": false,
+      "price": {
+        "usd": 444.99,
+        "as_of": "2026-11-15",
+        "source": "Newegg"
+      },
+      "regular_price_usd": 459.99,
+      "dq": {
+        "tag": "unverified",
+        "note": ""
+      }
+    },
+    {
+      "id": "corsair-vengeance-rgb-ddr5-5600-32gb",
+      "brand": "Corsair",
+      "model": "Corsair Vengeance RGB DDR5-5600",
+      "estimated_fields": [
+        "voltage",
+        "height_mm"
+      ],
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 5600,
+      "cas": 40,
+      "voltage": 1.35,
+      "profiles": [
+        "EXPO",
+        "XMP"
+      ],
+      "rgb": true,
+      "height_mm": 44,
+      "cudimm": false,
+      "price": {
+        "usd": 455.6,
+        "as_of": "2026-11-15",
+        "source": "Corsair"
+      },
+      "regular_price_usd": 535.99,
+      "dq": {
+        "tag": "unverified",
+        "note": ""
+      }
+    },
+    {
+      "id": "teamgroup-t-force-vulcan-eco-ddr5-6400-32gb",
+      "brand": "TeamGroup",
+      "model": "TeamGroup T-Force Vulcan Eco DDR5-6400",
+      "estimated_fields": [
+        "voltage",
+        "height_mm"
+      ],
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6400,
+      "cas": 38,
+      "voltage": 1.35,
+      "profiles": [
+        "XMP",
+        "EXPO"
+      ],
+      "rgb": false,
+      "height_mm": 35,
+      "cudimm": false,
+      "price": {
+        "usd": 499.99,
+        "as_of": "2026-11-15",
+        "source": "Newegg"
+      },
+      "regular_price_usd": 549.99,
+      "dq": {
+        "tag": "unverified",
+        "note": ""
+      }
+    },
+    {
+      "id": "corsair-vengeance-32gb",
+      "brand": "Corsair",
+      "model": "Corsair Vengeance (speed n/s)",
+      "estimated_fields": [
+        "speed_mts",
+        "height_mm"
+      ],
+      "type": "DDR5",
+      "capacity_gb": 32,
+      "modules": 2,
+      "module_gb": 16,
+      "speed_mts": 6000,
+      "cas": 36,
+      "voltage": 1.25,
+      "profiles": [
+        "XMP",
+        "EXPO"
+      ],
+      "rgb": false,
+      "height_mm": 35,
+      "cudimm": false,
+      "price": {
+        "usd": 653.99,
+        "as_of": "2026-11-15",
+        "source": "Corsair"
+      },
+      "dq": {
+        "tag": "unverified",
+        "note": "speed not published"
+      }
+    },
+    {
+      "id": "teamgroup-t-create-expert-ddr5-6400-c32-48gb",
+      "brand": "TeamGroup",
+      "model": "TeamGroup T-Create Expert DDR5-6400 C32",
+      "estimated_fields": [
+        "height_mm"
+      ],
+      "type": "DDR5",
+      "capacity_gb": 48,
+      "modules": 2,
+      "module_gb": 24,
+      "speed_mts": 6400,
+      "cas": 32,
+      "voltage": 1.35,
+      "profiles": [
+        "EXPO",
+        "XMP"
+      ],
+      "rgb": false,
+      "height_mm": 35,
+      "cudimm": false,
+      "price": {
+        "usd": 849.99,
+        "as_of": "2026-11-15",
+        "source": "B&H"
+      },
+      "regular_price_usd": 892.99,
+      "dq": {
+        "tag": "estimate",
+        "note": ""
+      }
+    },
+    {
+      "id": "corsair-vengeance-ddr5-6000-64gb",
+      "brand": "Corsair",
+      "model": "Corsair Vengeance DDR5-6000",
+      "estimated_fields": [
+        "voltage",
+        "height_mm"
+      ],
+      "type": "DDR5",
+      "capacity_gb": 64,
+      "modules": 2,
+      "module_gb": 32,
+      "speed_mts": 6000,
+      "cas": 40,
+      "voltage": 1.35,
+      "profiles": [
+        "XMP",
+        "EXPO"
+      ],
+      "rgb": false,
+      "height_mm": 35,
+      "cudimm": false,
+      "price": {
+        "usd": 879.99,
+        "as_of": "2026-11-15",
+        "source": "Newegg"
+      },
+      "regular_price_usd": 1039.99,
+      "dq": {
+        "tag": "unverified",
+        "note": ""
+      }
+    },
+    {
+      "id": "corsair-vengeance-ddr5-5600-64gb",
+      "brand": "Corsair",
+      "model": "Corsair Vengeance DDR5-5600",
+      "estimated_fields": [
+        "voltage",
+        "height_mm"
+      ],
+      "type": "DDR5",
+      "capacity_gb": 64,
+      "modules": 2,
+      "module_gb": 32,
+      "speed_mts": 5600,
+      "cas": 40,
+      "voltage": 1.35,
+      "profiles": [
+        "XMP",
+        "EXPO"
+      ],
+      "rgb": false,
+      "height_mm": 35,
+      "cudimm": false,
+      "price": {
+        "usd": 1029.99,
+        "as_of": "2026-11-15",
+        "source": "Newegg"
+      },
+      "regular_price_usd": 1091.99,
+      "dq": {
+        "tag": "unverified",
+        "note": ""
+      }
+    }
+  ]
+}

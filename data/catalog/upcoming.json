@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "prices_as_of": "2026-12-15",
+  "currency": "USD",
+  "source": "ssembl_pc_parts_datasheet_dec2026.xlsx",
+  "items": [
+    {
+      "category": "cpu",
+      "name": "AMD Ryzen \"Olympic Ridge\" (Zen 6, Ryzen 10000?)",
+      "socket": "AM5",
+      "status": "NOT LAUNCHED: ~Computex 2027 or H2 2027 [S8][S9]",
+      "notes": "AM5 (confirmed socket [S10])"
+    },
+    {
+      "category": "cpu",
+      "name": "Intel Core Ultra 400 \"Nova Lake-S\"",
+      "socket": "LGA1954",
+      "status": "NOT LAUNCHED: first SKU Q1 2027 [S11]",
+      "notes": "900-series (new socket, no LGA1851 compat) [S11]"
+    },
+    {
+      "category": "gpu",
+      "name": "GeForce RTX 50 Super (5070/5070 Ti/5080 Super)",
+      "status": "RUMOR, reportedly shelved [9][16]",
+      "notes": "rumored 18/24/24 (3GB GDDR7) [16]"
+    },
+    {
+      "category": "gpu",
+      "name": "Arc Pro B70 (workstation)",
+      "status": "Launched, workstation only [15]",
+      "notes": "32"
+    },
+    {
+      "category": "gpu",
+      "name": "Arc B770",
+      "status": "RUMOR / not launched [4][14]",
+      "notes": "n/a"
+    },
+    {
+      "category": "chipset",
+      "name": "Z990 / Z970 / B960 (Intel 900-series)",
+      "socket": "LGA1954",
+      "status": "Upcoming — not on sale; Nova Lake CPUs Q1 2027"
+    }
+  ]
+}

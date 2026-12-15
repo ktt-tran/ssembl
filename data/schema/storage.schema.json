@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ssembl storage catalog",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "prices_as_of",
+    "items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "prices_as_of": {
+      "type": "string"
+    },
+    "currency": {
+      "const": "USD"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "brand",
+          "model",
+          "price",
+          "dq",
+          "interface",
+          "form_factor",
+          "capacity_gb",
+          "seq_read_mbps"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "price": {
+            "type": "object",
+            "required": [
+              "usd",
+              "as_of"
+            ],
+            "properties": {
+              "usd": {
+                "type": "number",
+                "minimum": 0
+              },
+              "as_of": {
+                "type": "string",
+                "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+              },
+              "source": {
+                "type": "string"
+              }
+            }
+          },
+          "dq": {
+            "type": "object",
+            "required": [
+              "tag"
+            ],
+            "properties": {
+              "tag": {
+                "enum": [
+                  "verified",
+                  "spec",
+                  "estimate",
+                  "unverified"
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "estimated_fields": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "interface": {
+            "enum": [
+              "pcie5",
+              "pcie4",
+              "pcie3",
+              "sata",
+              "hdd"
+            ]
+          },
+          "form_factor": {
+            "enum": [
+              "m2",
+              "2.5in",
+              "3.5in"
+            ]
+          },
+          "capacity_gb": {
+            "type": "integer"
+          },
+          "seq_read_mbps": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}

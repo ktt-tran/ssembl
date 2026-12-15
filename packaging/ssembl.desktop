@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ssembl
+GenericName=PC build simulator
+Comment=Check PC parts compatibility and simulate frame rates, power, temperatures and cost
+Exec=ssembl-gui
+Icon=ssembl
+Terminal=false
+Categories=Utility;Engineering;
+Keywords=PC;build;hardware;CPU;GPU;benchmark;

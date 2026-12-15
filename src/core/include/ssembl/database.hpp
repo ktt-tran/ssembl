@@ -72,6 +72,8 @@ public:
     static Database load(const std::filesystem::path& dataDir);
     /// Search order: explicit path, $SSEMBL_DATA, <exe dir>/data, <exe dir>/../share/ssembl/data,
     /// ./data, then the source-tree data folder compiled in.
+    /// Folder of the running executable (/proc/self/exe on Linux, so it works when started from PATH).
+    static std::filesystem::path executableDir(const char* argv0);
     static std::filesystem::path findDataDir(const std::filesystem::path& explicitDir = {},
                                              const std::filesystem::path& exeDir = {});
 

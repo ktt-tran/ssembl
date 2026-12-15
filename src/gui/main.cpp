@@ -26,6 +26,24 @@
 
 namespace {
 
+/// Per-user settings folder for the window layout (imgui.ini): the install folder may be read-only.
+std::filesystem::path settingsDir() {
+    namespace fs = std::filesystem;
+    fs::path base;
+#if defined(_WIN32)
+    if (const char* p = std::getenv("APPDATA")) base = p;
+#elif defined(__APPLE__)
+    if (const char* h = std::getenv("HOME")) base = fs::path(h) / "Library" / "Application Support";
+#else
+    if (const char* x = std::getenv("XDG_CONFIG_HOME"); x && *x) base = x;
+    else if (const char* h = std::getenv("HOME")) base = fs::path(h) / ".config";
+#endif
+    if (base.empty()) return {};
+    std::error_code ec;
+    fs::create_directories(base / "ssembl", ec);
+    return ec ? fs::path{} : base / "ssembl";
+}
+
 void glfwError(int code, const char* desc) { std::fprintf(stderr, "GLFW error %d: %s\n", code, desc); }
 
 bool writePpm(const std::string& path, int w, int h) {
@@ -65,10 +83,7 @@ int main(int argc, char** argv) {
 
     ssembl::Database db;
     try {
-        std::filesystem::path exeDir;
-        std::error_code ec;
-        const auto exe = std::filesystem::canonical(argv[0], ec);
-        if (!ec) exeDir = exe.parent_path();
+        const auto exeDir = ssembl::Database::executableDir(argc > 0 ? argv[0] : nullptr);
         db = ssembl::Database::load(ssembl::Database::findDataDir(dataArg, exeDir));
     } catch (const std::exception& e) {
         std::cerr << "ssembl-gui: cannot load data: " << e.what() << "\n";
@@ -102,7 +117,13 @@ int main(int argc, char** argv) {
     ImPlot::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard | ImGuiConfigFlags_DockingEnable;
-    if (shooting) io.IniFilename = nullptr;  // always the default layout for screenshots
+    static std::string iniPath;  // ImGui keeps the pointer
+    if (shooting) {
+        io.IniFilename = nullptr;  // always the default layout for screenshots
+    } else if (const auto dir = settingsDir(); !dir.empty()) {
+        iniPath = (dir / "imgui.ini").string();
+        io.IniFilename = iniPath.c_str();
+    }
     ImGui::StyleColorsDark();
     ImGuiStyle& style = ImGui::GetStyle();
     style.FrameRounding = 4;

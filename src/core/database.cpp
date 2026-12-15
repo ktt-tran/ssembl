@@ -486,6 +486,40 @@ Database Database::load(const fs::path& dataDir) {
     return db;
 }
 
+fs::path Database::executableDir(const char* argv0) {
+    std::error_code ec;
+#if defined(__linux__)
+    if (auto self = fs::read_symlink("/proc/self/exe", ec); !ec) return self.parent_path();
+#endif
+    if (!argv0 || !*argv0) return {};
+    fs::path p(argv0);
+    if (p.has_parent_path()) {
+        auto c = fs::canonical(p, ec);
+        return ec ? fs::absolute(p).parent_path() : c.parent_path();
+    }
+    // bare name: search PATH like the shell did
+    if (const char* path = std::getenv("PATH")) {
+#if defined(_WIN32)
+        const char sep = ';';
+#else
+        const char sep = ':';
+#endif
+        std::string all(path);
+        size_t start = 0;
+        while (start <= all.size()) {
+            const size_t end = all.find(sep, start);
+            const fs::path dir = all.substr(start, end == std::string::npos ? std::string::npos : end - start);
+            for (const char* ext : {"", ".exe"}) {
+                const fs::path cand = dir / (p.string() + ext);
+                if (!dir.empty() && fs::exists(cand, ec)) return fs::canonical(cand, ec).parent_path();
+            }
+            if (end == std::string::npos) break;
+            start = end + 1;
+        }
+    }
+    return fs::current_path(ec);
+}
+
 fs::path Database::findDataDir(const fs::path& explicitDir, const fs::path& exeDir) {
     auto ok = [](const fs::path& p) { return !p.empty() && fs::exists(p / "catalog" / "cpus.json"); };
     if (!explicitDir.empty()) {

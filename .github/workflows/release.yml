@@ -1,0 +1,86 @@
+name: Release
+
+# Push a tag like v1.0.0 to build installers for all three platforms and attach them to a
+# GitHub release. Run it by hand (workflow_dispatch) to get the packages as build artifacts only.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Package (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux, os: ubuntu-24.04, preset: release }
+          - { name: macos, os: macos-15, preset: release }
+          - { name: windows, os: windows-2022, preset: msvc }
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build xvfb libgl-dev libgl1-mesa-dri \
+            libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libxkbcommon-dev
+      - name: Install Ninja
+        if: runner.os == 'macOS'
+        run: brew install ninja
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+      - name: Package (zip / dmg / tar.gz)
+        working-directory: build/${{ matrix.preset }}
+        run: cpack -C Release
+      - name: Package AppImage
+        if: runner.os == 'Linux'
+        run: |
+          curl -sSL -o linuxdeploy \
+            https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage
+          chmod +x linuxdeploy
+          DESTDIR="$PWD/AppDir" cmake --install build/release --prefix /usr
+          ./linuxdeploy --appimage-extract-and-run --appdir AppDir \
+            --executable AppDir/usr/bin/ssembl-gui \
+            --desktop-file packaging/ssembl.desktop --icon-file packaging/ssembl.png --output appimage
+          version=$(grep -m1 -oP 'project\(ssembl VERSION \K[0-9.]+' CMakeLists.txt)
+          mv ssembl-*.AppImage "build/release/ssembl-${version}-linux-x86_64.AppImage"
+          xvfb-run -a -s "-screen 0 1700x1000x24" "build/release/ssembl-${version}-linux-x86_64.AppImage" \
+            --appimage-extract-and-run --screenshot gui.ppm --frames 5
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ssembl-${{ matrix.name }}
+          path: |
+            build/${{ matrix.preset }}/ssembl-*.zip
+            build/${{ matrix.preset }}/ssembl-*.dmg
+            build/${{ matrix.preset }}/ssembl-*.tar.gz
+            build/${{ matrix.preset }}/ssembl-*.AppImage
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create release with notes from CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          gh release create "$TAG" dist/* --title "ssembl $version" --notes-file notes.md

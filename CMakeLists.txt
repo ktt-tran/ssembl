@@ -15,6 +15,7 @@ option(SSEMBL_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 set(SSEMBL_DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/data" CACHE PATH "Data folder compiled in as the last-resort search path")
 
 include(cmake/Dependencies.cmake)
+include(cmake/Install.cmake)
 
 add_library(ssembl_warnings INTERFACE)
 if(MSVC)
@@ -40,6 +41,8 @@ endif()
 if(SSEMBL_BUILD_GUI)
     add_subdirectory(src/gui)
 endif()
+include(cmake/Packaging.cmake)
+
 if(SSEMBL_BUILD_TESTS)
     enable_testing()
     add_subdirectory(tests)

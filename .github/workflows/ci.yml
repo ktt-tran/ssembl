@@ -84,3 +84,21 @@ jobs:
         run: cmake --build --preset msvc
       - name: Test
         run: ctest --preset msvc
+
+  package:
+    name: Package smoke test (Linux tar.gz)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+      - name: Build, install and package without the GUI
+        run: |
+          cmake --preset headless
+          cmake --build --preset headless
+          cmake --install build/headless --prefix "$PWD/stage"
+          (cd build/headless && cpack)
+      - name: Installed CLI finds its data from PATH
+        run: |
+          cd /tmp
+          PATH="$GITHUB_WORKSPACE/stage/bin:$PATH" ssembl-cli validate-data

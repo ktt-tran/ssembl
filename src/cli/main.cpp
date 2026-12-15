@@ -219,7 +219,7 @@ int main(int argc, char** argv) {
     CLI11_PARSE(app, argc, argv);
 
     try {
-        const fs::path exeDir = fs::absolute(fs::path(argv[0])).parent_path();
+        const fs::path exeDir = Database::executableDir(argc > 0 ? argv[0] : nullptr);
         const Database db = Database::load(Database::findDataDir(c.dataDir, exeDir));
         const Scenario sc = scenarioFrom(c);
 

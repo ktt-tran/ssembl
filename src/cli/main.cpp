@@ -150,7 +150,7 @@ void printAdvice(const Advice& a) {
 
 int main(int argc, char** argv) {
     CLI::App app{"ssembl-cli: check, simulate and compare PC builds from the command line"};
-    app.set_version_flag("--version", std::string("ssembl ") + "0.1.0");
+    app.set_version_flag("--version", std::string("ssembl ") + SSEMBL_VERSION);
     Common c;
     app.add_option("--data", c.dataDir, "Data folder (default: auto-detect)");
     app.add_flag("--json", c.json, "Print machine-readable JSON");

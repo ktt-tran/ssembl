@@ -42,6 +42,9 @@ copy of `data/` next to each.
 
 ## Use
 
+Full walkthrough: [docs/user-guide.md](docs/user-guide.md). Prebuilt packages for Windows, macOS
+and Linux (zip, dmg, AppImage, tar.gz) are attached to each GitHub release.
+
 **Desktop app**: run `ssembl-gui`. Start from a preset (Presets menu) or the wizard (Tools > Build
 wizard), click parts in the Catalog (red `!` marks parts that would conflict, hover for why), and
 watch Results, Advisor and Compare update live. File > Save writes a `.ssembl` file;

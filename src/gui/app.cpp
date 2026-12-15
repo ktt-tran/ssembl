@@ -179,6 +179,7 @@ bool App::frame() {
     comparePanel();
     wizardPopup();
     filePopup();
+    aboutPopup();
     return !quit_;
 }
 
@@ -253,6 +254,7 @@ void App::menuBar() {
         ImGui::EndMenu();
     }
     if (ImGui::BeginMenu("View")) {
+        if (ImGui::MenuItem("About ssembl")) openAbout_ = true;
         if (ImGui::MenuItem("Reset layout")) {
             forceLayout_ = true;
             layoutDone_ = false;
@@ -1043,6 +1045,21 @@ void App::wizardPopup() {
         }
         ImGui::SameLine();
     }
+    if (ImGui::Button("Close")) ImGui::CloseCurrentPopup();
+    ImGui::EndPopup();
+}
+
+void App::aboutPopup() {
+    if (openAbout_) {
+        ImGui::OpenPopup("About ssembl");
+        openAbout_ = false;
+    }
+    if (!ImGui::BeginPopupModal("About ssembl", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) return;
+    textColored(kAccent, "ssembl " SSEMBL_VERSION);
+    text("PC build simulator: compatibility, frame rates, power, thermals, noise and cost.");
+    text(std::format("Catalog prices as of {}. Data folder: {}", db_.pricesAsOf, db_.dataDir.string()));
+    text("Formulas: docs/models.md. Sources: data/SOURCES.md. MIT License.");
+    textColored(kMuted, "Estimates are marked in the Data column and widen the fps range shown.");
     if (ImGui::Button("Close")) ImGui::CloseCurrentPopup();
     ImGui::EndPopup();
 }

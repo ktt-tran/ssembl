@@ -104,7 +104,7 @@ int main(int argc, char** argv) {
     if (scale <= 0) scale = 1.0f;
     GLFWwindow* window = glfwCreateWindow(static_cast<int>(static_cast<float>(width) * scale),
                                           static_cast<int>(static_cast<float>(height) * scale),
-                                          "ssembl - PC build simulator", nullptr, nullptr);
+                                          "ssembl " SSEMBL_VERSION " - PC build simulator", nullptr, nullptr);
     if (!window) {
         glfwTerminate();
         return 1;

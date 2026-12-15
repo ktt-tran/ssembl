@@ -45,6 +45,7 @@ private:
     void comparePanel();
     void wizardPopup();
     void filePopup();
+    void aboutPopup();
     void setupDockLayout(unsigned dockId);
 
     // helpers
@@ -90,6 +91,7 @@ private:
     enum class FileAction { None, Open, Save, ExportMd, ExportHtml, ExportCsv };
     FileAction fileAction_ = FileAction::None;
     bool openFile_ = false;
+    bool openAbout_ = false;
     char filePath_[512] = "";
 
     std::string statusMsg_;

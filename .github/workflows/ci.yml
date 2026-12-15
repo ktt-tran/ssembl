@@ -102,3 +102,24 @@ jobs:
         run: |
           cd /tmp
           PATH="$GITHUB_WORKSPACE/stage/bin:$PATH" ssembl-cli validate-data
+
+  coverage:
+    name: Core line coverage (NFR-6, at least 80%)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y ninja-build
+          python3 -m pip install --user gcovr
+      - name: Build with coverage
+        run: |
+          cmake -S . -B build/cov -G Ninja -DCMAKE_BUILD_TYPE=Debug -DSSEMBL_BUILD_GUI=OFF \
+            -DCMAKE_CXX_FLAGS=--coverage -DCMAKE_EXE_LINKER_FLAGS=--coverage
+          cmake --build build/cov
+      - name: Test
+        run: ctest --test-dir build/cov --output-on-failure
+      - name: Report and enforce 80% on src/core
+        run: |
+          gcovr -r . --filter 'src/core/' --gcov-ignore-errors=no_working_dir_found \
+            --gcov-ignore-parse-errors=all --fail-under-line 80 build/cov

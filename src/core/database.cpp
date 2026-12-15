@@ -439,7 +439,8 @@ Database Database::load(const fs::path& dataDir) {
         K.gpuHotC = opt(c, "gpu_hot_c", K.gpuHotC);
         K.ambientC = opt(c, "ambient_c", K.ambientC);
         K.perfPowerExp = opt(c, "perf_power_exp", K.perfPowerExp);
-        for (const auto& [id, b] : c.value("box_coolers", json::object()).items()) {
+        const json boxes = c.value("box_coolers", json::object());
+        for (const auto& [id, b] : boxes.items()) {
             BoxCooler bc;
             bc.id = id;
             bc.name = opt<std::string>(b, "name", id);

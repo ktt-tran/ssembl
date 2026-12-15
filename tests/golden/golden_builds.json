@@ -1,0 +1,37 @@
+{
+  "notes": "Golden accuracy cases from published reviews cited in the research datasheet (data/SOURCES.md). Tolerances follow PRD NFR-7: GPU-bound +/-10% (goal 5%), mixed CPU/GPU +/-15%, PSU within one standard size, CPU temperature +/-8 degC.",
+  "base": {
+    "cpu": "amd-ryzen-7-9800x3d", "gpu": "rtx-5090", "motherboard": "msi-mag-b850-tomahawk-wifi-ii",
+    "cooler": "arctic-liquid-freezer-iii-360", "memory": ["v-color-manta-xsky-ddr5-6000-cl30-32gb"],
+    "storage": ["wd-black-sn7100-2tb"], "psu": "lian-li-rs1200g", "case": "lian-li-lancool-217"
+  },
+  "cases": [
+    {"name": "9800X3D + RTX 5090 at 1080p reproduces the suite average", "kind": "fps", "res": "1080p", "expected": 203.8, "tolerance": 0.05, "source": "Tom's Hardware 2026 GPU hierarchy"},
+    {"name": "9800X3D + RTX 5090 at 4K reproduces the suite average", "kind": "fps", "res": "4k", "expected": 110.8, "tolerance": 0.05, "source": "Tom's Hardware 2026 GPU hierarchy"},
+    {"name": "250K Plus + RX 9060 XT 16GB at 1440p is GPU-bound near the suite figure", "kind": "fps", "res": "1440p",
+     "override": {"cpu": "intel-core-ultra-5-250k-plus", "motherboard": "msi-mag-b860-tomahawk-wifi", "gpu": "rx-9060-xt-16gb"},
+     "expected": 67.3, "tolerance": 0.10, "source": "Tom's Hardware 2026 GPU hierarchy (GPU-bound, any modern CPU)"},
+    {"name": "Core Ultra 7 270K Plus is about 20% slower than 9800X3D when CPU-bound", "kind": "cpu_ratio", "res": "1080p",
+     "a": {"cpu": "intel-core-ultra-7-270k-plus", "motherboard": "asus-prime-z890-p-wifi"}, "b": {},
+     "expected": 0.80, "tolerance": 0.15, "source": "[S4] Tom's Hardware 270K Plus review"},
+    {"name": "Ryzen 7 9850X3D is about 3% faster than 9800X3D", "kind": "cpu_ratio", "res": "1080p",
+     "a": {"cpu": "amd-ryzen-7-9850x3d"}, "b": {}, "expected": 1.03, "tolerance": 0.15, "source": "[S1] Tom's Hardware 9850X3D review"},
+    {"name": "Core Ultra 5 250K Plus is about 6% faster than 265K in games", "kind": "cpu_ratio", "res": "1080p",
+     "a": {"cpu": "intel-core-ultra-5-250k-plus", "motherboard": "asus-prime-z890-p-wifi"},
+     "b": {"cpu": "intel-core-ultra-7-265k", "motherboard": "asus-prime-z890-p-wifi"},
+     "expected": 1.06, "tolerance": 0.15, "source": "[S5] TechSpot 250K Plus review"},
+    {"name": "Ryzen 7 7800X3D is about 10% faster than 270K Plus", "kind": "cpu_ratio", "res": "1080p",
+     "a": {"cpu": "amd-ryzen-7-7800x3d"}, "b": {"cpu": "intel-core-ultra-7-270k-plus", "motherboard": "asus-prime-z890-p-wifi"},
+     "expected": 1.11, "tolerance": 0.15, "source": "[S4] Tom's Hardware 270K Plus review"},
+    {"name": "Gap compression: 9600X and 9800X3D land within 5% at 4K on an RTX 5070 Ti", "kind": "fps_ratio", "res": "4k",
+     "a": {"cpu": "amd-ryzen-5-9600x", "gpu": "rtx-5070-ti"}, "b": {"gpu": "rtx-5070-ti"},
+     "expected": 1.0, "tolerance": 0.05, "source": "GPU-bound behaviour in every 4K CPU review"},
+    {"name": "RTX 5090 system PSU within one size of the 1000 W vendor guidance", "kind": "psu_min",
+     "expected": 1000, "max": 1200, "source": "[11][12] NVIDIA/Seasonic PSU guidance"},
+    {"name": "RTX 5070 Ti system PSU near the 750 W vendor guidance", "kind": "psu_min",
+     "override": {"gpu": "rtx-5070-ti"}, "expected": 750, "max": 850, "source": "[11][12]"},
+    {"name": "NH-D15 G2 at ~250 W Intel load: about 52.5 degC over ambient", "kind": "cpu_temp",
+     "override": {"cpu": "intel-core-ultra-9-285k", "motherboard": "asus-prime-z890-p-wifi", "cooler": "noctua-nh-d15-g2"},
+     "expected": 74.5, "tolerance_c": 8, "source": "GamersNexus cooler testing (coolers tab)"}
+  ]
+}

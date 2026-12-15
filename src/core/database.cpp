@@ -1,5 +1,17 @@
 #include "ssembl/database.hpp"
 
+#if defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#elif defined(__APPLE__)
+#include <mach-o/dyld.h>
+#endif
+
 #include <algorithm>
 #include "ssembl/catalog.hpp"
 
@@ -528,6 +540,27 @@ fs::path Database::executableDir(const char* argv0) {
     std::error_code ec;
 #if defined(__linux__)
     if (auto self = fs::read_symlink("/proc/self/exe", ec); !ec) return self.parent_path();
+#elif defined(_WIN32)
+    {
+        std::wstring buf(1024, L'\0');
+        for (int i = 0; i < 6; ++i) {
+            const DWORD n = GetModuleFileNameW(nullptr, buf.data(), static_cast<DWORD>(buf.size()));
+            if (n == 0) break;
+            if (n < buf.size()) return fs::path(buf.substr(0, n)).parent_path();
+            buf.resize(buf.size() * 2);  // truncated: grow and retry
+        }
+    }
+#elif defined(__APPLE__)
+    {
+        uint32_t size = 0;
+        _NSGetExecutablePath(nullptr, &size);  // reports the needed size
+        std::string buf(size + 1, '\0');
+        if (_NSGetExecutablePath(buf.data(), &size) == 0) {
+            const fs::path exe(buf.c_str());
+            const auto c = fs::canonical(exe, ec);
+            return ec ? exe.parent_path() : c.parent_path();
+        }
+    }
 #endif
     if (!argv0 || !*argv0) return {};
     fs::path p(argv0);

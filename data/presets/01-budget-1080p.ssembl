@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "builds": [
+    {
+      "name": "Budget 1080p",
+      "cpu": "amd-ryzen-5-7500f",
+      "gpu": "arc-b580",
+      "motherboard": "msi-pro-a620m-e",
+      "memory": [
+        "corsair-vengeance-rgb-ddr5-6000-16gb"
+      ],
+      "storage": [
+        "wd-blue-sn5100-1tb"
+      ],
+      "psu": "be-quiet-pure-power-13-m-650w",
+      "case": "montech-air-903-max",
+      "budget_usd": 1200,
+      "notes": "Entry gaming at 1080p; bundled Wraith Stealth cooler."
+    }
+  ]
+}

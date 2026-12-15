@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "builds": [
+    {
+      "name": "Creator Workstation",
+      "cpu": "amd-ryzen-9-9950x",
+      "gpu": "rtx-5070-ti",
+      "motherboard": "msi-mag-x870-tomahawk-wifi",
+      "cooler": "thermalright-grand-vision-360",
+      "memory": [
+        "corsair-vengeance-ddr5-6000-64gb"
+      ],
+      "storage": [
+        "samsung-9100-pro-2tb",
+        "seagate-ironwolf-8tb"
+      ],
+      "psu": "corsair-rm1000x-shift",
+      "case": "fractal-design-meshify-2",
+      "notes": "Rendering and compiling first, gaming second."
+    }
+  ]
+}

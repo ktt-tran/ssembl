@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "builds": [
+    {
+      "name": "4K Enthusiast",
+      "cpu": "amd-ryzen-7-9850x3d",
+      "gpu": "rtx-5090",
+      "motherboard": "gigabyte-x870e-aorus-aero-x3d-wood",
+      "cooler": "arctic-liquid-freezer-iii-360",
+      "memory": [
+        "v-color-manta-xsky-ddr5-6400-cl32-32gb"
+      ],
+      "storage": [
+        "samsung-990-pro-4tb"
+      ],
+      "psu": "lian-li-rs1200g",
+      "case": "nzxt-h9-flow",
+      "notes": "No-compromise 4K; GPU priced at 3.3x MSRP in Dec 2026.",
+      "radiator_position": "side"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "builds": [
+    {
+      "name": "Small Form Factor",
+      "cpu": "amd-ryzen-7-9800x3d",
+      "gpu": "rtx-5070",
+      "motherboard": "asrock-b850i-lightning-wifi",
+      "cooler": "lian-li-galahad-ii-lcd-280",
+      "memory": [
+        "v-color-manta-xsky-ddr5-6000-cl30-32gb"
+      ],
+      "storage": [
+        "samsung-990-evo-plus-2tb"
+      ],
+      "psu": "corsair-sf750",
+      "case": "cooler-master-nr200p",
+      "radiator_position": "top",
+      "notes": "Mini-ITX in about 18 litres."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "builds": [
+    {
+      "name": "1440p Sweet Spot",
+      "cpu": "amd-ryzen-7-9800x3d",
+      "gpu": "rx-9070-xt",
+      "motherboard": "msi-mag-b850-tomahawk-wifi-ii",
+      "cooler": "thermalright-phantom-spirit-120",
+      "memory": [
+        "v-color-manta-xsky-ddr5-6000-cl30-32gb"
+      ],
+      "storage": [
+        "wd-black-sn7100-2tb"
+      ],
+      "psu": "corsair-rm850x",
+      "case": "lian-li-lancool-217",
+      "budget_usd": 2500,
+      "notes": "High-refresh 1440p gaming."
+    }
+  ]
+}

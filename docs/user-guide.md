@@ -25,7 +25,8 @@ The window has six panels. Drag any tab to rearrange them; View > Reset layout r
 **Scenario** (top bar) sets what you want to simulate: resolution, quality preset, ray tracing,
 upscaling, frame generation, the main workload (gaming, rendering or mixed), room temperature,
 electricity price, hours of use per day, the size of your game library, and which games to show.
-Every panel updates immediately when you change it.
+*Prices in* prices every part as the market trend projects it some months ahead. Every panel
+updates immediately when you change it.
 
 **Build** (left) is the build you are editing. The tabs at the top switch between the builds in your
 workspace; `+` adds an empty one. Click a slot name (CPU, GPU, ...) to browse that category in the
@@ -57,7 +58,9 @@ for, then:
   CPU throttle and by how much, GPU temperature and total noise.
 * **Storage & memory**: effective memory speed and channels, game load time vs a PCIe 4.0 SSD,
   whether your library fits, and workstation (rendering) performance.
-* **Cost**: price breakdown by part, with each price's date and how far it is above MSRP.
+* **Cost**: price breakdown by part, with each price's date, how far it is above MSRP, its trend
+  and a buy-now / wait / no-rush hint (hover it for the numbers), plus what waiting three months
+  would cost. **History** opens the part in Price trends.
 
 **Advisor** (right) gives a one-line verdict, then balance problems, the best upgrades ranked by
 score gained per $100, and parts you could save money on. **Apply** changes the current build;
@@ -82,6 +85,13 @@ each row and the parts that differ, and says in one line what the difference buy
   what limits the result. **Add** puts one in the workspace; **Add all and compare** opens them side
   by side.
 
+  ![Budget optimizer](images/gui-optimizer.png)
+* **Tools > Price trends**: price history for every part (launch price, dated street prices, today)
+  with a forecast from the market trend, the market's outlook for the category and a buy-now / wait
+  hint.
+
+  ![Price trends](images/gui-price-trends.png)
+
 ## Command line
 
 ```sh
@@ -92,6 +102,10 @@ ssembl-cli compare a.ssembl b.ssembl     # 2 to 4 builds
 ssembl-cli suggest my.ssembl             # advisor
 ssembl-cli wizard --budget 1500 --use gaming --res 1440p -o new.ssembl
 ssembl-cli optimize --budget 2000 --res 1440p --require gpu=rtx-5070-ti --max-noise 40 -o best.ssembl
+ssembl-cli prices                        # market trend per category
+ssembl-cli prices gpu 5070 --history     # history, forecast and hint for matching parts
+ssembl-cli prices --build my.ssembl      # what waiting 3 months would cost
+ssembl-cli sim my.ssembl --price-months 6
 ssembl-cli catalog cpu --sort value --max-price 300
 ssembl-cli export a.ssembl b.ssembl -f html -o report.html
 ```
@@ -107,7 +121,8 @@ game patches, so treat the numbers as a well-informed estimate. The fps range sh
 the underlying data is an estimate.
 
 Prices are US street prices on the date shown next to each one. They change quickly, especially for
-memory and graphics cards; check before you buy.
+memory and graphics cards; check before you buy. Forecasts extend the latest market trend and do not
+predict turns, such as a new GPU generation or the end of the memory shortage.
 
 ## Files
 

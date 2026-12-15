@@ -17,6 +17,8 @@ up to four builds side by side, and suggests the upgrade that buys the most perf
 * **Advisor, wizard and optimizer**: balance checks, ranked upgrades and savings; a budget optimizer
   finds the best complete build for a budget and target under your constraints (keep a part, brand,
   noise and power limits, small form factor) and shows the runners-up.
+* **Price trends**: launch price, dated street prices and a market-trend forecast for each part,
+  with buy-now / wait hints and the cost of waiting for your build.
 * **Compare and export**: up to 4 builds with a one-line verdict ("B costs $340 more and is 22 %
   faster at 1440p, mainly from the GPU"), Markdown, HTML (with charts), CSV and JSON reports.
 * **Catalog**: 177 current parts with US street prices dated 15 Dec 2026, each tagged with its data
@@ -61,6 +63,7 @@ ssembl-cli compare data/presets/01-budget-1080p.ssembl data/presets/02-1440p-swe
 ssembl-cli suggest data/presets/01-budget-1080p.ssembl
 ssembl-cli wizard --budget 1500 --use gaming --res 1440p -o my-build.ssembl
 ssembl-cli optimize --budget 2500 --res 4k --cpu-brand amd --max-noise 40 --alternatives 3
+ssembl-cli prices gpu --history                        # price trends and buy/wait hints
 ssembl-cli catalog gpu --max-price 700 --sort value
 ssembl-cli export data/presets/*.ssembl -f html -o builds.html
 ssembl-cli rules                                       # list CMP-01..22

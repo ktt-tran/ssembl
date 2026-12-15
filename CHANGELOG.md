@@ -9,6 +9,10 @@ All notable changes to ssembl. Versions follow [Semantic Versioning](https://sem
   excluded parts, brands, minimum memory and storage, maximum noise and peak power, small form
   factor, integrated graphics), with runners-up and the limits that bind. `ssembl-cli optimize` and
   Tools > Budget optimizer.
+- Price history and trends (FR-COST-4): dated prices per part, market drift per category, forecasts
+  and buy-now / wait / no-rush hints. Tools > Price trends with a chart, a trend column and "cost of
+  waiting" in the Cost tab, a *Prices in N months* scenario setting, `ssembl-cli prices` and
+  `--price-months`.
 
 ### Changed
 - The build wizard uses the optimizer, so its picks improve (local search over every slot) and it

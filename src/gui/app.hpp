@@ -8,6 +8,7 @@
 #include "ssembl/advisor.hpp"
 #include "ssembl/catalog.hpp"
 #include "ssembl/optimizer.hpp"
+#include "ssembl/prices.hpp"
 #include "ssembl/report.hpp"
 
 namespace ssembl::gui {
@@ -34,6 +35,8 @@ public:
     void loadPresetsIntoWorkspace(size_t maxCount);
     void selectBuild(size_t i);
     void setCompare(const std::vector<size_t>& ids);
+    /// Show the Price trends window on a part (screenshots and the Cost tab's links).
+    void showPriceTrend(Category c, const std::string& partId);
     /// Open Tools > Budget optimizer, optionally running it with the current settings (screenshots).
     void openOptimizer(bool run);
 
@@ -48,6 +51,7 @@ private:
     void comparePanel();
     void wizardPopup();
     void optimizerPopup();
+    void pricesWindow();
     void runOptimizer();
     void filePopup();
     void aboutPopup();
@@ -103,6 +107,11 @@ private:
     FileAction fileAction_ = FileAction::None;
     bool openFile_ = false;
     bool openAbout_ = false;
+    bool showPrices_ = false;
+    bool focusPrices_ = false;
+    Category priceCat_ = Category::Gpu;
+    std::string pricePart_;
+    int priceMonths_ = 6;
     char filePath_[512] = "";
 
     std::string statusMsg_;

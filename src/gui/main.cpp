@@ -1,6 +1,6 @@
 // ssembl-gui: desktop app entry point (Dear ImGui docking + ImPlot on GLFW / OpenGL 3.3).
 //
-// Usage: ssembl-gui [--data DIR] [--screenshot out.ppm] [--frames N] [--focus WINDOW] [--open optimizer]
+// Usage: ssembl-gui [--data DIR] [--screenshot out.ppm] [--frames N] [--focus WINDOW] [--open optimizer|prices]
 //                   [--size WxH]
 // --screenshot renders N frames with the presets loaded, saves the window as a binary PPM and exits.
 // It exists for documentation and CI smoke tests (run under Xvfb on Linux).
@@ -78,7 +78,7 @@ int main(int argc, char** argv) {
             const std::string s = next();
             std::sscanf(s.c_str(), "%dx%d", &width, &height);
         } else if (a == "--help" || a == "-h") {
-            std::cout << "ssembl-gui [--data DIR] [--screenshot out.ppm] [--frames N] [--focus WINDOW] [--open optimizer] [--size WxH]\n";
+            std::cout << "ssembl-gui [--data DIR] [--screenshot out.ppm] [--frames N] [--focus WINDOW] [--open optimizer|prices] [--size WxH]\n";
             return 0;
         }
     }
@@ -141,6 +141,7 @@ int main(int argc, char** argv) {
     app.loadPresetsIntoWorkspace(shooting ? 4 : 2);
     if (shooting) app.setCompare({0, 1, 2, 3});
     if (openTool == "optimizer") app.openOptimizer(true);
+    if (openTool == "prices") app.showPriceTrend(ssembl::Category::Gpu, "rtx-5070");
 
     int frame = 0;
     bool running = true;

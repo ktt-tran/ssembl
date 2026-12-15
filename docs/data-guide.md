@@ -15,6 +15,8 @@ You can edit it by hand, or regenerate it from the research datasheet.
 | `data/rules.json` | Thresholds for the compatibility rules (margins, PSU headroom, 2DPC speed, ...) |
 | `data/calibration.json` | Model constants (soft-min exponent, quality factors, case heat rise, noise, scores) |
 | `data/presets/*.ssembl` | Six ready-made builds |
+| `data/prices/history.json` | Dated price points per part and the market trend per category (v1.1) |
+| `data/verified/overrides.json` | Reviewed values applied on top of the datasheet import (not shipped) |
 | `data/SOURCES.md` | Where every number came from |
 
 Every catalog record has a `price` (`usd`, `as_of`, `source`), an optional `msrp_usd`, a data-quality
@@ -54,9 +56,29 @@ from curated tables at the top of the script. Curated values are always tagged *
 GPU's fps table or the soft-min exponent, run it and the golden tests. For mixed CPU/GPU cases add a
 row to `tests/golden/golden_builds.json` with the review's numbers and source.
 
-## Known gaps (fill before v1.0)
+## Price history and trends
 
-* Many CPU gaming indices and power figures are estimates from partial reviews.
-* Several GPU card lengths and partner-card prices are estimates.
-* Some case and cooler dimensions are unverified.
+`data/prices/history.json` (schema `data/schema/prices.schema.json`) has two parts:
+
+* `markets.<category>`: `monthly_pct` (expected change per month, used for forecasts and the
+  *Prices in N months* scenario setting), `outlook` (`rising`, `falling`, `stable`), a `note` and a
+  `source`. GPU, memory and storage drift come from the trackers cited there; update them when a new
+  monthly report is out.
+* `parts.<id>`: dated street prices between launch and today, each with a `source`. The launch MSRP
+  (from `msrp_usd` and `release`) and the current catalog price are added automatically, so list only
+  the points in between. Use `"kind": "msrp"` for a launch price of a part without `release`.
+
+To add a month: move the part's catalog price into `history.json` as a dated point, put the new
+price in the catalog, and run `python3 tools/validate_data.py`. `ssembl-cli prices <category>`
+shows the result.
+
+## Data quality (v1.0 review)
+
+`data/verified/overrides.json` holds values checked against reviews and manufacturer pages in
+December 2026 (CPU gaming indices from Tom's Hardware, Cinebench 2024 from Notebookcheck, cooler,
+case, memory and PSU dimensions from spec pages, typical partner-card GPU lengths). The importer
+applies it after reading the datasheet. Remaining limits:
+
+* CPUs without a matching review keep derived gaming indices (marked *estimate*).
+* GPU lengths are typical partner-card values; a specific model can be 20-40 mm longer.
 * Prices move fast (late-2026 DRAM and GPU price surge); every price carries its date.

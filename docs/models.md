@@ -121,6 +121,19 @@ M.2 slot runs as Gen4. Capacity check: total minus 150 GB for the OS must hold t
 Tier (Entry, Mainstream, High-end, Enthusiast) comes from the 1440p gaming score, or the workstation
 score for rendering builds.
 
+## 6b. Price trends
+
+For each part, the history is its launch MSRP, the dated points in `data/prices/history.json` and the
+current price. Its own trend is the compounded monthly change from the most recent street price at
+least four weeks older than today's. The forecast applies the category's market drift *m* (percent a
+month) to today's price: `price(t) = price_now x (1 + m/100)^t`. The same projection prices a build
+when the scenario's *Prices in N months* is above zero.
+
+Advice: **buy now** when the market rises at 2 %/month or more (unless the part itself has been
+falling) or the part has risen at 2 %/month or more; **wait** when the market or the part falls at
+2 %/month or more; otherwise **no rush**. The hint adds how far the part is above its launch price
+and its lowest recorded price.
+
 ## 7. Advisor
 
 * **Balance checks**: CPU or GPU limiting by a wide margin, RAM capacity and speed, PSU headroom,

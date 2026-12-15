@@ -27,6 +27,7 @@ constexpr const char* kWinCatalog = "Catalog";
 constexpr const char* kWinResults = "Results";
 constexpr const char* kWinAdvisor = "Advisor";
 constexpr const char* kWinCompare = "Compare";
+constexpr const char* kWinPrices = "Price trends";
 
 void text(const std::string& s) { ImGui::TextUnformatted(s.c_str()); }
 void textColored(const ImVec4& c, const std::string& s) {
@@ -179,6 +180,7 @@ bool App::frame() {
     comparePanel();
     wizardPopup();
     optimizerPopup();
+    pricesWindow();
     filePopup();
     aboutPopup();
     return !quit_;
@@ -253,6 +255,7 @@ void App::menuBar() {
     if (ImGui::BeginMenu("Tools")) {
         if (ImGui::MenuItem("Build wizard...")) openWizard_ = true;
         if (ImGui::MenuItem("Budget optimizer...")) openOptimizer(false);
+        ImGui::MenuItem("Price trends", nullptr, &showPrices_);
         ImGui::EndMenu();
     }
     if (ImGui::BeginMenu("View")) {
@@ -341,6 +344,15 @@ void App::scenarioPanel() {
         }
         ImGui::EndCombo();
     }
+    ImGui::SameLine();
+    int months = sc_.priceMonthsAhead;
+    ImGui::SetNextItemWidth(w);
+    if (ImGui::SliderInt("Prices in", &months, 0, 12, months == 0 ? "today" : "%d months")) {
+        sc_.priceMonthsAhead = months;
+        changed = true;
+    }
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("Price every part as the market trend projects it N months from now (Tools > Price trends).");
     if (changed) resimulateAll();
     ImGui::End();
 }
@@ -761,6 +773,11 @@ void App::resultsPanel() {
             const CostResult& c = r.cost;
             text(std::format("Total {}  |  {:.2f} $/fps  |  {:.3f} $/MT point", money(c.totalUsd), c.usdPerFps,
                              c.usdPerMtPoint));
+            if (c.monthsAhead > 0)
+                textColored(kAmber, std::format("Projected {} months ahead by the market trend; {} at today's prices.",
+                                                c.monthsAhead, money(c.todayUsd)));
+            const BuildPriceOutlook outlook = buildPriceOutlook(db_, s.build, 3);
+            wrapped(outlook.summary);
             std::vector<const char*> labels;
             std::vector<double> vals;
             for (const auto& [k, v] : c.byCategory)
@@ -775,8 +792,9 @@ void App::resultsPanel() {
                 ImPlot::PlotPieChart(labels.data(), vals.data(), static_cast<int>(vals.size()), 0.5, 0.5, 0.45, "$%.0f");
                 ImPlot::EndPlot();
             }
-            if (ImGui::BeginTable("costlines", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit)) {
-                for (const char* h2 : {"Category", "Part", "Price", "vs MSRP", "Price date"}) ImGui::TableSetupColumn(h2);
+            if (ImGui::BeginTable("costlines", 7, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit)) {
+                for (const char* h2 : {"Category", "Part", "Price", "vs MSRP", "Price date", "Trend", ""})
+                    ImGui::TableSetupColumn(h2);
                 ImGui::TableHeadersRow();
                 for (const auto& l : c.lines) {
                     ImGui::TableNextRow();
@@ -791,6 +809,20 @@ void App::resultsPanel() {
                         textColored(l.vsMsrp > 1.15 ? kAmber : kMuted, std::format("{:+.0f}%", (l.vsMsrp - 1) * 100));
                     ImGui::TableNextColumn();
                     text(l.asOf);
+                    ImGui::TableNextColumn();
+                    const auto t = std::find_if(outlook.parts.begin(), outlook.parts.end(),
+                                                [&](const PriceTrend& x) { return x.partId == l.id; });
+                    if (t != outlook.parts.end()) {
+                        const ImVec4 col = t->advice == PriceAdvice::BuyNow ? kAmber
+                                           : t->advice == PriceAdvice::Wait ? kGreen
+                                                                           : kMuted;
+                        textColored(col, std::format("{:+.1f}%/mo {}", t->recentMonthlyPct, toString(t->advice)));
+                        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", t->headline.c_str(), t->detail.c_str());
+                    }
+                    ImGui::TableNextColumn();
+                    ImGui::PushID(l.id.c_str());
+                    if (ImGui::SmallButton("History")) showPriceTrend(l.category, l.id);
+                    ImGui::PopID();
                 }
                 ImGui::EndTable();
             }
@@ -1191,6 +1223,133 @@ void App::optimizerPopup() {
     }
     if (ImGui::Button("Close")) ImGui::CloseCurrentPopup();
     ImGui::EndPopup();
+}
+
+void App::showPriceTrend(Category c, const std::string& partId) {
+    showPrices_ = true;
+    priceCat_ = c;
+    pricePart_ = partId;
+    focusPrices_ = true;
+}
+
+void App::pricesWindow() {
+    if (!showPrices_) return;
+    ImGui::SetNextWindowSize(ImVec2(980, 560), ImGuiCond_FirstUseEver);
+    if (focusPrices_) {
+        ImGui::SetNextWindowFocus();
+        focusPrices_ = false;
+    }
+    if (!ImGui::Begin(kWinPrices, &showPrices_)) {
+        ImGui::End();
+        return;
+    }
+    // market overview line for the category
+    int cat = static_cast<int>(priceCat_);
+    ImGui::SetNextItemWidth(160);
+    if (ImGui::Combo("Category", &cat, "CPU\0GPU\0Motherboard\0Memory\0Storage\0PSU\0Case\0Cooler\0")) {
+        priceCat_ = static_cast<Category>(cat);
+        pricePart_.clear();
+    }
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(160);
+    ImGui::SliderInt("Forecast", &priceMonths_, 1, 12, "%d months");
+    if (auto it = db_.priceHistory.markets.find(priceCat_); it != db_.priceHistory.markets.end()) {
+        const PriceMarket& m = it->second;
+        textColored(m.monthlyPct >= 2 ? kAmber : m.monthlyPct <= -2 ? kGreen : kMuted,
+                    std::format("{} market: {:+.1f}% a month, {}.", toString(priceCat_), m.monthlyPct, m.outlook));
+        ImGui::SameLine();
+        wrapped(m.note);
+    }
+
+    // part list
+    std::vector<PriceTrend> trends;
+    db_.forEach(priceCat_, [&](const PartBase& p) { trends.push_back(priceTrend(db_, priceCat_, p, priceMonths_)); });
+    if (pricePart_.empty() && !trends.empty()) pricePart_ = trends.front().partId;
+    ImGui::BeginChild("partlist", ImVec2(360, 0), ImGuiChildFlags_Borders | ImGuiChildFlags_ResizeX);
+    if (ImGui::BeginTable("trendlist", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
+        ImGui::TableSetupColumn("Part");
+        ImGui::TableSetupColumn("Now", ImGuiTableColumnFlags_WidthFixed, 60);
+        ImGui::TableSetupColumn("x MSRP", ImGuiTableColumnFlags_WidthFixed, 50);
+        ImGui::TableHeadersRow();
+        for (const auto& t : trends) {
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            if (ImGui::Selectable(t.name.c_str(), t.partId == pricePart_, ImGuiSelectableFlags_SpanAllColumns))
+                pricePart_ = t.partId;
+            ImGui::TableNextColumn();
+            text(money(t.currentUsd));
+            ImGui::TableNextColumn();
+            if (t.vsMsrp > 0) textColored(t.vsMsrp >= 1.3 ? kAmber : kMuted, std::format("{:.2f}", t.vsMsrp));
+        }
+        ImGui::EndTable();
+    }
+    ImGui::EndChild();
+    ImGui::SameLine();
+
+    ImGui::BeginChild("trend", ImVec2(0, 0));
+    const auto it = std::find_if(trends.begin(), trends.end(), [&](const PriceTrend& t) { return t.partId == pricePart_; });
+    if (it != trends.end()) {
+        const PriceTrend& t = *it;
+        const ImVec4 col = t.advice == PriceAdvice::BuyNow ? kAmber : t.advice == PriceAdvice::Wait ? kGreen : kAccent;
+        textColored(col, t.name + ": " + t.headline);
+        wrapped(t.detail);
+        auto secs = [](const std::string& d) { return static_cast<double>(daysFromIso(d).value_or(0)) * 86400.0; };
+        std::vector<double> hx, hy, fx, fy;
+        for (const auto& p : t.points) {
+            hx.push_back(secs(p.date));
+            hy.push_back(p.usd);
+        }
+        fx.push_back(hx.back());
+        fy.push_back(hy.back());
+        for (const auto& p : t.forecast) {
+            fx.push_back(secs(p.date));
+            fy.push_back(p.usd);
+        }
+        if (ImPlot::BeginPlot("##pricehistory", ImVec2(-1, 300), ImPlotFlags_NoMouseText)) {
+            ImPlot::SetupAxes(nullptr, "USD", ImPlotAxisFlags_AutoFit, ImPlotAxisFlags_AutoFit);
+            ImPlot::SetupAxisScale(ImAxis_X1, ImPlotScale_Time);
+            ImPlot::SetupAxisFormat(ImAxis_Y1, "$%.0f");
+            ImPlot::SetupLegend(ImPlotLocation_NorthWest);
+            ImPlotSpec hs;
+            hs.Marker = ImPlotMarker_Circle;
+            hs.LineWeight = 2;
+            hs.LineColor = kAccent;
+            ImPlot::PlotLine("Price", hx.data(), hy.data(), static_cast<int>(hx.size()), hs);
+            ImPlotSpec fs;
+            fs.LineColor = kAmber;
+            fs.LineWeight = 2;
+            fs.Marker = ImPlotMarker_Square;
+            fs.MarkerSize = 3;
+            ImPlot::PlotLine("Forecast (market trend)", fx.data(), fy.data(), static_cast<int>(fx.size()), fs);
+            if (t.msrpUsd > 0) {
+                ImPlotSpec ms;
+                ms.LineColor = kMuted;
+                ms.Flags = ImPlotInfLinesFlags_Horizontal;
+                ImPlot::PlotInfLines("Launch MSRP", &t.msrpUsd, 1, ms);
+            }
+            ImPlot::EndPlot();
+        }
+        if (ImGui::BeginTable("points", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit)) {
+            for (const char* h : {"Date", "Price", "Kind", "Source"}) ImGui::TableSetupColumn(h);
+            ImGui::TableHeadersRow();
+            for (const auto& p : t.points) {
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn();
+                text(p.date);
+                ImGui::TableNextColumn();
+                text(money(p.usd));
+                ImGui::TableNextColumn();
+                text(p.kind);
+                ImGui::TableNextColumn();
+                text(p.source);
+            }
+            ImGui::EndTable();
+        }
+        if (!t.recentFromData)
+            textColored(kMuted, "No earlier street price for this part: the trend shown is the market's.");
+    }
+    ImGui::EndChild();
+    ImGui::End();
 }
 
 void App::aboutPopup() {

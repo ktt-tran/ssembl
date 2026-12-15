@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <format>
+#include <nlohmann/json.hpp>
 #include <sstream>
 
 namespace ssembl {
@@ -290,6 +291,64 @@ std::string shortSummary(const BuildReport& r, const Scenario& sc) {
     return std::format("{}: {} — ${:.0f} — ~{:.0f} fps avg at {} ({}) — {} — {} issue(s)", r.build.name, parts,
                        s.cost.totalUsd, s.suite.fps, toString(sc.res), s.scores.tier, s.scores.targetResolution,
                        r.check.count(Severity::Error) + r.check.count(Severity::Warning));
+}
+
+std::string toJsonReport(const Database& db, const std::vector<BuildReport>& reports, const Scenario& sc, int indent) {
+    using nlohmann::json;
+    json doc{{"prices_as_of", db.pricesAsOf}, {"scenario", scenarioLabel(sc)}, {"builds", json::array()}};
+    for (const auto& r : reports) {
+        const SimResult& s = r.sim;
+        json b{{"name", r.build.name}, {"valid", r.check.valid()}, {"complete", s.complete}, {"missing", s.missing}};
+        json issues = json::array();
+        for (const auto& i : r.check.issues)
+            issues.push_back({{"rule", i.ruleId}, {"severity", toString(i.severity)}, {"message", i.message},
+                              {"fix", i.fix}, {"parts", i.parts}, {"suggestions", i.suggestions}});
+        b["issues"] = issues;
+        json parts = json::array();
+        for (const auto& l : s.cost.lines)
+            parts.push_back({{"category", toString(l.category)}, {"id", l.id}, {"name", l.name}, {"usd", l.usd},
+                             {"price_date", l.asOf}, {"msrp_usd", l.msrp}});
+        b["parts"] = parts;
+        b["cost"] = {{"total_usd", s.cost.totalUsd}, {"usd_per_fps", s.cost.usdPerFps},
+                     {"over_budget_usd", s.cost.overBudgetUsd}, {"by_category", s.cost.byCategory}};
+        json games = json::array();
+        for (const auto& g : s.games)
+            games.push_back({{"id", g.gameId}, {"name", g.name}, {"fps", g.fps}, {"fps_low", g.fpsLo}, {"fps_high", g.fpsHi},
+                             {"low_1pct", g.low1}, {"displayed_fps", g.displayedFps}, {"cpu_fps", g.cpuFps},
+                             {"gpu_fps", g.gpuFps}, {"limiter", g.limiter}, {"gpu_utilization", g.gpuUtilization},
+                             {"vram_short", g.vramShort}, {"confidence", toString(g.confidence)}, {"trace", g.trace}});
+        b["games"] = games;
+        b["suite_fps_by_resolution"] = {{"1080p", s.suiteFpsByRes[0]}, {"1440p", s.suiteFpsByRes[1]}, {"4k", s.suiteFpsByRes[2]}};
+        b["power"] = {{"gaming_w", s.power.gamingW}, {"peak_w", s.power.peakW}, {"psu_min_w", s.power.psuMinW},
+                      {"psu_w", s.power.psuW}, {"peak_load", s.power.peakLoad}, {"yearly_kwh", s.power.yearlyKwh},
+                      {"yearly_cost_usd", s.power.yearlyCostUsd}, {"trace", s.power.trace}};
+        b["thermal"] = {{"cooler", s.thermal.coolerName}, {"cpu_load_c", s.thermal.cpuTempLoadC},
+                        {"cpu_gaming_c", s.thermal.cpuTempGamingC}, {"throttles", s.thermal.throttles},
+                        {"mt_perf_factor", s.thermal.mtPerfFactor}, {"gpu_c", s.thermal.gpuTempC}, {"trace", s.thermal.trace}};
+        b["noise"] = {{"dba", s.noise.dba}, {"label", s.noise.label}};
+        b["storage"] = {{"total_gb", s.storage.totalGb}, {"load_multiplier", s.storage.loadMultiplier},
+                        {"boot", s.storage.bootClass}, {"library_fits", s.storage.libraryFits}};
+        b["workstation"] = {{"mt_score", s.workstation.mtScore}, {"st_score", s.workstation.stScore},
+                            {"render_time_rel", s.workstation.renderTimeRel}};
+        b["scores"] = {{"gaming_1080p", s.scores.gaming[0]}, {"gaming_1440p", s.scores.gaming[1]},
+                       {"gaming_4k", s.scores.gaming[2]}, {"gaming", s.scores.gamingScenario},
+                       {"workstation", s.scores.workstation}, {"value", s.scores.value},
+                       {"efficiency", s.scores.efficiency}, {"thermals", s.scores.thermals},
+                       {"upgradeability", s.scores.upgradeability}, {"overall", s.scores.overall},
+                       {"tier", s.scores.tier}, {"target_resolution", s.scores.targetResolution}};
+        auto sug = [](const std::vector<Suggestion>& v) {
+            json a = json::array();
+            for (const auto& x : v)
+                a.push_back({{"kind", x.kind}, {"title", x.title}, {"detail", x.detail}, {"slot", toString(x.slot)},
+                             {"part", x.partId}, {"delta_score", x.deltaScore}, {"delta_fps_pct", x.deltaFpsPct},
+                             {"delta_usd", x.deltaUsd}, {"score_per_100usd", x.scorePer100}});
+            return a;
+        };
+        b["advice"] = {{"verdict", r.advice.verdict}, {"balance", sug(r.advice.balance)},
+                       {"upgrades", sug(r.advice.upgrades)}, {"savings", sug(r.advice.savings)}};
+        doc["builds"].push_back(b);
+    }
+    return doc.dump(indent) + "\n";
 }
 
 }  // namespace ssembl

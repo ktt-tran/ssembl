@@ -26,6 +26,8 @@ std::string toMarkdown(const Database& db, const std::vector<BuildReport>& repor
 std::string toHtml(const Database& db, const std::vector<BuildReport>& reports, const Scenario& sc);
 /// Parts list as CSV (build, category, part id, name, price, price date, MSRP, data quality).
 std::string partsCsv(const Database& db, const std::vector<Build>& builds);
+/// Machine-readable report (same content as Markdown), for scripting (FR-CLI-1).
+std::string toJsonReport(const Database& db, const std::vector<BuildReport>& reports, const Scenario& sc, int indent = 2);
 /// Short shareable text summary (FR-RPT-2).
 std::string shortSummary(const BuildReport& r, const Scenario& sc);
 

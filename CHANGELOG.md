@@ -4,6 +4,8 @@ All notable changes to ssembl. Versions follow [Semantic Versioning](https://sem
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-15
+
 ### Added
 - Budget optimizer (FR-ADV-7): best build for a budget and target under constraints (required and
   excluded parts, brands, minimum memory and storage, maximum noise and peak power, small form

@@ -6,6 +6,7 @@ add_library(ssembl_core
     advisor.cpp
     report.cpp
     catalog.cpp
+    optimizer.cpp
 )
 add_library(ssembl::core ALIAS ssembl_core)
 target_include_directories(ssembl_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)

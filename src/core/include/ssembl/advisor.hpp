@@ -64,7 +64,7 @@ struct WizardResult {
 };
 
 /// Search the catalog for the best complete, valid build under the budget.
-/// This doubles as a simple budget optimizer (US15).
+/// A preset front end to optimize() (optimizer.hpp).
 WizardResult runWizard(const Database& db, const WizardInput& in);
 
 /// One-line comparison, e.g. "B costs $340 more and is 22% faster at 1440p, mainly from the GPU." (FR-CMPR-3)

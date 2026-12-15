@@ -1,4 +1,5 @@
 #include "ssembl/advisor.hpp"
+#include "ssembl/optimizer.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -270,146 +271,22 @@ Advice Advisor::advise(const Build& b, const Scenario& sc, size_t topN) const {
 // --------------------------------------------------------------- wizard ---
 
 WizardResult runWizard(const Database& db, const WizardInput& in) {
+    OptimizeInput o;
+    o.budgetUsd = in.budgetUsd;
+    o.scenario.res = in.res;
+    o.scenario.workload = in.use;
+    o.smallFormFactor = in.smallFormFactor;
+    o.preferQuiet = in.quiet;
+    o.runnersUp = 0;
+    const OptimizeResult r = optimize(db, o);
     WizardResult w;
-    Simulator sim(db);
-    RuleEngine rules(db);
-    Scenario sc;
-    sc.res = in.res;
-    sc.workload = in.use;
-    sc.games = {"suite"};
-
-    // supporting parts chosen by budget tier
-    auto cheapestOf = [](const auto& v, auto pred) {
-        decltype(&v.front()) best = nullptr;
-        for (const auto& x : v)
-            if (pred(x) && (!best || x.price.usd < best->price.usd)) best = &x;
-        return best;
-    };
-    const int memGb = in.use == Workload::Rendering && in.budgetUsd >= 4000 ? 64 : (in.budgetUsd < 1300 ? 16 : 32);
-    const MemoryKit* mem = cheapestOf(db.memory, [&](const MemoryKit& m) {
-        return m.capacityGb == memGb && m.speedMts >= 6000 && !m.isEstimated("speed_mts") && m.dq != DQ::Unverified;
-    });
-    if (!mem) mem = cheapestOf(db.memory, [&](const MemoryKit& m) { return m.capacityGb == memGb; });
-    const int driveGb = in.budgetUsd < 1300 ? 1000 : 2000;
-    const Storage* drive = cheapestOf(db.storage, [&](const Storage& s) {
-        return s.isM2() && s.interface == "pcie4" && s.capacityGb == driveGb && s.dq != DQ::Unverified;
-    });
-    std::vector<const Case*> cases;
-    for (const auto& c : db.cases) {
-        if (in.smallFormFactor ? c.mbSupport != std::vector<std::string>{"ITX"} : (c.airflow < 4 || c.backConnect))
-            continue;
-        cases.push_back(&c);
-    }
-    std::sort(cases.begin(), cases.end(), [](auto* x, auto* y) { return x->price.usd < y->price.usd; });
-    if (cases.size() > 3) cases.resize(3);
-    if (!mem || !drive || cases.empty()) {
-        w.explanation.push_back("The catalog lacks parts for this request.");
-        return w;
-    }
-
-    double bestScore = -1;
-    for (const Case* pc : cases) {
-        for (const auto& cpu : db.cpus) {
-            // board: cheapest compatible one that fits the case and allows EXPO/XMP
-            const Motherboard* board = cheapestOf(db.motherboards, [&](const Motherboard& m) {
-                const Chipset* ch = db.chipset(m.chipset);
-                return m.socket == cpu.socket && pc->supportsBoard(m.formFactor) && !m.backConnect &&
-                       std::find(cpu.chipsets.begin(), cpu.chipsets.end(), m.chipset) != cpu.chipsets.end() &&
-                       ch && ch->memOc && m.dimmSlots >= mem->modules;
-            });
-            if (!board) continue;
-            std::vector<const Gpu*> gpus;
-            for (const auto& g : db.gpus) gpus.push_back(&g);
-            for (const Gpu* gpu : gpus) {
-                if (gpu && (gpu->lengthMm > pc->maxGpuMm - 10 || std::ceil(gpu->slots) > pc->expansionSlots)) continue;
-                const double fixed = cpu.price.usd + board->price.usd + mem->price.usd + drive->price.usd +
-                                     pc->price.usd + (gpu ? gpu->price.usd : 0.0);
-                if (fixed > in.budgetUsd) continue;
-                Build b;
-                b.cpu = cpu.id;
-                b.gpu = gpu ? gpu->id : "";
-                b.motherboard = board->id;
-                b.memory = {mem->id};
-                b.storage = {drive->id};
-                b.pcCase = pc->id;
-                ResolvedBuild rb = resolve(b, db);
-                // cooler: cheapest that does not throttle and fits; box cooler when adequate
-                const Cooler* cool = nullptr;
-                {
-                    std::vector<const Cooler*> cs;
-                    for (const auto& c : db.coolers) cs.push_back(&c);
-                    std::sort(cs.begin(), cs.end(), [&](auto* x, auto* y) {
-                        const double nx = in.quiet ? x->noiseDba : 0, ny = in.quiet ? y->noiseDba : 0;
-                        return x->price.usd + nx * 2 < y->price.usd + ny * 2;
-                    });
-                    for (auto* c : cs) {
-                        if (!c->supportsSocket(cpu.socket) || c->type == "passive") continue;
-                        if (c->isAio()) {
-                            if (std::max({pc->radTopMm, pc->radFrontMm, pc->radSideMm}) < c->radiatorMm) continue;
-                        } else if (c->heightMm + db.rules.coolerHeightMarginMm > pc->maxCoolerMm) {
-                            continue;
-                        }
-                        rb.cooler = c;
-                        Scenario s0;
-                        if (!sim.thermal(rb, s0, cpu.gamingPowerW, 0).throttles) {
-                            cool = c;
-                            break;
-                        }
-                    }
-                    rb.cooler = nullptr;
-                }
-                if (!cool) continue;
-                b.cooler = cool->id;
-                rb = resolve(b, db);
-                const double minW = sim.psuMinimum(rb);
-                const Psu* psu = cheapestOf(db.psus, [&](const Psu& p) {
-                    return p.wattageW >= minW && pc->supportsPsu(p.formFactor) && p.lengthMm <= pc->psuMaxMm &&
-                           (!gpu || gpu->conn12v2x6 == 0 || p.native12v2x6 >= 1) &&
-                           (!gpu || gpu->connPcie8 <= p.pcie8Count) && p.atxVersion >= 3.0;
-                });
-                if (!psu) continue;
-                b.psu = psu->id;
-                const double total = fixed + cool->price.usd + psu->price.usd;
-                if (total > in.budgetUsd) continue;
-                const SimResult r = sim.run(b, sc);
-                // creators still want a capable GPU: blend a little gaming score into rendering
-                double score = in.use == Workload::Rendering
-                                   ? 0.75 * r.scores.workstation + 0.25 * r.scores.gamingScenario
-                                   : Advisor::targetScore(r, in.use);
-                if (in.quiet) score -= std::max(0.0, r.noise.dba - 36.0) * 1.5;
-                // prefer cheaper among near-equal scores
-                score -= total / in.budgetUsd * 0.5;
-                if (score > bestScore && rules.check(b).valid()) {
-                    bestScore = score;
-                    w.build = b;
-                    w.found = true;
-                }
-            }
-        }
-    }
-    if (!w.found) {
-        w.explanation.push_back(std::format("No complete, compatible build fits ${:.0f} with these preferences. "
-                                            "Try a higher budget (memory and GPUs cost 2-6x their 2025 prices).",
-                                            in.budgetUsd));
-        return w;
-    }
+    w.found = r.found;
+    w.explanation = r.explanation;
+    if (!r.found) return w;
+    w.build = r.best.build;
     w.build.name = std::format("Wizard: {} {} ${:.0f}", toString(in.use), toString(in.res), in.budgetUsd);
-    w.build.budgetUsd = in.budgetUsd;
-    Scenario full = sc;
-    full.games.clear();
-    const SimResult r = sim.run(w.build, full);
-    const ResolvedBuild rb = resolve(w.build, db);
-    w.explanation.push_back(std::format("Best {} score found within ${:.0f}: total ${:.0f}.", toString(in.use),
-                                        in.budgetUsd, r.cost.totalUsd));
-    if (rb.gpu)
-        w.explanation.push_back(std::format("{} gives about {:.0f} fps (suite average) at {} Ultra; {}.",
-                                            rb.gpu->model, r.suite.fps, toString(in.res), r.scores.targetResolution));
-    w.explanation.push_back(std::format("{} on a {} board with {} GB DDR5-{}.", rb.cpu->model, rb.board->chipset,
-                                        r.memory.totalGb, r.memory.effectiveMts));
-    w.explanation.push_back(std::format("{} keeps the CPU at about {:.0f} degC under full load; {} PSU covers the "
-                                        "{:.0f} W minimum.",
-                                        r.thermal.coolerName, r.thermal.cpuTempLoadC, rb.psu->model, r.power.psuMinW));
-    if (in.smallFormFactor) w.explanation.push_back("Small form factor: Mini-ITX board in " + rb.pcCase->model + ".");
+    if (in.smallFormFactor)
+        if (const Case* c = db.pcCase(w.build.pcCase)) w.explanation.push_back("Small form factor: Mini-ITX board in " + c->model + ".");
     return w;
 }
 

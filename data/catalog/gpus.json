@@ -94,10 +94,6 @@
       "id": "rtx-5070-ti",
       "brand": "NVIDIA",
       "model": "GeForce RTX 5070 Ti",
-      "estimated_fields": [
-        "length_mm",
-        "slots"
-      ],
       "arch": "Blackwell",
       "legacy": false,
       "vram_gb": 16.0,
@@ -111,8 +107,8 @@
       "psu_rec_w": 750.0,
       "pcie_gen": 5,
       "pcie_lanes": 16,
-      "length_mm": 340.0,
-      "slots": 3.0,
+      "length_mm": 321,
+      "slots": 3,
       "upscaler": "DLSS 4.5",
       "frame_gen_max": 4,
       "msrp_usd": 749.0,
@@ -133,8 +129,8 @@
         "4k": 36.7
       },
       "dq": {
-        "tag": "estimate",
-        "note": ""
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 54 partner cards (261-360 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
       }
     },
     {
@@ -184,10 +180,6 @@
       "id": "rtx-5060-ti-16gb",
       "brand": "NVIDIA",
       "model": "GeForce RTX 5060 Ti 16GB",
-      "estimated_fields": [
-        "length_mm",
-        "slots"
-      ],
       "arch": "Blackwell",
       "legacy": false,
       "vram_gb": 16.0,
@@ -201,8 +193,8 @@
       "psu_rec_w": 600.0,
       "pcie_gen": 5,
       "pcie_lanes": 8,
-      "length_mm": 280.0,
-      "slots": 2.5,
+      "length_mm": 263,
+      "slots": 2,
       "upscaler": "DLSS 4.5",
       "frame_gen_max": 4,
       "msrp_usd": 429.0,
@@ -223,18 +215,14 @@
         "4k": 20.6
       },
       "dq": {
-        "tag": "estimate",
-        "note": ""
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 76 RTX 5060 Ti cards (204-329 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
       }
     },
     {
       "id": "rtx-5060-ti-8gb",
       "brand": "NVIDIA",
       "model": "GeForce RTX 5060 Ti 8GB",
-      "estimated_fields": [
-        "length_mm",
-        "slots"
-      ],
       "arch": "Blackwell",
       "legacy": false,
       "vram_gb": 8.0,
@@ -248,8 +236,8 @@
       "psu_rec_w": 600.0,
       "pcie_gen": 5,
       "pcie_lanes": 8,
-      "length_mm": 280.0,
-      "slots": 2.5,
+      "length_mm": 263,
+      "slots": 2,
       "upscaler": "DLSS 4.5",
       "frame_gen_max": 4,
       "msrp_usd": 379.0,
@@ -270,18 +258,14 @@
         "4k": 7.2
       },
       "dq": {
-        "tag": "estimate",
-        "note": ""
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 76 RTX 5060 Ti cards (204-329 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
       }
     },
     {
       "id": "rtx-5060",
       "brand": "NVIDIA",
       "model": "GeForce RTX 5060",
-      "estimated_fields": [
-        "length_mm",
-        "slots"
-      ],
       "arch": "Blackwell",
       "legacy": false,
       "vram_gb": 8.0,
@@ -295,8 +279,8 @@
       "psu_rec_w": 550.0,
       "pcie_gen": 5,
       "pcie_lanes": 8,
-      "length_mm": 250.0,
-      "slots": 2.0,
+      "length_mm": 244,
+      "slots": 2,
       "upscaler": "DLSS 4.5",
       "frame_gen_max": 4,
       "msrp_usd": 299.0,
@@ -317,18 +301,14 @@
         "4k": 6.8
       },
       "dq": {
-        "tag": "estimate",
-        "note": ""
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 43 partner cards (145-303 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
       }
     },
     {
       "id": "rtx-5050",
       "brand": "NVIDIA",
       "model": "GeForce RTX 5050",
-      "estimated_fields": [
-        "length_mm",
-        "slots"
-      ],
       "arch": "Blackwell",
       "legacy": false,
       "vram_gb": 8.0,
@@ -342,8 +322,8 @@
       "psu_rec_w": 550.0,
       "pcie_gen": 5,
       "pcie_lanes": 8,
-      "length_mm": 250.0,
-      "slots": 2.0,
+      "length_mm": 210,
+      "slots": 2,
       "upscaler": "DLSS 4.5",
       "frame_gen_max": 4,
       "msrp_usd": 249.0,
@@ -364,18 +344,14 @@
         "4k": 6.2
       },
       "dq": {
-        "tag": "estimate",
-        "note": ""
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 19 partner cards (148-268 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
       }
     },
     {
       "id": "rx-9070-xt",
       "brand": "AMD",
       "model": "Radeon RX 9070 XT",
-      "estimated_fields": [
-        "length_mm",
-        "slots"
-      ],
       "arch": "RDNA 4",
       "legacy": false,
       "vram_gb": 16.0,
@@ -389,8 +365,8 @@
       "psu_rec_w": 750.0,
       "pcie_gen": 5,
       "pcie_lanes": 16,
-      "length_mm": 340.0,
-      "slots": 3.0,
+      "length_mm": 335,
+      "slots": 3,
       "upscaler": "FSR 4",
       "frame_gen_max": 2,
       "msrp_usd": 599.0,
@@ -411,18 +387,14 @@
         "4k": 30.1
       },
       "dq": {
-        "tag": "estimate",
-        "note": ""
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 35 partner cards (288-360 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
       }
     },
     {
       "id": "rx-9070",
       "brand": "AMD",
       "model": "Radeon RX 9070",
-      "estimated_fields": [
-        "length_mm",
-        "slots"
-      ],
       "arch": "RDNA 4",
       "legacy": false,
       "vram_gb": 16.0,
@@ -436,8 +408,8 @@
       "psu_rec_w": 650.0,
       "pcie_gen": 5,
       "pcie_lanes": 16,
-      "length_mm": 320.0,
-      "slots": 3.0,
+      "length_mm": 313,
+      "slots": 2.5,
       "upscaler": "FSR 4",
       "frame_gen_max": 2,
       "msrp_usd": 549.0,
@@ -458,8 +430,8 @@
         "4k": 25.8
       },
       "dq": {
-        "tag": "estimate",
-        "note": ""
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 13 partner cards (288-350 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
       }
     },
     {
@@ -468,8 +440,6 @@
       "model": "Radeon RX 9070 GRE",
       "estimated_fields": [
         "psu_rec_w",
-        "length_mm",
-        "slots",
         "fps_raster",
         "fps_rt"
       ],
@@ -486,7 +456,7 @@
       "psu_rec_w": 650.0,
       "pcie_gen": 5,
       "pcie_lanes": 16,
-      "length_mm": 280.0,
+      "length_mm": 306,
       "slots": 2.5,
       "upscaler": "FSR 4",
       "frame_gen_max": 2,
@@ -509,17 +479,13 @@
       },
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "No reference card: typical partner card length, average of 11 partner cards (288-340 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
       }
     },
     {
       "id": "rx-9060-xt-16gb",
       "brand": "AMD",
       "model": "Radeon RX 9060 XT 16GB",
-      "estimated_fields": [
-        "length_mm",
-        "slots"
-      ],
       "arch": "RDNA 4",
       "legacy": false,
       "vram_gb": 16.0,
@@ -533,8 +499,8 @@
       "psu_rec_w": 500.0,
       "pcie_gen": 5,
       "pcie_lanes": 16,
-      "length_mm": 280.0,
-      "slots": 2.5,
+      "length_mm": 269,
+      "slots": 2,
       "upscaler": "FSR 4",
       "frame_gen_max": 2,
       "msrp_usd": 349.0,
@@ -555,18 +521,14 @@
         "4k": 14.9
       },
       "dq": {
-        "tag": "estimate",
-        "note": ""
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 24 RX 9060 XT cards (200-320 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
       }
     },
     {
       "id": "rx-9060-xt-8gb",
       "brand": "AMD",
       "model": "Radeon RX 9060 XT 8GB",
-      "estimated_fields": [
-        "length_mm",
-        "slots"
-      ],
       "arch": "RDNA 4",
       "legacy": false,
       "vram_gb": 8.0,
@@ -580,8 +542,8 @@
       "psu_rec_w": 450.0,
       "pcie_gen": 5,
       "pcie_lanes": 16,
-      "length_mm": 260.0,
-      "slots": 2.0,
+      "length_mm": 269,
+      "slots": 2,
       "upscaler": "FSR 4",
       "frame_gen_max": 2,
       "msrp_usd": 299.0,
@@ -602,8 +564,8 @@
         "4k": 7.3
       },
       "dq": {
-        "tag": "estimate",
-        "note": ""
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, average of 24 RX 9060 XT cards (200-320 mm); check your exact model; checked 2026-12-15: https://pcmaker.io/blog/gpu-length-chart/"
       }
     },
     {
@@ -653,10 +615,6 @@
       "id": "arc-b570",
       "brand": "Intel",
       "model": "Arc B570",
-      "estimated_fields": [
-        "length_mm",
-        "slots"
-      ],
       "arch": "Xe2 Battlemage",
       "legacy": false,
       "vram_gb": 10.0,
@@ -670,8 +628,8 @@
       "psu_rec_w": 550.0,
       "pcie_gen": 4,
       "pcie_lanes": 8,
-      "length_mm": 250.0,
-      "slots": 2.0,
+      "length_mm": 242,
+      "slots": 2,
       "upscaler": "XeSS 2",
       "frame_gen_max": 2,
       "msrp_usd": 219.0,
@@ -692,8 +650,8 @@
         "4k": 3.3
       },
       "dq": {
-        "tag": "estimate",
-        "note": ""
+        "tag": "spec",
+        "note": "No reference card: typical partner card length, median of 3 partner cards (241-249 mm); check your exact model; checked 2026-12-15: https://marcosponce.com/gpu-length/"
       }
     },
     {
@@ -885,8 +843,6 @@
       "brand": "NVIDIA",
       "model": "GeForce RTX 4060",
       "estimated_fields": [
-        "length_mm",
-        "slots",
         "price"
       ],
       "arch": "Ada Lovelace",
@@ -902,8 +858,8 @@
       "psu_rec_w": 550.0,
       "pcie_gen": 4,
       "pcie_lanes": 8,
-      "length_mm": 250.0,
-      "slots": 2.0,
+      "length_mm": 227,
+      "slots": 2,
       "upscaler": "DLSS 4.5",
       "frame_gen_max": 2,
       "msrp_usd": 299.0,
@@ -925,7 +881,7 @@
       },
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "No reference card: typical partner card length, median of 21 partner cards (155-308 mm); check your exact model; checked 2026-12-15: https://marcosponce.com/gpu-length/"
       }
     },
     {

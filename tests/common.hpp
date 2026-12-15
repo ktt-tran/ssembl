@@ -16,7 +16,7 @@ inline Build baseBuild() {
     b.gpu = "rtx-5070-ti";
     b.motherboard = "msi-mag-b850-tomahawk-wifi-ii";
     b.cooler = "thermalright-phantom-spirit-120";
-    b.memory = {"v-color-manta-xsky-ddr5-6000-cl30-32gb"};
+    b.memory = {"teamgroup-t-force-vulcan-eco-ddr5-6400-32gb"};
     b.storage = {"wd-black-sn7100-2tb"};
     b.psu = "corsair-rm850x";
     b.pcCase = "lian-li-lancool-217";

@@ -47,6 +47,9 @@ def main(argv) -> int:
                 errors.append(f"{name}/{it['id']}: price must be > 0")
             if not it["price"].get("as_of"):
                 errors.append(f"{name}/{it['id']}: price is undated")
+            if (it.get("dq") or {}).get("tag") == "unverified":
+                # PRD v1.0 release checklist: no Unverified data in the buildable catalog
+                errors.append(f"{name}/{it['id']}: unverified data; review it in data/verified/overrides.json")
 
     games = load(data / "games.json")
     if jsonschema:

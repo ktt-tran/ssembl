@@ -8,10 +8,6 @@
       "id": "corsair-vengeance-rgb-ddr5-6000-16gb",
       "brand": "Corsair",
       "model": "Corsair Vengeance RGB DDR5-6000",
-      "estimated_fields": [
-        "voltage",
-        "height_mm"
-      ],
       "type": "DDR5",
       "capacity_gb": 16,
       "modules": 2,
@@ -33,19 +29,14 @@
       },
       "regular_price_usd": 329.99,
       "dq": {
-        "tag": "unverified",
-        "note": ""
+        "tag": "spec",
+        "note": "checked 2026-12-15: https://www.corsair.com/us/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/, https://tech4gamers.com/corsair-vengeance-rgb-ddr5-6000-review/"
       }
     },
     {
       "id": "v-color-manta-xsky-ddr5-6000-cl30-32gb",
       "brand": "V-Color",
       "model": "V-Color Manta XSky DDR5-6000 CL30",
-      "estimated_fields": [
-        "modules",
-        "voltage",
-        "height_mm"
-      ],
       "type": "DDR5",
       "capacity_gb": 32,
       "modules": 2,
@@ -58,7 +49,7 @@
         "EXPO"
       ],
       "rgb": false,
-      "height_mm": 35,
+      "height_mm": 41.7,
       "cudimm": false,
       "price": {
         "usd": 369.99,
@@ -67,30 +58,26 @@
       },
       "regular_price_usd": 529.99,
       "dq": {
-        "tag": "unverified",
-        "note": ""
+        "tag": "spec",
+        "note": "checked 2026-12-15: https://arkivo.dev/compare/corsair-vengeance-ddr5-vs-v-color-manta-xsky-rgb-ddr5"
       }
     },
     {
       "id": "v-color-manta-xsky-ddr5-6400-cl32-32gb",
       "brand": "V-Color",
       "model": "V-Color Manta XSky DDR5-6400 CL32",
-      "estimated_fields": [
-        "voltage",
-        "height_mm"
-      ],
       "type": "DDR5",
       "capacity_gb": 32,
       "modules": 2,
       "module_gb": 16,
       "speed_mts": 6400,
       "cas": 32,
-      "voltage": 1.35,
+      "voltage": 1.4,
       "profiles": [
         "EXPO"
       ],
       "rgb": true,
-      "height_mm": 44,
+      "height_mm": 41.7,
       "cudimm": false,
       "price": {
         "usd": 419.99,
@@ -99,18 +86,14 @@
       },
       "regular_price_usd": 579.99,
       "dq": {
-        "tag": "unverified",
-        "note": ""
+        "tag": "spec",
+        "note": "checked 2026-12-15: https://arkivo.dev/compare/corsair-vengeance-ddr5-vs-v-color-manta-xsky-rgb-ddr5"
       }
     },
     {
       "id": "patriot-viper-venom-ddr5-6000-cl36-32gb",
       "brand": "Patriot",
       "model": "Patriot Viper Venom DDR5-6000 CL36",
-      "estimated_fields": [
-        "voltage",
-        "height_mm"
-      ],
       "type": "DDR5",
       "capacity_gb": 32,
       "modules": 2,
@@ -122,7 +105,7 @@
         "EXPO"
       ],
       "rgb": false,
-      "height_mm": 35,
+      "height_mm": 43,
       "cudimm": false,
       "price": {
         "usd": 444.99,
@@ -131,8 +114,8 @@
       },
       "regular_price_usd": 459.99,
       "dq": {
-        "tag": "unverified",
-        "note": ""
+        "tag": "spec",
+        "note": "checked 2026-12-15: https://www.patriotmemory.com/products/viper-venom-ddr5-performance-ram"
       }
     },
     {
@@ -140,8 +123,7 @@
       "brand": "Corsair",
       "model": "Corsair Vengeance RGB DDR5-5600",
       "estimated_fields": [
-        "voltage",
-        "height_mm"
+        "voltage"
       ],
       "type": "DDR5",
       "capacity_gb": 32,
@@ -164,8 +146,8 @@
       },
       "regular_price_usd": 535.99,
       "dq": {
-        "tag": "unverified",
-        "note": ""
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.corsair.com/us/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/"
       }
     },
     {
@@ -173,8 +155,7 @@
       "brand": "TeamGroup",
       "model": "TeamGroup T-Force Vulcan Eco DDR5-6400",
       "estimated_fields": [
-        "voltage",
-        "height_mm"
+        "voltage"
       ],
       "type": "DDR5",
       "capacity_gb": 32,
@@ -188,7 +169,7 @@
         "EXPO"
       ],
       "rgb": false,
-      "height_mm": 35,
+      "height_mm": 32.7,
       "cudimm": false,
       "price": {
         "usd": 499.99,
@@ -197,8 +178,8 @@
       },
       "regular_price_usd": 549.99,
       "dq": {
-        "tag": "unverified",
-        "note": ""
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://m.media-amazon.com/images/I/81tBVCS7WdL.pdf"
       }
     },
     {
@@ -206,8 +187,7 @@
       "brand": "Corsair",
       "model": "Corsair Vengeance (speed n/s)",
       "estimated_fields": [
-        "speed_mts",
-        "height_mm"
+        "speed_mts"
       ],
       "type": "DDR5",
       "capacity_gb": 32,
@@ -229,8 +209,8 @@
         "source": "Corsair"
       },
       "dq": {
-        "tag": "unverified",
-        "note": "speed not published"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.corsair.com/us/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/"
       }
     },
     {
@@ -270,8 +250,7 @@
       "brand": "Corsair",
       "model": "Corsair Vengeance DDR5-6000",
       "estimated_fields": [
-        "voltage",
-        "height_mm"
+        "voltage"
       ],
       "type": "DDR5",
       "capacity_gb": 64,
@@ -294,8 +273,8 @@
       },
       "regular_price_usd": 1039.99,
       "dq": {
-        "tag": "unverified",
-        "note": ""
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.corsair.com/us/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/"
       }
     },
     {
@@ -303,8 +282,7 @@
       "brand": "Corsair",
       "model": "Corsair Vengeance DDR5-5600",
       "estimated_fields": [
-        "voltage",
-        "height_mm"
+        "voltage"
       ],
       "type": "DDR5",
       "capacity_gb": 64,
@@ -327,8 +305,8 @@
       },
       "regular_price_usd": 1091.99,
       "dq": {
-        "tag": "unverified",
-        "note": ""
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.corsair.com/us/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/"
       }
     }
   ]

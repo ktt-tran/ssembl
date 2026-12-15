@@ -9,9 +9,6 @@
       "brand": "AMD",
       "model": "Ryzen 9 9950X3D2",
       "estimated_fields": [
-        "tdp_w",
-        "max_power_w",
-        "gaming_power_w",
         "load_power_w",
         "price",
         "gaming_index",
@@ -29,8 +26,8 @@
       "boost_ghz": 5.6,
       "l3_mb": 192.0,
       "tdp_w": 200.0,
-      "max_power_w": 270.0,
-      "gaming_power_w": 110.0,
+      "max_power_w": 278.0,
+      "gaming_power_w": 135.0,
       "load_power_w": 250.0,
       "igpu": true,
       "mem_types": [
@@ -47,9 +44,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 101.0,
-      "st_score": 137.0,
-      "mt_score": 2280.0,
+      "gaming_index": 99.5,
+      "st_score": 137.5,
+      "mt_score": 2458,
       "family": "zen5x3d2",
       "x3d": true,
       "thermal_k": 1.0,
@@ -77,7 +74,7 @@
       "release": "2026-04-22",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "ST/MT scaled from 9950X3D by Tom's relative scores; gaming +0.8% vs 9950X3D (Tom's review); checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-review"
       }
     },
     {
@@ -85,11 +82,7 @@
       "brand": "AMD",
       "model": "Ryzen 7 9850X3D",
       "estimated_fields": [
-        "gaming_power_w",
         "load_power_w",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Zen 5 X3D",
@@ -103,7 +96,7 @@
       "l3_mb": 96.0,
       "tdp_w": 120.0,
       "max_power_w": 162.0,
-      "gaming_power_w": 85.0,
+      "gaming_power_w": 84,
       "load_power_w": 165.0,
       "igpu": true,
       "mem_types": [
@@ -120,9 +113,9 @@
         "as_of": "2026-12-09",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 103.0,
-      "st_score": 140.0,
-      "mt_score": 1350.0,
+      "gaming_index": 103.1,
+      "st_score": 141.7,
+      "mt_score": 1335,
       "family": "zen5x3d",
       "x3d": true,
       "thermal_k": 1.0,
@@ -150,7 +143,7 @@
       "release": "2026-01",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.tomshardware.com/pc-components/cpus/amd-ryzen-7-9850x3d-review"
       }
     },
     {
@@ -160,9 +153,6 @@
       "estimated_fields": [
         "gaming_power_w",
         "load_power_w",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Zen 5 X3D (1 V-Cache CCD)",
@@ -193,9 +183,9 @@
         "as_of": "2026-12-09",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 100.0,
-      "st_score": 137.0,
-      "mt_score": 2200.0,
+      "gaming_index": 98.7,
+      "st_score": 138.4,
+      "mt_score": 2365,
       "family": "zen5x3d",
       "x3d": true,
       "thermal_k": 1.0,
@@ -223,7 +213,7 @@
       "release": "2025-03",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -234,7 +224,6 @@
         "gaming_power_w",
         "load_power_w",
         "price",
-        "gaming_index",
         "st_score",
         "mt_score",
         "thermal_k"
@@ -267,9 +256,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 96.0,
-      "st_score": 135.0,
-      "mt_score": 1750.0,
+      "gaming_index": 89.6,
+      "st_score": 135.9,
+      "mt_score": 1828,
       "family": "zen5x3d",
       "x3d": true,
       "thermal_k": 1.0,
@@ -297,7 +286,7 @@
       "release": "2025-03",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "CB24 scaled from 9900X by Tom's relative scores; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -307,8 +296,6 @@
       "estimated_fields": [
         "gaming_power_w",
         "load_power_w",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Zen 5 X3D",
@@ -340,8 +327,8 @@
         "source": "datasheet CPUs tab"
       },
       "gaming_index": 100.0,
-      "st_score": 132.0,
-      "mt_score": 1330.0,
+      "st_score": 132,
+      "mt_score": 1358,
       "family": "zen5x3d",
       "x3d": true,
       "thermal_k": 1.0,
@@ -369,7 +356,7 @@
       "release": "2024-11-07",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -379,9 +366,6 @@
       "estimated_fields": [
         "gaming_power_w",
         "load_power_w",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Zen 5",
@@ -412,9 +396,9 @@
         "as_of": "2026-12-09",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 84.0,
-      "st_score": 138.0,
-      "mt_score": 2250.0,
+      "gaming_index": 79.3,
+      "st_score": 136,
+      "mt_score": 2254,
       "family": "zen5-dual",
       "x3d": false,
       "thermal_k": 1.25,
@@ -442,7 +426,7 @@
       "release": "2024-08",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -453,9 +437,6 @@
         "gaming_power_w",
         "load_power_w",
         "price",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Zen 5",
@@ -486,9 +467,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 83.0,
-      "st_score": 136.0,
-      "mt_score": 1650.0,
+      "gaming_index": 76.2,
+      "st_score": 138,
+      "mt_score": 1818,
       "family": "zen5-dual",
       "x3d": false,
       "thermal_k": 1.25,
@@ -516,7 +497,7 @@
       "release": "2024-08",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -527,8 +508,6 @@
         "gaming_power_w",
         "load_power_w",
         "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Zen 5",
@@ -559,9 +538,9 @@
         "as_of": "2026-12-09",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 82.0,
-      "st_score": 133.0,
-      "mt_score": 1150.0,
+      "gaming_index": 80.3,
+      "st_score": 136,
+      "mt_score": 1203,
       "family": "zen5",
       "x3d": false,
       "thermal_k": 1.55,
@@ -589,7 +568,7 @@
       "release": "2024-08",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "Gaming: 9600X index x Notebookcheck CPU-limit ratio 9700X/9600X (83.9/78.2); checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -599,9 +578,6 @@
       "estimated_fields": [
         "gaming_power_w",
         "load_power_w",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Zen 5",
@@ -632,9 +608,9 @@
         "as_of": "2026-12-09",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 77.0,
-      "st_score": 131.0,
-      "mt_score": 900.0,
+      "gaming_index": 74.8,
+      "st_score": 134,
+      "mt_score": 986,
       "family": "zen5",
       "x3d": false,
       "thermal_k": 1.55,
@@ -662,7 +638,7 @@
       "release": "2024-08",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -708,9 +684,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 75.0,
-      "st_score": 125.0,
-      "mt_score": 870.0,
+      "gaming_index": 72.6,
+      "st_score": 129.0,
+      "mt_score": 947,
       "family": "zen5",
       "x3d": false,
       "thermal_k": 1.55,
@@ -738,7 +714,7 @@
       "release": "2025-01",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "9600X scaled by boost clock (5.2 vs 5.4 GHz); checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -749,7 +725,6 @@
         "gaming_power_w",
         "load_power_w",
         "price",
-        "gaming_index",
         "st_score",
         "mt_score",
         "thermal_k"
@@ -782,9 +757,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 89.0,
-      "st_score": 113.0,
-      "mt_score": 1080.0,
+      "gaming_index": 88.2,
+      "st_score": 116.5,
+      "mt_score": 1063,
       "family": "zen4x3d",
       "x3d": true,
       "thermal_k": 1.6,
@@ -806,7 +781,7 @@
       "release": "2023-04",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "CB24 scaled from 9800X3D by Tom's relative scores; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -817,7 +792,6 @@
         "gaming_power_w",
         "load_power_w",
         "price",
-        "gaming_index",
         "st_score",
         "mt_score",
         "thermal_k"
@@ -850,9 +824,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 82.0,
-      "st_score": 105.0,
-      "mt_score": 780.0,
+      "gaming_index": 83.1,
+      "st_score": 110.3,
+      "mt_score": 789,
       "family": "zen4x3d",
       "x3d": true,
       "thermal_k": 1.6,
@@ -874,7 +848,7 @@
       "release": "2024-09",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "CB24 scaled from 9800X3D by Tom's relative scores; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -885,7 +859,6 @@
         "gaming_power_w",
         "load_power_w",
         "price",
-        "gaming_index",
         "st_score",
         "mt_score",
         "thermal_k"
@@ -918,9 +891,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 73.0,
-      "st_score": 115.0,
-      "mt_score": 870.0,
+      "gaming_index": 69.4,
+      "st_score": 107.7,
+      "mt_score": 777,
       "family": "zen4",
       "x3d": false,
       "thermal_k": 1.55,
@@ -942,7 +915,7 @@
       "release": "2022-09",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "CB24 scaled from 9600X by Tom's relative scores; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -987,9 +960,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 71.0,
-      "st_score": 110.0,
-      "mt_score": 820.0,
+      "gaming_index": 67.3,
+      "st_score": 103.6,
+      "mt_score": 723,
       "family": "zen4",
       "x3d": false,
       "thermal_k": 1.55,
@@ -1011,7 +984,7 @@
       "release": "2023-01",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "7600X scaled by clock and 65 W limit; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -1057,9 +1030,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 70.0,
-      "st_score": 108.0,
-      "mt_score": 800.0,
+      "gaming_index": 66.6,
+      "st_score": 101.6,
+      "mt_score": 707,
       "family": "zen4",
       "x3d": false,
       "thermal_k": 1.55,
@@ -1081,7 +1054,7 @@
       "release": "2023-07",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "7600X scaled by clock and 65 W limit; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -1126,9 +1099,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 62.0,
-      "st_score": 110.0,
-      "mt_score": 950.0,
+      "gaming_index": 61.1,
+      "st_score": 103.6,
+      "mt_score": 881,
       "family": "zen4apu",
       "x3d": false,
       "thermal_k": 1.45,
@@ -1150,7 +1123,7 @@
       "release": "2024-01",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "Zen 4 with 16 MB L3: about 12% under the 7600X in games; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -1195,9 +1168,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 58.0,
-      "st_score": 108.0,
-      "mt_score": 750.0,
+      "gaming_index": 58.3,
+      "st_score": 101.6,
+      "mt_score": 684,
       "family": "zen4apu",
       "x3d": false,
       "thermal_k": 1.45,
@@ -1219,7 +1192,7 @@
       "release": "2024-01",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "Zen 4 with 16 MB L3, 65 W; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -1229,9 +1202,6 @@
       "estimated_fields": [
         "gaming_power_w",
         "load_power_w",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Arrow Lake-S",
@@ -1262,9 +1232,9 @@
         "as_of": "2026-12-09",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 82.0,
-      "st_score": 144.0,
-      "mt_score": 2400.0,
+      "gaming_index": 74.0,
+      "st_score": 144,
+      "mt_score": 2436,
       "family": "arrowlake",
       "x3d": false,
       "thermal_k": 1.05,
@@ -1280,7 +1250,7 @@
       "release": "2024-10-24",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -1290,9 +1260,6 @@
       "estimated_fields": [
         "gaming_power_w",
         "load_power_w",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Arrow Lake Refresh",
@@ -1323,9 +1290,9 @@
         "as_of": "2026-12-09",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 80.0,
-      "st_score": 146.0,
-      "mt_score": 2200.0,
+      "gaming_index": 79.9,
+      "st_score": 145,
+      "mt_score": 2512,
       "family": "arrowlake",
       "x3d": false,
       "thermal_k": 1.05,
@@ -1345,7 +1312,7 @@
       "release": "2026-03",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -1355,7 +1322,6 @@
       "estimated_fields": [
         "gaming_power_w",
         "load_power_w",
-        "gaming_index",
         "st_score",
         "mt_score",
         "thermal_k"
@@ -1388,9 +1354,9 @@
         "as_of": "2026-12-09",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 73.0,
-      "st_score": 140.0,
-      "mt_score": 2000.0,
+      "gaming_index": 72.5,
+      "st_score": 141.5,
+      "mt_score": 2168,
       "family": "arrowlake",
       "x3d": false,
       "thermal_k": 1.05,
@@ -1406,7 +1372,7 @@
       "release": "2024-10-24",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "CB24 scaled from 285K by Tom's relative scores; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -1416,9 +1382,6 @@
       "estimated_fields": [
         "l3_mb",
         "gaming_power_w",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Arrow Lake Refresh",
@@ -1449,9 +1412,9 @@
         "as_of": "2026-12-09",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 78.0,
-      "st_score": 142.0,
-      "mt_score": 1800.0,
+      "gaming_index": 75.6,
+      "st_score": 135,
+      "mt_score": 1831,
       "family": "arrowlake",
       "x3d": false,
       "thermal_k": 1.05,
@@ -1471,7 +1434,7 @@
       "release": "2026-03",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -1481,9 +1444,6 @@
       "estimated_fields": [
         "gaming_power_w",
         "load_power_w",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Arrow Lake-S",
@@ -1514,9 +1474,9 @@
         "as_of": "2026-12-09",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 70.0,
-      "st_score": 135.0,
-      "mt_score": 1450.0,
+      "gaming_index": 69.2,
+      "st_score": 132,
+      "mt_score": 1472,
       "family": "arrowlake",
       "x3d": false,
       "thermal_k": 1.05,
@@ -1532,7 +1492,7 @@
       "release": "2024-10-24",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -1543,7 +1503,6 @@
         "gaming_power_w",
         "load_power_w",
         "price",
-        "gaming_index",
         "st_score",
         "mt_score",
         "thermal_k"
@@ -1577,9 +1536,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 64.0,
-      "st_score": 125.0,
-      "mt_score": 1050.0,
+      "gaming_index": 64.4,
+      "st_score": 124.6,
+      "mt_score": 1008,
       "family": "arrowlake",
       "x3d": false,
       "thermal_k": 1.05,
@@ -1595,7 +1554,7 @@
       "release": "2025-01",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "CB24 scaled from 245K by Tom's relative scores; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -1606,9 +1565,6 @@
         "gaming_power_w",
         "load_power_w",
         "price",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Raptor Lake Refresh",
@@ -1640,9 +1596,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 85.0,
-      "st_score": 130.0,
-      "mt_score": 2150.0,
+      "gaming_index": 80.6,
+      "st_score": 136,
+      "mt_score": 2352,
       "family": "raptorlake",
       "x3d": false,
       "thermal_k": 1.1,
@@ -1660,7 +1616,7 @@
       "release": "2023-10",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -1671,9 +1627,6 @@
         "gaming_power_w",
         "load_power_w",
         "price",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Raptor Lake Refresh",
@@ -1705,9 +1658,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 80.0,
-      "st_score": 125.0,
-      "mt_score": 1900.0,
+      "gaming_index": 78.8,
+      "st_score": 127.9,
+      "mt_score": 1982,
       "family": "raptorlake",
       "x3d": false,
       "thermal_k": 1.1,
@@ -1725,7 +1678,7 @@
       "release": "2023-10",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -1736,9 +1689,6 @@
         "gaming_power_w",
         "load_power_w",
         "price",
-        "gaming_index",
-        "st_score",
-        "mt_score",
         "thermal_k"
       ],
       "arch": "Raptor Lake Refresh",
@@ -1770,9 +1720,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 76.0,
-      "st_score": 120.0,
-      "mt_score": 1450.0,
+      "gaming_index": 75.1,
+      "st_score": 122,
+      "mt_score": 1392,
       "family": "raptorlake",
       "x3d": false,
       "thermal_k": 1.1,
@@ -1790,7 +1740,7 @@
       "release": "2023-10",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "checked 2026-12-15: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html, https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html"
       }
     },
     {
@@ -1836,9 +1786,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 66.0,
-      "st_score": 110.0,
-      "mt_score": 950.0,
+      "gaming_index": 59.8,
+      "st_score": 107.2,
+      "mt_score": 842,
       "family": "raptorlake",
       "x3d": false,
       "thermal_k": 1.1,
@@ -1856,7 +1806,7 @@
       "release": "2024-01",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "Same silicon as i5-14400 in Tom's hierarchy; CB24 scaled from 14600K; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -1902,9 +1852,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 55.0,
-      "st_score": 108.0,
-      "mt_score": 520.0,
+      "gaming_index": 50.8,
+      "st_score": 107.0,
+      "mt_score": 515,
       "family": "raptorlake",
       "x3d": false,
       "thermal_k": 1.1,
@@ -1922,7 +1872,7 @@
       "release": "2024-01",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "MT scaled from 14600K by Tom's relative score; gaming ~15% under i5-14400; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     },
     {
@@ -1968,9 +1918,9 @@
         "as_of": "2026-12-15",
         "source": "datasheet CPUs tab"
       },
-      "gaming_index": 60.0,
-      "st_score": 103.0,
-      "mt_score": 700.0,
+      "gaming_index": 55.0,
+      "st_score": 98.8,
+      "mt_score": 644,
       "family": "alderlake",
       "x3d": false,
       "thermal_k": 1.1,
@@ -1988,7 +1938,7 @@
       "release": "2022-01",
       "dq": {
         "tag": "estimate",
-        "note": ""
+        "note": "CB24 scaled from 14600K by Tom's relative scores; gaming ~8% under i5-14400; checked 2026-12-15: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html, https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html"
       }
     }
   ]

@@ -1,0 +1,1622 @@
+{
+ "checked": "2026-12-15",
+ "about": "Reviewed corrections applied on top of the datasheet import by tools/xlsx_to_json.py. 'verified' fields come straight from the cited source and leave estimated_fields; 'derived' fields are computed from cited figures (see note) and stay estimates.",
+ "sources": {
+  "nbc-9850x3d": "https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html",
+  "toms-cpu-hierarchy": "https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html",
+  "toms-9950x3d2": "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-review",
+  "toms-9850x3d": "https://www.tomshardware.com/pc-components/cpus/amd-ryzen-7-9850x3d-review",
+  "noctua-nhd15g2": "https://www.noctua.at/en/products/nh-d15-g2/specifications",
+  "noctua-nhu12a": "https://www.noctua.at/en/products/nh-u12a/specifications",
+  "deepcool-ak620": "https://deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler-1700-AM5/2021/13067.shtml",
+  "amazon-ps120se": "https://www.amazon.de/-/en/Thermalright-PS120SE-CPU-air-cooler/dp/B0CCF3TDBG",
+  "ecatalog-ps120se": "https://e-catalog.com/cmp/178299/phantom-spirit-120-se-vs-dark-rock-pro-5/",
+  "digitec-coolers": "https://www.digitec.ch/en/s1/producttype/cpu-coolers-29/filter/processor-socket-am5-8689",
+  "thermalright-rp130": "https://www.thermalright.com/product/royal-pretor-130/",
+  "idcooling-se214xt": "https://www.idcooling.com/product/detail?id=271&name=SE-214-XT",
+  "wootware-a720": "https://www.wootware.co.za/id-cooling-frozn-a720-140mm-dual-tower-black-cpu-air-cooler.html",
+  "hwcooling-mugen6": "https://www.hwcooling.net/en/scythe-mugen-6-black-edition-does-a-second-fan-finally-make-sense-review/",
+  "pbtech-ak400": "https://www.pbtech.com/pacific/product/FANDPC3031/DEEPCOOL-AK400-Black-CPU-Cooler-1x-120mm-Fan-155mm",
+  "gn-ak400": "https://gamersnexus.net/coolers/best-cheap-cpu-coolers-benchmarked-deepcool-ak400-review",
+  "arctic-lf3": "https://www.arctic.de/us/Liquid-Freezer-III-360/ACFRE00136A",
+  "thermalright-prism": "https://www.thermalright.com/product/frozen-prism-360-black/",
+  "gn-prism": "https://gamersnexus.net/coolers/thermalright-strikes-again-5690-360mm-liquid-cooler-frozen-prism-review",
+  "thermalright-grandvision": "https://www.thermalright.com/product/grand-vision-360-black-argb/",
+  "thermalright-wondervision": "https://www.thermalright.com/product/wonder-vision-360-ub-argb-black/",
+  "toms-fx360": "https://www.tomshardware.com/pc-components/liquid-cooling/id-cooling-fx360-inf-review",
+  "toms-best-aio": "https://www.tomshardware.com/best-picks/best-aio-coolers",
+  "kitguru-aio": "https://www.kitguru.net/components/cooling/james-dawson/8-way-aio-showdown-kitgurus-2023-cpu-cooler-round-up/",
+  "lianli-ga2lcd": "https://lian-li.com/product/galahad-ii-lcd/",
+  "lianli-ga2trinity": "https://lian-li.com/product/galahad-ii-trinity/",
+  "cm-atmos": "https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-series.html",
+  "nzxt-kraken": "https://support.nzxt.com/hc/en-us/articles/47207322896923-Kraken-2023-Specs",
+  "corsair-titan-rx": "https://www.corsair.com/us/en/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/",
+  "corsair-4000d": "https://www.manualslib.com/guide/3613803/corsair-4000d-4000d-airflow-manual.html",
+  "hyte-y70": "https://hyte.com/store/y70/cs-hyte-y70-ww",
+  "fpsreview-o11v": "https://www.thefpsreview.com/case/lian-li-o11-vision-white/",
+  "cm-nr200p": "https://www.coolermaster.com/en-global/products/masterbox-nr200p.html",
+  "tpu-nr200p": "https://www.techpowerup.com/review/cooler-master-nr200p/",
+  "corsair-ddr5-dims": "https://www.corsair.com/us/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/",
+  "t4g-vengeance-rgb": "https://tech4gamers.com/corsair-vengeance-rgb-ddr5-6000-review/",
+  "arkivo-manta": "https://arkivo.dev/compare/corsair-vengeance-ddr5-vs-v-color-manta-xsky-rgb-ddr5",
+  "patriot-venom": "https://www.patriotmemory.com/products/viper-venom-ddr5-performance-ram",
+  "teamgroup-vulcan": "https://m.media-amazon.com/images/I/81tBVCS7WdL.pdf",
+  "corsair-rmx": "https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-rmx-series/",
+  "pcmaker-gpu-length": "https://pcmaker.io/blog/gpu-length-chart/",
+  "ponce-gpu-length": "https://marcosponce.com/gpu-length/",
+  "wd-sn8100": "https://www.westerndigital.com/products/internal-drives/wd-black-sn8100-nvme-ssd",
+  "lexar-nm790": "https://www.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/"
+ },
+ "cpus": {
+  "amd-ryzen-5-7500f": {
+   "derived": [
+    "st_score",
+    "mt_score",
+    "gaming_index"
+   ],
+   "note": "7600X scaled by clock and 65 W limit",
+   "set": {
+    "gaming_index": 66.6,
+    "mt_score": 707,
+    "st_score": 101.6
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-5-7600": {
+   "derived": [
+    "st_score",
+    "mt_score",
+    "gaming_index"
+   ],
+   "note": "7600X scaled by clock and 65 W limit",
+   "set": {
+    "gaming_index": 67.3,
+    "mt_score": 723,
+    "st_score": 103.6
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-5-7600x": {
+   "derived": [
+    "st_score",
+    "mt_score"
+   ],
+   "note": "CB24 scaled from 9600X by Tom's relative scores",
+   "set": {
+    "gaming_index": 69.4,
+    "mt_score": 777,
+    "st_score": 107.7
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-5-7600x3d": {
+   "derived": [
+    "st_score",
+    "mt_score"
+   ],
+   "note": "CB24 scaled from 9800X3D by Tom's relative scores",
+   "set": {
+    "gaming_index": 83.1,
+    "mt_score": 789,
+    "st_score": 110.3
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-5-8600g": {
+   "derived": [
+    "st_score",
+    "mt_score",
+    "gaming_index"
+   ],
+   "note": "Zen 4 with 16 MB L3, 65 W",
+   "set": {
+    "gaming_index": 58.3,
+    "mt_score": 684,
+    "st_score": 101.6
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-5-9600": {
+   "derived": [
+    "st_score",
+    "mt_score",
+    "gaming_index"
+   ],
+   "note": "9600X scaled by boost clock (5.2 vs 5.4 GHz)",
+   "set": {
+    "gaming_index": 72.6,
+    "mt_score": 947,
+    "st_score": 129.0
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-5-9600x": {
+   "derived": [],
+   "set": {
+    "gaming_index": 74.8,
+    "mt_score": 986,
+    "st_score": 134
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-7-7800x3d": {
+   "derived": [
+    "st_score",
+    "mt_score"
+   ],
+   "note": "CB24 scaled from 9800X3D by Tom's relative scores",
+   "set": {
+    "gaming_index": 88.2,
+    "mt_score": 1063,
+    "st_score": 116.5
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-7-8700g": {
+   "derived": [
+    "st_score",
+    "mt_score",
+    "gaming_index"
+   ],
+   "note": "Zen 4 with 16 MB L3: about 12% under the 7600X in games",
+   "set": {
+    "gaming_index": 61.1,
+    "mt_score": 881,
+    "st_score": 103.6
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-7-9700x": {
+   "derived": [
+    "gaming_index"
+   ],
+   "note": "Gaming: 9600X index x Notebookcheck CPU-limit ratio 9700X/9600X (83.9/78.2)",
+   "set": {
+    "gaming_index": 80.3,
+    "mt_score": 1203,
+    "st_score": 136
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-7-9800x3d": {
+   "derived": [],
+   "set": {
+    "gaming_index": 100.0,
+    "mt_score": 1358,
+    "st_score": 132
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-7-9850x3d": {
+   "derived": [],
+   "set": {
+    "gaming_index": 103.1,
+    "gaming_power_w": 84,
+    "mt_score": 1335,
+    "st_score": 141.7
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy",
+    "toms-9850x3d"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w",
+    "gaming_power_w"
+   ]
+  },
+  "amd-ryzen-9-9900x": {
+   "derived": [],
+   "set": {
+    "gaming_index": 76.2,
+    "mt_score": 1818,
+    "st_score": 138
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-9-9900x3d": {
+   "derived": [
+    "st_score",
+    "mt_score"
+   ],
+   "note": "CB24 scaled from 9900X by Tom's relative scores",
+   "set": {
+    "gaming_index": 89.6,
+    "mt_score": 1828,
+    "st_score": 135.9
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-9-9950x": {
+   "derived": [],
+   "set": {
+    "gaming_index": 79.3,
+    "mt_score": 2254,
+    "st_score": 136
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-9-9950x3d": {
+   "derived": [],
+   "set": {
+    "gaming_index": 98.7,
+    "mt_score": 2365,
+    "st_score": 138.4
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "amd-ryzen-9-9950x3d2": {
+   "derived": [
+    "st_score",
+    "mt_score",
+    "gaming_index"
+   ],
+   "note": "ST/MT scaled from 9950X3D by Tom's relative scores; gaming +0.8% vs 9950X3D (Tom's review)",
+   "set": {
+    "gaming_index": 99.5,
+    "gaming_power_w": 135.0,
+    "max_power_w": 278.0,
+    "mt_score": 2458,
+    "st_score": 137.5
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d",
+    "toms-9950x3d2"
+   ],
+   "verified": [
+    "max_power_w",
+    "tdp_w",
+    "gaming_power_w"
+   ]
+  },
+  "intel-core-i3-14100f": {
+   "derived": [
+    "st_score",
+    "mt_score",
+    "gaming_index"
+   ],
+   "note": "MT scaled from 14600K by Tom's relative score; gaming ~15% under i5-14400",
+   "set": {
+    "gaming_index": 50.8,
+    "mt_score": 515,
+    "st_score": 107.0
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-i5-12400f": {
+   "derived": [
+    "st_score",
+    "mt_score",
+    "gaming_index"
+   ],
+   "note": "CB24 scaled from 14600K by Tom's relative scores; gaming ~8% under i5-14400",
+   "set": {
+    "gaming_index": 55.0,
+    "mt_score": 644,
+    "st_score": 98.8
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-i5-14400f": {
+   "derived": [
+    "st_score",
+    "mt_score",
+    "gaming_index"
+   ],
+   "note": "Same silicon as i5-14400 in Tom's hierarchy; CB24 scaled from 14600K",
+   "set": {
+    "gaming_index": 59.8,
+    "mt_score": 842,
+    "st_score": 107.2
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-i5-14600k": {
+   "derived": [],
+   "set": {
+    "gaming_index": 75.1,
+    "mt_score": 1392,
+    "st_score": 122
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-i7-14700k": {
+   "derived": [],
+   "set": {
+    "gaming_index": 78.8,
+    "mt_score": 1982,
+    "st_score": 127.9
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-i9-14900k": {
+   "derived": [],
+   "set": {
+    "gaming_index": 80.6,
+    "mt_score": 2352,
+    "st_score": 136
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-ultra-5-225": {
+   "derived": [
+    "st_score",
+    "mt_score"
+   ],
+   "note": "CB24 scaled from 245K by Tom's relative scores",
+   "set": {
+    "gaming_index": 64.4,
+    "mt_score": 1008,
+    "st_score": 124.6
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-ultra-5-245k": {
+   "derived": [],
+   "set": {
+    "gaming_index": 69.2,
+    "mt_score": 1472,
+    "st_score": 132
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-ultra-5-250k-plus": {
+   "derived": [],
+   "set": {
+    "gaming_index": 75.6,
+    "mt_score": 1831,
+    "st_score": 135
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-ultra-7-265k": {
+   "derived": [
+    "st_score",
+    "mt_score"
+   ],
+   "note": "CB24 scaled from 285K by Tom's relative scores",
+   "set": {
+    "gaming_index": 72.5,
+    "mt_score": 2168,
+    "st_score": 141.5
+   },
+   "sources": [
+    "toms-cpu-hierarchy",
+    "nbc-9850x3d"
+   ],
+   "verified": [
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-ultra-7-270k-plus": {
+   "derived": [],
+   "set": {
+    "gaming_index": 79.9,
+    "mt_score": 2512,
+    "st_score": 145
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  },
+  "intel-core-ultra-9-285k": {
+   "derived": [],
+   "set": {
+    "gaming_index": 74.0,
+    "mt_score": 2436,
+    "st_score": 144
+   },
+   "sources": [
+    "nbc-9850x3d",
+    "toms-cpu-hierarchy"
+   ],
+   "verified": [
+    "st_score",
+    "mt_score",
+    "gaming_index",
+    "max_power_w",
+    "tdp_w"
+   ]
+  }
+ },
+ "coolers": {
+  "thermalright-phantom-spirit-120": {
+   "set": {
+    "height_mm": 154,
+    "model": "Thermalright Phantom Spirit 120 SE",
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "amazon-ps120se",
+    "ecatalog-ps120se"
+   ],
+   "note": "Datasheet listed 157 mm; the SE is 154 mm"
+  },
+  "thermalright-royal-pretor-130": {
+   "set": {
+    "height_mm": 158,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "thermalright-rp130"
+   ],
+   "note": ""
+  },
+  "thermalright-assassin-x-120-r-se": {
+   "set": {
+    "height_mm": 148,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "ecatalog-ps120se"
+   ],
+   "note": ""
+  },
+  "scythe-mugen-6": {
+   "set": {
+    "height_mm": 154,
+    "ram_clearance_mm": null,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "ram_clearance_mm",
+    "sockets"
+   ],
+   "derived": [],
+   "sources": [
+    "hwcooling-mugen6"
+   ],
+   "note": "No RAM height restriction"
+  },
+  "id-cooling-frozn-a720": {
+   "set": {
+    "height_mm": 163,
+    "ram_clearance_mm": 28,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "ram_clearance_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "wootware-a720"
+   ],
+   "note": ""
+  },
+  "arctic-freezer-36": {
+   "set": {
+    "height_mm": 159,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "sockets"
+   ],
+   "derived": [],
+   "sources": [
+    "digitec-coolers"
+   ],
+   "note": ""
+  },
+  "noctua-nh-d15-g2": {
+   "set": {
+    "height_mm": 168,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "noctua-nhd15g2"
+   ],
+   "note": ""
+  },
+  "noctua-nh-u12a": {
+   "set": {
+    "height_mm": 158,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "noctua-nhu12a"
+   ],
+   "note": ""
+  },
+  "noctua-nh-p1": {
+   "set": {
+    "height_mm": 158,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "noctua-nhu12a"
+   ],
+   "note": "Fanless"
+  },
+  "deepcool-ak620": {
+   "set": {
+    "height_mm": 160,
+    "ram_clearance_mm": 43,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "ram_clearance_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "deepcool-ak620"
+   ],
+   "note": ""
+  },
+  "deepcool-ak400": {
+   "set": {
+    "height_mm": 155,
+    "ram_clearance_mm": null,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "ram_clearance_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "pbtech-ak400",
+    "gn-ak400"
+   ],
+   "note": "No RAM height restriction"
+  },
+  "be-quiet-dark-rock-pro-5": {
+   "set": {
+    "height_mm": 168,
+    "ram_clearance_mm": 45,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "ram_clearance_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "ecatalog-ps120se",
+    "digitec-coolers"
+   ],
+   "note": ""
+  },
+  "id-cooling-se-214-xt-argb": {
+   "set": {
+    "height_mm": 150,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "idcooling-se214xt"
+   ],
+   "note": ""
+  },
+  "thermalright-peerless-assassin-120-se": {
+   "set": {
+    "height_mm": 155,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "height_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "digitec-coolers"
+   ],
+   "note": ""
+  },
+  "arctic-liquid-freezer-iii-360": {
+   "set": {
+    "radiator_thickness_mm": 38,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "fans",
+    "sockets"
+   ],
+   "derived": [],
+   "sources": [
+    "arctic-lf3"
+   ],
+   "note": ""
+  },
+  "thermalright-frozen-prism-360": {
+   "set": {
+    "radiator_thickness_mm": 27,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "thermalright-prism",
+    "gn-prism"
+   ],
+   "note": ""
+  },
+  "thermalright-grand-vision-360": {
+   "set": {
+    "radiator_thickness_mm": 27,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "thermalright-grandvision"
+   ],
+   "note": ""
+  },
+  "thermalright-wonder-vision-360-ub": {
+   "set": {
+    "radiator_thickness_mm": 27,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "thermalright-wondervision"
+   ],
+   "note": ""
+  },
+  "id-cooling-fx360-inf": {
+   "set": {
+    "radiator_thickness_mm": 27,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "sockets",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "toms-fx360"
+   ],
+   "note": ""
+  },
+  "silverstone-icemyst-360": {
+   "set": {
+    "radiator_thickness_mm": 28,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "fans"
+   ],
+   "derived": [],
+   "sources": [
+    "toms-best-aio",
+    "kitguru-aio"
+   ],
+   "note": ""
+  },
+  "lian-li-galahad-ii-lcd-280": {
+   "set": {
+    "radiator_thickness_mm": 30,
+    "fans": 2,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "fans",
+    "sockets"
+   ],
+   "derived": [],
+   "sources": [
+    "lianli-ga2lcd"
+   ],
+   "note": "280 mm version: 2x 140 mm fans"
+  },
+  "lian-li-galahad-ii-trinity-perf-240": {
+   "set": {
+    "radiator_thickness_mm": 27,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "fans",
+    "sockets"
+   ],
+   "derived": [],
+   "sources": [
+    "lianli-ga2trinity"
+   ],
+   "note": ""
+  },
+  "cooler-master-masterliquid-240-atmos": {
+   "set": {
+    "radiator_thickness_mm": 27,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "fans",
+    "sockets"
+   ],
+   "derived": [],
+   "sources": [
+    "cm-atmos"
+   ],
+   "note": ""
+  },
+  "nzxt-kraken-360": {
+   "set": {
+    "radiator_thickness_mm": 30,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "fans",
+    "sockets"
+   ],
+   "derived": [],
+   "sources": [
+    "nzxt-kraken"
+   ],
+   "note": ""
+  },
+  "corsair-icue-link-titan-360-rx": {
+   "set": {
+    "radiator_thickness_mm": 27,
+    "sockets": [
+     "AM5",
+     "AM4",
+     "LGA1851",
+     "LGA1700"
+    ]
+   },
+   "verified": [
+    "radiator_thickness_mm",
+    "fans",
+    "sockets"
+   ],
+   "derived": [],
+   "sources": [
+    "corsair-titan-rx"
+   ],
+   "note": ""
+  }
+ },
+ "cases": {
+  "corsair-4000d-airflow": {
+   "set": {
+    "max_gpu_mm": 360,
+    "max_cooler_mm": 170,
+    "rad_top_mm": 280,
+    "rad_front_mm": 360,
+    "psu_max_mm": 220
+   },
+   "verified": [
+    "max_gpu_mm",
+    "max_cooler_mm",
+    "rad_top_mm",
+    "rad_front_mm",
+    "psu_max_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "corsair-4000d"
+   ],
+   "note": "Top 280 mm only with low-profile RAM (240 mm otherwise)"
+  },
+  "hyte-y70": {
+   "set": {
+    "max_gpu_mm": 422,
+    "max_cooler_mm": 180,
+    "rad_top_mm": 360,
+    "rad_side_mm": 360,
+    "psu_max_mm": 235
+   },
+   "verified": [
+    "max_gpu_mm",
+    "max_cooler_mm",
+    "rad_top_mm",
+    "rad_side_mm",
+    "psu_max_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "hyte-y70"
+   ],
+   "note": ""
+  },
+  "lian-li-o11-vision": {
+   "set": {
+    "max_gpu_mm": 430,
+    "max_cooler_mm": 174,
+    "psu_max_mm": 232
+   },
+   "verified": [
+    "max_gpu_mm",
+    "max_cooler_mm",
+    "psu_max_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "fpsreview-o11v"
+   ],
+   "note": ""
+  },
+  "cooler-master-nr200p": {
+   "set": {
+    "model": "Cooler Master NR200P",
+    "max_gpu_mm": 330,
+    "max_cooler_mm": 153,
+    "rad_top_mm": 0,
+    "rad_side_mm": 280,
+    "psu_max_mm": 130
+   },
+   "verified": [
+    "max_gpu_mm",
+    "max_cooler_mm",
+    "rad_top_mm",
+    "rad_side_mm",
+    "psu_max_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "cm-nr200p",
+    "tpu-nr200p"
+   ],
+   "note": "Original NR200P: 153 mm cooler with glass panel, radiators on the side"
+  }
+ },
+ "memory": {
+  "corsair-vengeance-rgb-ddr5-6000-16gb": {
+   "set": {
+    "height_mm": 44,
+    "voltage": 1.35
+   },
+   "verified": [
+    "height_mm",
+    "voltage"
+   ],
+   "derived": [],
+   "sources": [
+    "corsair-ddr5-dims",
+    "t4g-vengeance-rgb"
+   ],
+   "note": ""
+  },
+  "corsair-vengeance-rgb-ddr5-5600-32gb": {
+   "set": {
+    "height_mm": 44
+   },
+   "verified": [
+    "height_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "corsair-ddr5-dims"
+   ],
+   "note": ""
+  },
+  "corsair-vengeance-32gb": {
+   "set": {
+    "height_mm": 35
+   },
+   "verified": [
+    "height_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "corsair-ddr5-dims"
+   ],
+   "note": ""
+  },
+  "corsair-vengeance-ddr5-6000-64gb": {
+   "set": {
+    "height_mm": 35
+   },
+   "verified": [
+    "height_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "corsair-ddr5-dims"
+   ],
+   "note": ""
+  },
+  "corsair-vengeance-ddr5-5600-64gb": {
+   "set": {
+    "height_mm": 35
+   },
+   "verified": [
+    "height_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "corsair-ddr5-dims"
+   ],
+   "note": ""
+  },
+  "v-color-manta-xsky-ddr5-6000-cl30-32gb": {
+   "set": {
+    "height_mm": 41.7,
+    "voltage": 1.35,
+    "modules": 2
+   },
+   "verified": [
+    "height_mm",
+    "voltage",
+    "modules"
+   ],
+   "derived": [],
+   "sources": [
+    "arkivo-manta"
+   ],
+   "note": ""
+  },
+  "v-color-manta-xsky-ddr5-6400-cl32-32gb": {
+   "set": {
+    "height_mm": 41.7,
+    "voltage": 1.4
+   },
+   "verified": [
+    "height_mm",
+    "voltage"
+   ],
+   "derived": [],
+   "sources": [
+    "arkivo-manta"
+   ],
+   "note": ""
+  },
+  "patriot-viper-venom-ddr5-6000-cl36-32gb": {
+   "set": {
+    "height_mm": 43,
+    "voltage": 1.35
+   },
+   "verified": [
+    "height_mm",
+    "voltage"
+   ],
+   "derived": [],
+   "sources": [
+    "patriot-venom"
+   ],
+   "note": ""
+  },
+  "teamgroup-t-force-vulcan-eco-ddr5-6400-32gb": {
+   "set": {
+    "height_mm": 32.7
+   },
+   "verified": [
+    "height_mm"
+   ],
+   "derived": [],
+   "sources": [
+    "teamgroup-vulcan"
+   ],
+   "note": ""
+  }
+ },
+ "psus": {
+  "corsair-rm850x": {
+   "set": {
+    "atx_version": 3.1,
+    "native_12v2x6": 1,
+    "pcie8_count": 3,
+    "eps_count": 2,
+    "length_mm": 160
+   },
+   "verified": [
+    "atx_version",
+    "native_12v2x6",
+    "pcie8_count",
+    "eps_count",
+    "length_mm",
+    "wattage_w"
+   ],
+   "derived": [],
+   "sources": [
+    "corsair-rmx"
+   ],
+   "note": ""
+  }
+ },
+ "gpus": {
+  "rtx-5070-ti": {
+   "set": {
+    "length_mm": 321,
+    "slots": 3
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "pcmaker-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, average of 54 partner cards (261-360 mm); check your exact model"
+  },
+  "rtx-5060-ti-16gb": {
+   "set": {
+    "length_mm": 263,
+    "slots": 2
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "pcmaker-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, average of 76 RTX 5060 Ti cards (204-329 mm); check your exact model"
+  },
+  "rtx-5060-ti-8gb": {
+   "set": {
+    "length_mm": 263,
+    "slots": 2
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "pcmaker-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, average of 76 RTX 5060 Ti cards (204-329 mm); check your exact model"
+  },
+  "rtx-5060": {
+   "set": {
+    "length_mm": 244,
+    "slots": 2
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "pcmaker-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, average of 43 partner cards (145-303 mm); check your exact model"
+  },
+  "rtx-5050": {
+   "set": {
+    "length_mm": 210,
+    "slots": 2
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "pcmaker-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, average of 19 partner cards (148-268 mm); check your exact model"
+  },
+  "rx-9070-xt": {
+   "set": {
+    "length_mm": 335,
+    "slots": 3
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "pcmaker-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, average of 35 partner cards (288-360 mm); check your exact model"
+  },
+  "rx-9070": {
+   "set": {
+    "length_mm": 313,
+    "slots": 2.5
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "pcmaker-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, average of 13 partner cards (288-350 mm); check your exact model"
+  },
+  "rx-9070-gre": {
+   "set": {
+    "length_mm": 306,
+    "slots": 2.5
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "pcmaker-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, average of 11 partner cards (288-340 mm); check your exact model"
+  },
+  "rx-9060-xt-16gb": {
+   "set": {
+    "length_mm": 269,
+    "slots": 2
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "pcmaker-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, average of 24 RX 9060 XT cards (200-320 mm); check your exact model"
+  },
+  "rx-9060-xt-8gb": {
+   "set": {
+    "length_mm": 269,
+    "slots": 2
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "pcmaker-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, average of 24 RX 9060 XT cards (200-320 mm); check your exact model"
+  },
+  "arc-b570": {
+   "set": {
+    "length_mm": 242,
+    "slots": 2
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "ponce-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, median of 3 partner cards (241-249 mm); check your exact model"
+  },
+  "rtx-4060": {
+   "set": {
+    "length_mm": 227,
+    "slots": 2
+   },
+   "verified": [
+    "length_mm",
+    "slots"
+   ],
+   "derived": [],
+   "sources": [
+    "ponce-gpu-length"
+   ],
+   "note": "No reference card: typical partner card length, median of 21 partner cards (155-308 mm); check your exact model"
+  }
+ },
+ "storage": {
+  "wd-black-sn8100-1tb": {
+   "set": {},
+   "verified": [
+    "capacity_gb"
+   ],
+   "derived": [],
+   "sources": [
+    "wd-sn8100"
+   ],
+   "note": "Capacity is a listed SKU; street price for that capacity is an estimate"
+  },
+  "lexar-nm790-2tb": {
+   "set": {},
+   "verified": [
+    "capacity_gb"
+   ],
+   "derived": [],
+   "sources": [
+    "lexar-nm790"
+   ],
+   "note": "Capacity is a listed SKU; street price for that capacity is an estimate"
+  }
+ }
+}

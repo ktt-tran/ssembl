@@ -101,3 +101,52 @@ Catalog data is imported from the ssembl research datasheet (prices as of 2026-1
 - 11. Tom's Hardware, Ryzen 9 9950X3D vs Core Ultra 9 285K faceoff — https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d-vs-intel-core-ultra-9-285k-faceoff
 - 12. HWCooling, Noctua NH-D15 G2 review (methodology page) — https://www.hwcooling.net/en/noctua-nh-d15-g2-meeting-all-our-expectations-review/2/
 - 13. Noctua FAQ, NH-D15 G2 too tall because of front fan — https://www.noctua.at/en/support/faqs/my-nh-d15-g2-is-too-tall-for-my-case-because-of-the-front-fan-what-can-i-do (search result only, not fetched)
+
+## Reviewed corrections (data/verified/overrides.json)
+
+Checked 2026-12-15. CPU gaming indices are Tom's Hardware 1080p gaming scores rescaled to Ryzen 7 9800X3D = 100; Cinebench 2024 scores are Notebookcheck's.
+
+- nbc-9850x3d: https://www.notebookcheck.net/AMD-Ryzen-7-9850X3D-Review-Zen-5s-minor-X3D-refresh-reigns-as-best-gaming-CPU-while-keeping-Core-Ultra-200S-Plus-at-bay.1262944.0.html
+- toms-cpu-hierarchy: https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html
+- toms-9950x3d2: https://www.tomshardware.com/pc-components/cpus/amd-ryzen-9-9950x3d2-review
+- toms-9850x3d: https://www.tomshardware.com/pc-components/cpus/amd-ryzen-7-9850x3d-review
+- noctua-nhd15g2: https://www.noctua.at/en/products/nh-d15-g2/specifications
+- noctua-nhu12a: https://www.noctua.at/en/products/nh-u12a/specifications
+- deepcool-ak620: https://deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler-1700-AM5/2021/13067.shtml
+- amazon-ps120se: https://www.amazon.de/-/en/Thermalright-PS120SE-CPU-air-cooler/dp/B0CCF3TDBG
+- ecatalog-ps120se: https://e-catalog.com/cmp/178299/phantom-spirit-120-se-vs-dark-rock-pro-5/
+- digitec-coolers: https://www.digitec.ch/en/s1/producttype/cpu-coolers-29/filter/processor-socket-am5-8689
+- thermalright-rp130: https://www.thermalright.com/product/royal-pretor-130/
+- idcooling-se214xt: https://www.idcooling.com/product/detail?id=271&name=SE-214-XT
+- wootware-a720: https://www.wootware.co.za/id-cooling-frozn-a720-140mm-dual-tower-black-cpu-air-cooler.html
+- hwcooling-mugen6: https://www.hwcooling.net/en/scythe-mugen-6-black-edition-does-a-second-fan-finally-make-sense-review/
+- pbtech-ak400: https://www.pbtech.com/pacific/product/FANDPC3031/DEEPCOOL-AK400-Black-CPU-Cooler-1x-120mm-Fan-155mm
+- gn-ak400: https://gamersnexus.net/coolers/best-cheap-cpu-coolers-benchmarked-deepcool-ak400-review
+- arctic-lf3: https://www.arctic.de/us/Liquid-Freezer-III-360/ACFRE00136A
+- thermalright-prism: https://www.thermalright.com/product/frozen-prism-360-black/
+- gn-prism: https://gamersnexus.net/coolers/thermalright-strikes-again-5690-360mm-liquid-cooler-frozen-prism-review
+- thermalright-grandvision: https://www.thermalright.com/product/grand-vision-360-black-argb/
+- thermalright-wondervision: https://www.thermalright.com/product/wonder-vision-360-ub-argb-black/
+- toms-fx360: https://www.tomshardware.com/pc-components/liquid-cooling/id-cooling-fx360-inf-review
+- toms-best-aio: https://www.tomshardware.com/best-picks/best-aio-coolers
+- kitguru-aio: https://www.kitguru.net/components/cooling/james-dawson/8-way-aio-showdown-kitgurus-2023-cpu-cooler-round-up/
+- lianli-ga2lcd: https://lian-li.com/product/galahad-ii-lcd/
+- lianli-ga2trinity: https://lian-li.com/product/galahad-ii-trinity/
+- cm-atmos: https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-series.html
+- nzxt-kraken: https://support.nzxt.com/hc/en-us/articles/47207322896923-Kraken-2023-Specs
+- corsair-titan-rx: https://www.corsair.com/us/en/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/
+- corsair-4000d: https://www.manualslib.com/guide/3613803/corsair-4000d-4000d-airflow-manual.html
+- hyte-y70: https://hyte.com/store/y70/cs-hyte-y70-ww
+- fpsreview-o11v: https://www.thefpsreview.com/case/lian-li-o11-vision-white/
+- cm-nr200p: https://www.coolermaster.com/en-global/products/masterbox-nr200p.html
+- tpu-nr200p: https://www.techpowerup.com/review/cooler-master-nr200p/
+- corsair-ddr5-dims: https://www.corsair.com/us/en/explorer/diy-builder/memory/ddr5-memory-module-dimensions/
+- t4g-vengeance-rgb: https://tech4gamers.com/corsair-vengeance-rgb-ddr5-6000-review/
+- arkivo-manta: https://arkivo.dev/compare/corsair-vengeance-ddr5-vs-v-color-manta-xsky-rgb-ddr5
+- patriot-venom: https://www.patriotmemory.com/products/viper-venom-ddr5-performance-ram
+- teamgroup-vulcan: https://m.media-amazon.com/images/I/81tBVCS7WdL.pdf
+- corsair-rmx: https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-rmx-series/
+- pcmaker-gpu-length: https://pcmaker.io/blog/gpu-length-chart/
+- ponce-gpu-length: https://marcosponce.com/gpu-length/
+- wd-sn8100: https://www.westerndigital.com/products/internal-drives/wd-black-sn8100-nvme-ssd
+- lexar-nm790: https://www.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/

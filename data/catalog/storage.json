@@ -228,7 +228,6 @@
       "brand": "WD (Sandisk)",
       "model": "WD_Black SN8100 1TB",
       "estimated_fields": [
-        "capacity_gb",
         "price"
       ],
       "interface": "pcie5",
@@ -245,8 +244,8 @@
         "source": "Tom's deal box"
       },
       "dq": {
-        "tag": "unverified",
-        "note": "capacity not stated with price"
+        "tag": "estimate",
+        "note": "Capacity is a listed SKU; street price for that capacity is an estimate; checked 2026-12-15: https://www.westerndigital.com/products/internal-drives/wd-black-sn8100-nvme-ssd"
       }
     },
     {
@@ -345,7 +344,6 @@
       "brand": "Lexar",
       "model": "NM790 2TB",
       "estimated_fields": [
-        "capacity_gb",
         "price"
       ],
       "interface": "pcie4",
@@ -362,8 +360,8 @@
         "source": "Tom's deal box"
       },
       "dq": {
-        "tag": "unverified",
-        "note": "capacity not stated with price"
+        "tag": "estimate",
+        "note": "Capacity is a listed SKU; street price for that capacity is an estimate; checked 2026-12-15: https://www.lexar.com/product/lexar-nm790-m-2-2280-pcie-gen-4x4-nvme-ssd/"
       }
     },
     {

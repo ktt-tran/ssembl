@@ -164,19 +164,14 @@
       "brand": "Corsair",
       "model": "RM850x (2024)",
       "estimated_fields": [
-        "atx_version",
-        "native_12v2x6",
-        "pcie8_count",
-        "eps_count",
-        "length_mm",
         "price"
       ],
       "wattage_w": 850,
       "efficiency": "Gold",
       "cybenetics": "",
-      "atx_version": 3.0,
+      "atx_version": 3.1,
       "native_12v2x6": 1,
-      "pcie8_count": 4,
+      "pcie8_count": 3,
       "eps_count": 2,
       "modular": "full",
       "form_factor": "ATX",
@@ -189,8 +184,8 @@
       },
       "tier": "A",
       "dq": {
-        "tag": "unverified",
-        "note": ""
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.corsair.com/us/en/explorer/diy-builder/power-supply-units/corsair-rmx-series/"
       }
     },
     {

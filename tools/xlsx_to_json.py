@@ -804,6 +804,39 @@ def import_coolers(wb):
 
 # ------------------------------------------------------------------ main ---
 
+def apply_overrides(name: str, items: list[dict], ov: dict) -> int:
+    """Apply reviewed corrections from data/verified/overrides.json (see its "about" field)."""
+    table = ov.get(name, {})
+    known = {i["id"] for i in items}
+    missing = set(table) - known
+    if missing:
+        raise SystemExit(f"overrides for unknown {name}: {sorted(missing)}")
+    for it in items:
+        e = table.get(it["id"])
+        if not e:
+            continue
+        for k, v in e.get("set", {}).items():
+            if v is None:
+                it.pop(k, None)
+            else:
+                it[k] = v
+        est = [f for f in it.get("estimated_fields", []) if f not in e.get("verified", [])]
+        est += [f for f in e.get("derived", []) if f not in est]
+        it["estimated_fields"] = est
+        # record quality: "unverified" never survives a review; what is left is estimate or better
+        tag = it["dq"]["tag"]
+        if tag == "unverified":
+            tag = "estimate" if est else "spec"
+        if not est and tag == "estimate":
+            tag = "spec"
+        refs = ", ".join(ov["sources"][s] for s in e.get("sources", []))
+        note = "; ".join(x for x in (e.get("note", ""), f"checked {ov['checked']}" + (f": {refs}" if refs else "")) if x)
+        it["dq"] = {"tag": tag, "note": note}
+        if not it["estimated_fields"]:
+            del it["estimated_fields"]
+    return len(table)
+
+
 def write(path: Path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -823,6 +856,8 @@ def main(argv):
     cat = out / "catalog"
     meta = {"schema_version": 1, "prices_as_of": AS_OF, "currency": "USD",
             "source": "ssembl_pc_parts_datasheet_dec2026.xlsx"}
+    ov_path = out / "verified" / "overrides.json"
+    ov = json.loads(ov_path.read_text(encoding="utf-8")) if ov_path.exists() else {"sources": {}}
     for name, items in [("cpus", cpus), ("gpus", gpus), ("chipsets", chipsets), ("motherboards", boards),
                         ("memory", mem_us), ("storage", import_storage(wb)), ("psus", import_psus(wb)),
                         ("cases", import_cases(wb)), ("coolers", import_coolers(wb))]:
@@ -830,8 +865,9 @@ def main(argv):
         dup = {i for i in ids if ids.count(i) > 1}
         if dup:
             raise SystemExit(f"duplicate ids in {name}: {dup}")
+        n_ov = apply_overrides(name, items, ov)
         write(cat / f"{name}.json", {**meta, "items": items})
-        print(f"{name:13s} {len(items):3d}")
+        print(f"{name:13s} {len(items):3d}  ({n_ov} reviewed)")
     write(cat / "memory_eu.json", {**meta, "currency": "EUR", "items": mem_eu})
     write(cat / "upcoming.json", {**meta, "items": up_cpu + up_gpu + up_chip})
     (cat / "VERSION").write_text(AS_OF + "\n")
@@ -846,6 +882,11 @@ def main(argv):
             lines += ["", f"## {f}", ""]
             cur = f
         lines.append(f"- {s(r['Source'])}")
+    if ov.get("sources"):
+        lines += ["", "## Reviewed corrections (data/verified/overrides.json)", "",
+                  f"Checked {ov.get('checked', '')}. CPU gaming indices are Tom's Hardware 1080p gaming scores "
+                  "rescaled to Ryzen 7 9800X3D = 100; Cinebench 2024 scores are Notebookcheck's.", ""]
+        lines += [f"- {k}: {v}" for k, v in ov["sources"].items()]
     (out / "SOURCES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return 0
 

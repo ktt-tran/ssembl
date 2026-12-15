@@ -16,6 +16,7 @@
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -30,24 +31,23 @@
       "notes": "Beat the field on a 12900K at >200 W (TH)",
       "dq": {
         "tag": "estimate",
-        "note": "V"
+        "note": "checked 2026-12-15: https://www.digitec.ch/en/s1/producttype/cpu-coolers-29/filter/processor-socket-am5-8689"
       }
     },
     {
       "id": "thermalright-phantom-spirit-120",
       "brand": "Thermalright",
-      "model": "Thermalright Phantom Spirit 120 (SE/EVO)",
+      "model": "Thermalright Phantom Spirit 120 SE",
       "estimated_fields": [
-        "height_mm",
-        "sockets",
         "rth_c_per_w",
         "ram_clearance_mm"
       ],
       "type": "air",
-      "height_mm": 157,
+      "height_mm": 154,
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -61,8 +61,8 @@
       },
       "notes": "13700K: 234 W unlimited, 224 W @38.2 dBA, 44 °C over ambient @125 W; 7700X: 124 W @36.4 dBA, 128 W max",
       "dq": {
-        "tag": "unverified",
-        "note": "V (perf), U (dims)"
+        "tag": "estimate",
+        "note": "Datasheet listed 157 mm; the SE is 154 mm; checked 2026-12-15: https://www.amazon.de/-/en/Thermalright-PS120SE-CPU-air-cooler/dp/B0CCF3TDBG, https://e-catalog.com/cmp/178299/phantom-spirit-120-se-vs-dark-rock-pro-5/"
       }
     },
     {
@@ -80,6 +80,7 @@
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -93,8 +94,8 @@
       },
       "notes": "Strongest air TH tested; ≈ entry 360 AIO",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.thermalright.com/product/royal-pretor-130/"
       }
     },
     {
@@ -111,6 +112,7 @@
       "fans": 1,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -124,8 +126,8 @@
       },
       "notes": "Fine for mainstream; not for top i9",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://e-catalog.com/cmp/178299/phantom-spirit-120-se-vs-dark-rock-pro-5/"
       }
     },
     {
@@ -135,7 +137,6 @@
       "estimated_fields": [
         "rth_c_per_w",
         "noise_dba",
-        "ram_clearance_mm",
         "price"
       ],
       "type": "air",
@@ -143,12 +144,12 @@
       "fans": 1,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
       "rth_c_per_w": 0.33,
       "noise_dba": 33,
-      "ram_clearance_mm": 40,
       "price": {
         "usd": 41.0,
         "as_of": "2026-11-15",
@@ -156,8 +157,8 @@
       },
       "notes": "≈ high-end be quiet!/DeepCool",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "No RAM height restriction; checked 2026-12-15: https://www.hwcooling.net/en/scythe-mugen-6-black-edition-does-a-second-fan-finally-make-sense-review/"
       }
     },
     {
@@ -165,23 +166,21 @@
       "brand": "ID-Cooling",
       "model": "ID-Cooling Frozn A720",
       "estimated_fields": [
-        "height_mm",
-        "sockets",
         "rth_c_per_w",
-        "noise_dba",
-        "ram_clearance_mm"
+        "noise_dba"
       ],
       "type": "air",
-      "height_mm": 158,
+      "height_mm": 163,
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
       "rth_c_per_w": 0.28,
       "noise_dba": 38,
-      "ram_clearance_mm": 40,
+      "ram_clearance_mm": 28,
       "price": {
         "usd": 52.5,
         "as_of": "2026-11-15",
@@ -189,8 +188,8 @@
       },
       "notes": "55.2 °C over ambient, 200 W AMD noise-normalized (GN); 1 °C better than PA120 on AMD, 1.6 °C on Intel",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.wootware.co.za/id-cooling-frozn-a720-140mm-dual-tower-black-cpu-air-cooler.html"
       }
     },
     {
@@ -198,8 +197,6 @@
       "brand": "Arctic",
       "model": "Arctic Freezer 36",
       "estimated_fields": [
-        "height_mm",
-        "sockets",
         "rth_c_per_w",
         "noise_dba",
         "price"
@@ -209,6 +206,7 @@
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -222,8 +220,8 @@
       },
       "notes": "GN's top Intel air result after NH-D15 G2 HBC (no number given)",
       "dq": {
-        "tag": "unverified",
-        "note": "V (rank), U (dims)"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.digitec.ch/en/s1/producttype/cpu-coolers-29/filter/processor-socket-am5-8689"
       }
     },
     {
@@ -231,8 +229,6 @@
       "brand": "Noctua",
       "model": "Noctua NH-D15 G2 (HBC/LBC)",
       "estimated_fields": [
-        "height_mm",
-        "sockets",
         "rth_c_per_w",
         "noise_dba",
         "ram_clearance_mm",
@@ -243,6 +239,7 @@
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -256,8 +253,8 @@
       },
       "notes": "52.5 °C delta T @250 W Intel (HBC, washer mod) (GN)",
       "dq": {
-        "tag": "unverified",
-        "note": "V (perf), U (dims)"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.noctua.at/en/products/nh-d15-g2/specifications"
       }
     },
     {
@@ -265,8 +262,6 @@
       "brand": "Noctua",
       "model": "Noctua NH-U12A",
       "estimated_fields": [
-        "height_mm",
-        "sockets",
         "rth_c_per_w",
         "noise_dba",
         "price"
@@ -276,6 +271,7 @@
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -289,8 +285,8 @@
       },
       "notes": "Puget: adequate for 9950X at stock (no throttle impact)",
       "dq": {
-        "tag": "unverified",
-        "note": "V (usage), U (dims/price)"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.noctua.at/en/products/nh-u12a/specifications"
       }
     },
     {
@@ -307,6 +303,7 @@
       "fans": 0,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -319,8 +316,8 @@
       },
       "notes": "Small loss in CB R23 on a 9950X3D",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "Fanless; checked 2026-12-15: https://www.noctua.at/en/products/nh-u12a/specifications"
       }
     },
     {
@@ -328,11 +325,8 @@
       "brand": "DeepCool",
       "model": "DeepCool AK620",
       "estimated_fields": [
-        "height_mm",
-        "sockets",
         "rth_c_per_w",
         "noise_dba",
-        "ram_clearance_mm",
         "price"
       ],
       "type": "air",
@@ -340,12 +334,13 @@
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
       "rth_c_per_w": 0.33,
       "noise_dba": 36,
-      "ram_clearance_mm": 43.0,
+      "ram_clearance_mm": 43,
       "price": {
         "usd": 60.0,
         "as_of": "2026-11-15",
@@ -353,8 +348,8 @@
       },
       "notes": "Ranked below Phantom Spirit 120 in TH charts",
       "dq": {
-        "tag": "unverified",
-        "note": "U (rank V)"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://deepcool.com/products/Cooling/cpuaircoolers/AK620-High-Performance-CPU-Cooler-1700-AM5/2021/13067.shtml"
       }
     },
     {
@@ -362,8 +357,6 @@
       "brand": "DeepCool",
       "model": "DeepCool AK400",
       "estimated_fields": [
-        "height_mm",
-        "sockets",
         "rth_c_per_w",
         "noise_dba",
         "price"
@@ -373,12 +366,12 @@
       "fans": 1,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
       "rth_c_per_w": 0.4,
       "noise_dba": 32,
-      "ram_clearance_mm": null,
       "price": {
         "usd": 32.5,
         "as_of": "2026-11-15",
@@ -386,8 +379,8 @@
       },
       "notes": "n/s",
       "dq": {
-        "tag": "unverified",
-        "note": "U"
+        "tag": "estimate",
+        "note": "No RAM height restriction; checked 2026-12-15: https://www.pbtech.com/pacific/product/FANDPC3031/DEEPCOOL-AK400-Black-CPU-Cooler-1x-120mm-Fan-155mm, https://gamersnexus.net/coolers/best-cheap-cpu-coolers-benchmarked-deepcool-ak400-review"
       }
     },
     {
@@ -395,11 +388,8 @@
       "brand": "be quiet!",
       "model": "be quiet! Dark Rock Pro 5",
       "estimated_fields": [
-        "height_mm",
-        "sockets",
         "rth_c_per_w",
         "noise_dba",
-        "ram_clearance_mm",
         "price"
       ],
       "type": "air",
@@ -407,12 +397,13 @@
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
       "rth_c_per_w": 0.27,
       "noise_dba": 33,
-      "ram_clearance_mm": 40,
+      "ram_clearance_mm": 45,
       "price": {
         "usd": 90.0,
         "as_of": "2026-11-15",
@@ -420,8 +411,8 @@
       },
       "notes": "n/s",
       "dq": {
-        "tag": "unverified",
-        "note": "U"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://e-catalog.com/cmp/178299/phantom-spirit-120-se-vs-dark-rock-pro-5/, https://www.digitec.ch/en/s1/producttype/cpu-coolers-29/filter/processor-socket-am5-8689"
       }
     },
     {
@@ -429,8 +420,6 @@
       "brand": "ID-Cooling",
       "model": "ID-Cooling SE-214-XT ARGB",
       "estimated_fields": [
-        "height_mm",
-        "sockets",
         "rth_c_per_w",
         "price"
       ],
@@ -439,6 +428,7 @@
       "fans": 1,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -452,8 +442,8 @@
       },
       "notes": "58 °C ΔT @123 W AM4; 60.6 °C ΔT @200 W 14900KF @100% fans (worst on chart)",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.idcooling.com/product/detail?id=271&name=SE-214-XT"
       }
     },
     {
@@ -467,11 +457,12 @@
       ],
       "type": "aio",
       "radiator_mm": 360,
-      "radiator_thickness_mm": 63,
+      "radiator_thickness_mm": 38,
       "pump_height_mm": 60,
       "fans": 3,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -485,7 +476,7 @@
       "notes": "GN: 46.7 °C over ambient @200 W; TH: strongest AIO tested, handles 9950X3D with PBO",
       "dq": {
         "tag": "estimate",
-        "note": "V"
+        "note": "checked 2026-12-15: https://www.arctic.de/us/Liquid-Freezer-III-360/ACFRE00136A"
       }
     },
     {
@@ -493,19 +484,18 @@
       "brand": "Thermalright",
       "model": "Thermalright Frozen Prism 360",
       "estimated_fields": [
-        "radiator_thickness_mm",
         "pump_height_mm",
-        "sockets",
         "rth_c_per_w",
         "price"
       ],
       "type": "aio",
       "radiator_mm": 360,
-      "radiator_thickness_mm": 52,
+      "radiator_thickness_mm": 27,
       "pump_height_mm": 60,
       "fans": 3,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -518,8 +508,8 @@
       },
       "notes": "49.7 °C over ambient @200 W noise-normalized (GN)",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.thermalright.com/product/frozen-prism-360-black/, https://gamersnexus.net/coolers/thermalright-strikes-again-5690-360mm-liquid-cooler-frozen-prism-review"
       }
     },
     {
@@ -534,11 +524,12 @@
       ],
       "type": "aio",
       "radiator_mm": 360,
-      "radiator_thickness_mm": 53,
+      "radiator_thickness_mm": 27,
       "pump_height_mm": 60,
       "fans": 3,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -551,8 +542,8 @@
       },
       "notes": "Best TH results on 285K & 14700K; best noise-normalized",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.thermalright.com/product/grand-vision-360-black-argb/"
       }
     },
     {
@@ -560,17 +551,17 @@
       "brand": "Thermalright",
       "model": "Thermalright Wonder Vision 360 UB",
       "estimated_fields": [
-        "radiator_thickness_mm",
         "pump_height_mm",
         "rth_c_per_w"
       ],
       "type": "aio",
       "radiator_mm": 360,
-      "radiator_thickness_mm": 52,
+      "radiator_thickness_mm": 27,
       "pump_height_mm": 60,
       "fans": 3,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -583,8 +574,8 @@
       },
       "notes": ">255 W on 9950X",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.thermalright.com/product/wonder-vision-360-ub-argb-black/"
       }
     },
     {
@@ -592,17 +583,17 @@
       "brand": "ID-Cooling",
       "model": "ID-Cooling FX360 INF",
       "estimated_fields": [
-        "radiator_thickness_mm",
         "pump_height_mm",
         "rth_c_per_w"
       ],
       "type": "aio",
       "radiator_mm": 360,
-      "radiator_thickness_mm": 52,
+      "radiator_thickness_mm": 27,
       "pump_height_mm": 60,
       "fans": 3,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -616,7 +607,7 @@
       "notes": "Within 1 W of best on 14700K unlimited; Ultra 9 >10 °C below throttle",
       "dq": {
         "tag": "estimate",
-        "note": "V"
+        "note": "checked 2026-12-15: https://www.tomshardware.com/pc-components/liquid-cooling/id-cooling-fx360-inf-review"
       }
     },
     {
@@ -624,18 +615,18 @@
       "brand": "Silverstone",
       "model": "Silverstone IceMyst 360",
       "estimated_fields": [
-        "radiator_thickness_mm",
         "pump_height_mm",
         "rth_c_per_w",
         "price"
       ],
       "type": "aio",
       "radiator_mm": 360,
-      "radiator_thickness_mm": 53,
+      "radiator_thickness_mm": 28,
       "pump_height_mm": 60,
       "fans": 3,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -649,7 +640,7 @@
       "notes": "237 W @38.2 dBA (best noise-normalized TH had seen)",
       "dq": {
         "tag": "estimate",
-        "note": "V"
+        "note": "checked 2026-12-15: https://www.tomshardware.com/best-picks/best-aio-coolers, https://www.kitguru.net/components/cooling/james-dawson/8-way-aio-showdown-kitgurus-2023-cpu-cooler-round-up/"
       }
     },
     {
@@ -657,18 +648,18 @@
       "brand": "Lian Li",
       "model": "Lian Li Galahad II LCD 280",
       "estimated_fields": [
-        "radiator_thickness_mm",
         "pump_height_mm",
         "rth_c_per_w",
         "noise_dba"
       ],
       "type": "aio",
       "radiator_mm": 280,
-      "radiator_thickness_mm": 57,
+      "radiator_thickness_mm": 30,
       "pump_height_mm": 60,
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -681,8 +672,8 @@
       },
       "notes": "Beats most 360 AIOs",
       "dq": {
-        "tag": "unverified",
-        "note": "V (fan count conflict)"
+        "tag": "estimate",
+        "note": "280 mm version: 2x 140 mm fans; checked 2026-12-15: https://lian-li.com/product/galahad-ii-lcd/"
       }
     },
     {
@@ -697,11 +688,12 @@
       ],
       "type": "aio",
       "radiator_mm": 240,
-      "radiator_thickness_mm": 52,
+      "radiator_thickness_mm": 27,
       "pump_height_mm": 60,
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -714,8 +706,8 @@
       },
       "notes": "Best 240 TH tested; ≈ 360s",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://lian-li.com/product/galahad-ii-trinity/"
       }
     },
     {
@@ -730,11 +722,12 @@
       ],
       "type": "aio",
       "radiator_mm": 240,
-      "radiator_thickness_mm": 52,
+      "radiator_thickness_mm": 27,
       "pump_height_mm": 60,
       "fans": 2,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -747,8 +740,8 @@
       },
       "notes": "Kept 13700K below peak",
       "dq": {
-        "tag": "unverified",
-        "note": "V"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.coolermaster.com/en-global/products/masterliquid-atmos-ii-series.html"
       }
     },
     {
@@ -756,20 +749,19 @@
       "brand": "NZXT",
       "model": "NZXT Kraken (2024) 360",
       "estimated_fields": [
-        "radiator_thickness_mm",
         "pump_height_mm",
-        "sockets",
         "rth_c_per_w",
         "noise_dba",
         "price"
       ],
       "type": "aio",
       "radiator_mm": 360,
-      "radiator_thickness_mm": 52,
+      "radiator_thickness_mm": 30,
       "pump_height_mm": 60,
       "fans": 3,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -782,8 +774,8 @@
       },
       "notes": "n/s",
       "dq": {
-        "tag": "unverified",
-        "note": "U"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://support.nzxt.com/hc/en-us/articles/47207322896923-Kraken-2023-Specs"
       }
     },
     {
@@ -791,20 +783,19 @@
       "brand": "Corsair",
       "model": "Corsair iCUE Link Titan 360 RX",
       "estimated_fields": [
-        "radiator_thickness_mm",
         "pump_height_mm",
-        "sockets",
         "rth_c_per_w",
         "noise_dba",
         "price"
       ],
       "type": "aio",
       "radiator_mm": 360,
-      "radiator_thickness_mm": 52,
+      "radiator_thickness_mm": 27,
       "pump_height_mm": 60,
       "fans": 3,
       "sockets": [
         "AM5",
+        "AM4",
         "LGA1851",
         "LGA1700"
       ],
@@ -817,8 +808,8 @@
       },
       "notes": "n/s",
       "dq": {
-        "tag": "unverified",
-        "note": "U"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.corsair.com/us/en/explorer/diy-builder/cpu-coolers/corsair-icue-link-titan-rx-rgb-aios-everything-you-need-to-know/"
       }
     }
   ]

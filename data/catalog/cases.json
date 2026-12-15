@@ -434,11 +434,8 @@
       "brand": "Corsair",
       "model": "Corsair 4000D Airflow",
       "estimated_fields": [
-        "max_gpu_mm",
-        "rad_top_mm",
         "rad_side_mm",
         "airflow",
-        "psu_max_mm",
         "price"
       ],
       "type": "ATX mid",
@@ -449,9 +446,9 @@
         "ITX"
       ],
       "back_connect": false,
-      "max_gpu_mm": 360.0,
-      "max_cooler_mm": 170.0,
-      "rad_top_mm": 360,
+      "max_gpu_mm": 360,
+      "max_cooler_mm": 170,
+      "rad_top_mm": 280,
       "rad_front_mm": 360,
       "rad_side_mm": 0,
       "fans_included": 2,
@@ -461,7 +458,7 @@
         "SFX",
         "SFX-L"
       ],
-      "psu_max_mm": 200,
+      "psu_max_mm": 220,
       "expansion_slots": 7,
       "price": {
         "usd": 97.5,
@@ -470,8 +467,8 @@
       },
       "notes": "Spec clearance ~10 mm conservative",
       "dq": {
-        "tag": "unverified",
-        "note": "U (clearance V)"
+        "tag": "estimate",
+        "note": "Top 280 mm only with low-profile RAM (240 mm otherwise); checked 2026-12-15: https://www.manualslib.com/guide/3613803/corsair-4000d-4000d-airflow-manual.html"
       }
     },
     {
@@ -783,12 +780,7 @@
       "brand": "Hyte",
       "model": "Hyte Y70",
       "estimated_fields": [
-        "max_gpu_mm",
-        "max_cooler_mm",
-        "rad_top_mm",
-        "rad_side_mm",
         "airflow",
-        "psu_max_mm",
         "price"
       ],
       "type": "Dual-chamber mid",
@@ -799,8 +791,8 @@
         "ITX"
       ],
       "back_connect": false,
-      "max_gpu_mm": 422.0,
-      "max_cooler_mm": 180.0,
+      "max_gpu_mm": 422,
+      "max_cooler_mm": 180,
       "rad_top_mm": 360,
       "rad_front_mm": 0,
       "rad_side_mm": 360,
@@ -811,7 +803,7 @@
         "SFX",
         "SFX-L"
       ],
-      "psu_max_mm": 200,
+      "psu_max_mm": 235,
       "expansion_slots": 7,
       "price": {
         "usd": 199.99,
@@ -820,8 +812,8 @@
       },
       "notes": "",
       "dq": {
-        "tag": "unverified",
-        "note": "U"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://hyte.com/store/y70/cs-hyte-y70-ww"
       }
     },
     {
@@ -830,12 +822,9 @@
       "model": "Lian Li O11 Vision",
       "estimated_fields": [
         "mb_support",
-        "max_gpu_mm",
-        "max_cooler_mm",
         "rad_top_mm",
         "rad_side_mm",
         "airflow",
-        "psu_max_mm",
         "price"
       ],
       "type": "Dual-chamber mid",
@@ -846,8 +835,8 @@
         "ITX"
       ],
       "back_connect": false,
-      "max_gpu_mm": 455.0,
-      "max_cooler_mm": 167.0,
+      "max_gpu_mm": 430,
+      "max_cooler_mm": 174,
       "rad_top_mm": 360,
       "rad_front_mm": 0,
       "rad_side_mm": 360,
@@ -858,7 +847,7 @@
         "SFX",
         "SFX-L"
       ],
-      "psu_max_mm": 200,
+      "psu_max_mm": 232,
       "expansion_slots": 7,
       "price": {
         "usd": 119.99,
@@ -867,21 +856,16 @@
       },
       "notes": "",
       "dq": {
-        "tag": "unverified",
-        "note": "U"
+        "tag": "estimate",
+        "note": "checked 2026-12-15: https://www.thefpsreview.com/case/lian-li-o11-vision-white/"
       }
     },
     {
       "id": "cooler-master-nr200p",
       "brand": "Cooler Master",
-      "model": "Cooler Master NR200P (V2)",
+      "model": "Cooler Master NR200P",
       "estimated_fields": [
-        "max_gpu_mm",
-        "max_cooler_mm",
-        "rad_top_mm",
-        "rad_side_mm",
         "airflow",
-        "psu_max_mm",
         "price"
       ],
       "type": "SFF ITX (~18 L)",
@@ -889,9 +873,9 @@
         "ITX"
       ],
       "back_connect": false,
-      "max_gpu_mm": 336.0,
-      "max_cooler_mm": 155.0,
-      "rad_top_mm": 280,
+      "max_gpu_mm": 330,
+      "max_cooler_mm": 153,
+      "rad_top_mm": 0,
       "rad_front_mm": 0,
       "rad_side_mm": 280,
       "fans_included": 2,
@@ -909,8 +893,8 @@
       },
       "notes": "",
       "dq": {
-        "tag": "unverified",
-        "note": "U"
+        "tag": "estimate",
+        "note": "Original NR200P: 153 mm cooler with glass panel, radiators on the side; checked 2026-12-15: https://www.coolermaster.com/en-global/products/masterbox-nr200p.html, https://www.techpowerup.com/review/cooler-master-nr200p/"
       }
     }
   ]

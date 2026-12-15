@@ -1,5 +1,7 @@
 #include "ssembl/sim.hpp"
 
+#include "ssembl/prices.hpp"
+
 #include <algorithm>
 #include <cmath>
 #include <format>
@@ -431,11 +433,16 @@ StorageResult Simulator::storageModel(const ResolvedBuild& rb, const Scenario& s
 
 // ---------------------------------------------------------------- cost ---
 
-CostResult Simulator::cost(const Build& b, const ResolvedBuild& rb) const {
+CostResult Simulator::cost(const Build& b, const ResolvedBuild& rb, const Scenario& sc) const {
     CostResult c;
+    c.monthsAhead = std::max(0, sc.priceMonthsAhead);
     for (auto [cat, p] : partsOf(rb)) {
-        CostLine l{cat, p->id, p->displayName(), p->price.asOf, p->price.usd, p->msrpUsd, 0};
-        if (p->msrpUsd > 0) l.vsMsrp = p->price.usd / p->msrpUsd;
+        const double usd = projectedPrice(db_, cat, *p, c.monthsAhead);
+        CostLine l{cat, p->id, p->displayName(),
+                   c.monthsAhead > 0 ? addMonthsIso(p->price.asOf, c.monthsAhead) + " (projected)" : p->price.asOf, usd,
+                   p->msrpUsd, 0};
+        if (p->msrpUsd > 0) l.vsMsrp = usd / p->msrpUsd;
+        c.todayUsd += p->price.usd;
         c.totalUsd += l.usd;
         c.byCategory[std::string(toString(cat))] += l.usd;
         c.lines.push_back(l);
@@ -537,7 +544,7 @@ SimResult Simulator::run(const Build& b, const Scenario& sc) const {
         mem.totalGb = 32;
     }
 
-    r.cost = cost(b, rb);
+    r.cost = cost(b, rb, sc);
     r.storage = storageModel(rb, sc);
     if (!rb.cpu) return r;
 

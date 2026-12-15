@@ -65,6 +65,28 @@ struct Calibration {
     }
 };
 
+/// One dated price observation (data/prices/history.json).
+struct PricePoint {
+    std::string date;  ///< ISO date (YYYY-MM-DD)
+    double usd = 0;
+    std::string kind = "street";  ///< msrp, street, current, forecast
+    std::string source;
+};
+
+/// Market-wide price drift for one category.
+struct PriceMarket {
+    double monthlyPct = 0;           ///< expected change per month, in percent
+    std::string outlook = "stable";  ///< rising, falling, stable
+    std::string note, source, indexLabel;
+    std::vector<std::pair<std::string, double>> index;  ///< dated market index points
+};
+
+struct PriceHistoryData {
+    std::string asOf;
+    std::map<std::string, std::vector<PricePoint>> parts;  ///< by part id, points between MSRP and now
+    std::map<Category, PriceMarket> markets;
+};
+
 /// Everything the engine needs, loaded once from a data folder.
 class Database {
 public:
@@ -90,6 +112,7 @@ public:
     Rules rules;
     Calibration calib;
     std::string pricesAsOf;
+    PriceHistoryData priceHistory;  ///< empty when data/prices/history.json is missing
     std::filesystem::path dataDir;
 
     const Cpu* cpu(const std::string& id) const;

@@ -10,6 +10,7 @@
 
 #include "ssembl/catalog.hpp"
 #include "ssembl/optimizer.hpp"
+#include "ssembl/prices.hpp"
 #include "ssembl/report.hpp"
 
 using namespace ssembl;
@@ -23,6 +24,7 @@ struct Common {
     std::string res = "1440p", quality = "ultra", upscaling = "off", workload = "gaming";
     bool rt = false;
     int frameGen = 1;
+    int priceMonths = 0;
     double ambient = 22;
     std::vector<std::string> games;
 };
@@ -44,6 +46,8 @@ void addScenarioOptions(CLI::App* sub, Common& c) {
     sub->add_option("--workload", c.workload, "gaming, rendering or mixed")
         ->check(CLI::IsMember({"gaming", "rendering", "mixed"}))
         ->capture_default_str();
+    sub->add_option("--price-months", c.priceMonths, "Price parts N months ahead using the market trend")
+        ->check(CLI::Range(0, 24));
 }
 
 Scenario scenarioFrom(const Common& c) {
@@ -56,6 +60,7 @@ Scenario scenarioFrom(const Common& c) {
     sc.frameGen = c.frameGen;
     sc.ambientC = c.ambient;
     sc.games = c.games;
+    sc.priceMonthsAhead = c.priceMonths;
     return sc;
 }
 
@@ -96,8 +101,12 @@ void printSim(const Database& db, const BuildReport& r, const Scenario& sc, bool
     std::cout << std::string(78, '-') << "\n";
     for (const auto& l : s.cost.lines)
         std::cout << std::format("  {:<12}{}  ${:>8.2f}  {}\n", toString(l.category), pad(l.name, 44), l.usd, l.asOf);
-    std::cout << std::format("  {:<12}{}  ${:>8.2f}   prices as of {}\n", "Total", pad("", 44), s.cost.totalUsd,
-                             db.pricesAsOf);
+    if (s.cost.monthsAhead > 0)
+        std::cout << std::format("  {:<12}{}  ${:>8.2f}   in {} months by market trend (today ${:.2f})\n", "Total",
+                                 pad("", 44), s.cost.totalUsd, s.cost.monthsAhead, s.cost.todayUsd);
+    else
+        std::cout << std::format("  {:<12}{}  ${:>8.2f}   prices as of {}\n", "Total", pad("", 44), s.cost.totalUsd,
+                                 db.pricesAsOf);
     if (!s.complete) {
         std::cout << "  Incomplete: missing ";
         for (size_t i = 0; i < s.missing.size(); ++i) std::cout << (i ? ", " : "") << s.missing[i];
@@ -198,6 +207,17 @@ int main(int argc, char** argv) {
         ->capture_default_str();
     catalog->add_option("--compatible-with", compatWith, "Only parts with no new errors in this build file")
         ->check(CLI::ExistingFile);
+
+    std::string priceBuild;
+    int priceHorizon = 3;
+    bool showHistory = false;
+    auto* prices = app.add_subcommand("prices", "Price history, trends and wait-or-buy hints")->fallthrough();
+    prices->add_option("category", category, "cpu, gpu, motherboard, memory, storage, psu, case, cooler");
+    prices->add_option("query", query, "Text to search in brand/model/id");
+    prices->add_option("--build", priceBuild, "Price outlook for the parts of this build file")
+        ->check(CLI::ExistingFile);
+    prices->add_option("--months", priceHorizon, "Forecast horizon in months")->check(CLI::Range(1, 24))->capture_default_str();
+    prices->add_flag("--history", showHistory, "Print every dated price point");
 
     auto* presets = app.add_subcommand("presets", "List the starter preset builds")->fallthrough();
     presets->add_option("-o,--out", out, "Write all presets to this .ssembl file");
@@ -394,6 +414,94 @@ int main(int argc, char** argv) {
                 saveBuildFile(out, {w.build});
                 std::cerr << "wrote " << out << "\n";
             }
+            return 0;
+        }
+        if (*prices) {
+            auto trendJson = [](const PriceTrend& t) {
+                nlohmann::json pts = nlohmann::json::array(), fc = nlohmann::json::array();
+                for (const auto& p : t.points)
+                    pts.push_back({{"date", p.date}, {"usd", p.usd}, {"kind", p.kind}, {"source", p.source}});
+                for (const auto& p : t.forecast) fc.push_back({{"date", p.date}, {"usd", p.usd}});
+                return nlohmann::json{{"id", t.partId},           {"name", t.name},
+                                      {"category", toString(t.category)}, {"current_usd", t.currentUsd},
+                                      {"msrp_usd", t.msrpUsd},      {"vs_msrp", t.vsMsrp},
+                                      {"low_usd", t.lowUsd},        {"low_date", t.lowDate},
+                                      {"monthly_pct", t.recentMonthlyPct}, {"from_data", t.recentFromData},
+                                      {"market_monthly_pct", t.marketMonthlyPct}, {"market_outlook", t.marketOutlook},
+                                      {"advice", toString(t.advice)}, {"headline", t.headline},
+                                      {"detail", t.detail},         {"history", pts},
+                                      {"forecast", fc}};
+            };
+            auto printHistory = [](const PriceTrend& t) {
+                std::cout << std::format("\n{}: {}. {}\n", t.name, t.headline, t.detail);
+                for (const auto& p : t.points)
+                    std::cout << std::format("  {}  ${:>8.2f}  {:<8} {}\n", p.date, p.usd, p.kind, p.source);
+                for (const auto& p : t.forecast)
+                    std::cout << std::format("  {}  ${:>8.2f}  forecast\n", p.date, p.usd);
+            };
+            if (!priceBuild.empty()) {
+                const Build b = loadBuildFile(priceBuild).at(0);
+                const BuildPriceOutlook o = buildPriceOutlook(db, b, priceHorizon);
+                if (c.json) {
+                    nlohmann::json j{{"build", b.name},       {"months", o.months}, {"now_usd", o.nowUsd},
+                                     {"later_usd", o.laterUsd}, {"summary", o.summary}, {"parts", nlohmann::json::array()}};
+                    for (const auto& t : o.parts) j["parts"].push_back(trendJson(t));
+                    std::cout << j.dump(2) << "\n";
+                    return 0;
+                }
+                std::cout << std::format("{}: ${:.0f} today, about ${:.0f} in {} months. {}\n\n", b.name, o.nowUsd,
+                                         o.laterUsd, o.months, o.summary);
+                for (const auto& t : o.parts) {
+                    std::cout << std::format("  {:<12}{}  ${:>8.2f}  {:>+5.1f}%/mo  {:<8}  {}\n", toString(t.category),
+                                             pad(t.name, 40), t.currentUsd, t.recentMonthlyPct, toString(t.advice),
+                                             t.detail);
+                    if (showHistory) printHistory(t);
+                }
+                return 0;
+            }
+            if (category.empty()) {
+                // market overview
+                nlohmann::json j = nlohmann::json::array();
+                for (const auto& [cat, m] : db.priceHistory.markets) {
+                    if (c.json)
+                        j.push_back({{"category", toString(cat)}, {"monthly_pct", m.monthlyPct}, {"outlook", m.outlook},
+                                     {"note", m.note}, {"source", m.source}});
+                    else
+                        std::cout << std::format("{:<12} {:>+5.1f}%/month  {:<8} {}\n", toString(cat), m.monthlyPct,
+                                                 m.outlook, m.note);
+                }
+                if (c.json) std::cout << j.dump(2) << "\n";
+                return 0;
+            }
+            const auto cat = categoryFromString(category);
+            if (!cat) throw std::runtime_error("unknown category: " + category);
+            std::string q = query;
+            std::transform(q.begin(), q.end(), q.begin(), [](unsigned char ch) { return std::tolower(ch); });
+            std::vector<PriceTrend> ts;
+            db.forEach(*cat, [&](const PartBase& p) {
+                std::string hay = p.id + " " + p.brand + " " + p.model;
+                std::transform(hay.begin(), hay.end(), hay.begin(), [](unsigned char ch) { return std::tolower(ch); });
+                if (q.empty() || hay.find(q) != std::string::npos) ts.push_back(priceTrend(db, *cat, p, priceHorizon));
+            });
+            if (c.json) {
+                nlohmann::json j = nlohmann::json::array();
+                for (const auto& t : ts) j.push_back(trendJson(t));
+                std::cout << j.dump(2) << "\n";
+                return 0;
+            }
+            if (const auto it = db.priceHistory.markets.find(*cat); it != db.priceHistory.markets.end())
+                std::cout << std::format("{} market: {:+.1f}%/month, {}. {}\n\n", toString(*cat), it->second.monthlyPct,
+                                         it->second.outlook, it->second.note);
+            std::cout << std::format("  {}  {:>8}  {:>8}  {:>6}  {:>9}  {}\n", pad("Part", 40), "Now", "MSRP", "x MSRP",
+                                     "trend/mo", "Advice");
+            for (const auto& t : ts) {
+                std::cout << std::format("  {}  ${:>7.0f}  {:>8}  {:>6}  {:>+8.1f}%{}  {}\n", pad(t.name, 40),
+                                         t.currentUsd, t.msrpUsd > 0 ? std::format("${:.0f}", t.msrpUsd) : "-",
+                                         t.vsMsrp > 0 ? std::format("{:.2f}x", t.vsMsrp) : "-", t.recentMonthlyPct,
+                                         t.recentFromData ? " " : "*", toString(t.advice));
+                if (showHistory || ts.size() == 1) printHistory(t);
+            }
+            std::cout << "\n  * no earlier price for this part: the market trend stands in.\n";
             return 0;
         }
         if (*opt) {

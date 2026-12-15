@@ -4,6 +4,7 @@ add_executable(ssembl_tests
     unit/test_advisor_report.cpp
     unit/test_catalog.cpp
     unit/test_optimizer.cpp
+    unit/test_prices.cpp
     rules/test_rules.cpp
     golden/test_golden.cpp
 )

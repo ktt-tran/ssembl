@@ -34,6 +34,7 @@ struct Scenario {
     double hoursPerDay = 3;
     double libraryGb = 500;
     Workload workload = Workload::Gaming;
+    int priceMonthsAhead = 0;        ///< > 0: price parts as projected by the market trend (FR-COST-4)
 };
 
 /// Effective memory configuration (CMP-05).
@@ -106,6 +107,8 @@ struct CostResult {
     std::map<std::string, double> byCategory;
     double usdPerFps = 0, usdPerMtPoint = 0;
     double overBudgetUsd = 0;  ///< positive when over budget
+    int monthsAhead = 0;       ///< > 0 when prices are market-trend projections
+    double todayUsd = 0;       ///< total at today's prices
 };
 
 struct WorkstationResult {
@@ -155,7 +158,7 @@ public:
     ThermalResult thermal(const ResolvedBuild& rb, const Scenario& sc, double gamingCpuW, double gamingGpuW) const;
     NoiseResult noise(const ResolvedBuild& rb, const ThermalResult& th) const;
     StorageResult storageModel(const ResolvedBuild& rb, const Scenario& sc) const;
-    CostResult cost(const Build& b, const ResolvedBuild& rb) const;
+    CostResult cost(const Build& b, const ResolvedBuild& rb, const Scenario& sc = {}) const;
     /// Minimum PSU wattage: max(GPU vendor rec, roundUp(peak * headroom)).
     double psuMinimum(const ResolvedBuild& rb, double* peakW = nullptr) const;
     /// Effective cooler thermal resistance (selected cooler or bundled box cooler), 0 if none.

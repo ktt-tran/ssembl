@@ -1,5 +1,8 @@
 #include "ssembl/database.hpp"
 
+#include <algorithm>
+#include "ssembl/catalog.hpp"
+
 #include <cstdlib>
 #include <fstream>
 #include <nlohmann/json.hpp>
@@ -474,6 +477,41 @@ Database Database::load(const fs::path& dataDir) {
         K.hoursPerDay = opt(en, "hours_per_day", K.hoursPerDay);
     }
 
+    // price history (optional, v1.1)
+    if (const fs::path ph = dataDir / "prices" / "history.json"; fs::exists(ph)) {
+        json doc = readJson(ph);
+        PriceHistoryData& H = db.priceHistory;
+        H.asOf = doc.value("as_of", db.pricesAsOf);
+        const json markets = doc.value("markets", json::object());
+        const json parts = doc.value("parts", json::object());
+        for (const auto& [cat, m] : markets.items()) {
+            const auto c = categoryFromString(cat);
+            if (!c) throw DataError("prices/history.json: unknown market category '" + cat + "'");
+            PriceMarket pm;
+            pm.monthlyPct = m.value("monthly_pct", 0.0);
+            pm.outlook = m.value("outlook", "stable");
+            pm.note = m.value("note", "");
+            pm.source = m.value("source", "");
+            pm.indexLabel = m.value("index_label", "");
+            const json index = m.value("index", json::array());
+            for (const auto& pt : index)
+                pm.index.emplace_back(pt.at("date").get<std::string>(), pt.at("value").get<double>());
+            H.markets[*c] = std::move(pm);
+        }
+        for (const auto& [id, pts] : parts.items()) {
+            auto& v = H.parts[id];
+            for (const auto& pt : pts) {
+                PricePoint p;
+                p.date = pt.at("date").get<std::string>();
+                p.usd = pt.at("usd").get<double>();
+                p.kind = pt.value("kind", "street");
+                p.source = pt.value("source", "");
+                v.push_back(std::move(p));
+            }
+            std::sort(v.begin(), v.end(), [](const PricePoint& a, const PricePoint& b) { return a.date < b.date; });
+        }
+    }
+
     if (db.game("suite") == nullptr) throw DataError("games.json: missing the 'suite' entry");
     if (db.cpu(db.calib.referenceCpu) == nullptr)
         throw DataError("calibration.json: reference_cpu '" + db.calib.referenceCpu + "' not in catalog");
@@ -600,6 +638,16 @@ size_t Database::count(Category c) const {
 
 std::vector<std::string> Database::validate() const {
     std::vector<std::string> out;
+    for (const auto& [id, pts] : priceHistory.parts) {
+        bool found = false;
+        for (Category c : kAllCategories) found = found || part(c, id) != nullptr;
+        if (!found) out.push_back("prices/history.json: unknown part id " + id);
+        for (const auto& p : pts) {
+            if (p.usd <= 0) out.push_back("prices/history.json: " + id + " has a non-positive price");
+            if (p.date.size() < 7 || p.date > priceHistory.asOf)
+                out.push_back("prices/history.json: " + id + " has a bad or future date " + p.date);
+        }
+    }
     for (Category c : kAllCategories) {
         std::set<std::string> seen;
         forEach(c, [&](const PartBase& p) {

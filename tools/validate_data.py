@@ -82,6 +82,22 @@ def main(argv) -> int:
         if not (g["fps_raster"]["1080p"] >= g["fps_raster"]["1440p"] >= g["fps_raster"]["4k"]):
             errors.append(f"gpus/{g['id']}: fps must fall with resolution")
 
+    ph = data / "prices" / "history.json"
+    if ph.exists():
+        prices = load(ph)
+        if jsonschema:
+            for e in jsonschema.Draft202012Validator(load(data / "schema" / "prices.schema.json")).iter_errors(prices):
+                errors.append(f"prices: {'/'.join(map(str, e.path))}: {e.message}")
+        all_ids = {i["id"] for v in cat.values() for i in v}
+        for pid, pts in prices.get("parts", {}).items():
+            if pid not in all_ids:
+                errors.append(f"prices: unknown part id {pid}")
+            for pt in pts:
+                if pt["date"] > prices["as_of"]:
+                    errors.append(f"prices/{pid}: date {pt['date']} is after as_of")
+    else:
+        warnings.append("prices/history.json missing: price trends fall back to flat prices")
+
     for p in sorted((data / "presets").glob("*.ssembl")):
         doc = load(p)
         if jsonschema:

@@ -43,6 +43,7 @@ public:
     Optimizer(const Database& db, const OptimizeInput& in) : db_(db), in_(in), sim_(db), rules_(db) {
         quick_ = in.scenario;
         if (quick_.games.empty()) quick_.games = {"suite"};
+        quick_.priceMonthsAhead = 0;  // the budget is in today's prices
         memGb_ = in.minMemoryGb > 0 ? in.minMemoryGb
                  : in.scenario.workload == Workload::Rendering && in.budgetUsd >= 4000 ? 64
                  : in.budgetUsd < 1300                                                 ? 16
@@ -457,6 +458,7 @@ OptimizeResult Optimizer::run() {
         out.runnersUp[i].build.budgetUsd = in_.budgetUsd;
     }
     Scenario full = in_.scenario;
+    full.priceMonthsAhead = 0;
     const SimResult r = sim_.run(out.best.build, full);
     const ResolvedBuild rb = resolve(out.best.build, db_);
     out.explanation.push_back(std::format("Best {} score found within {}: total {} ({} builds simulated).",
